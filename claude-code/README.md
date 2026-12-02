@@ -74,7 +74,6 @@ MCP 集成、Hooks、状态管理、命令系统、插件、Skills——让 Clau
 
 | 章节 | 难度 | 说明 |
 | ---- | ---- | ---- |
-| 零、引言 | - | 一份意外泄露的 Harness Engineering 教材——什么是 harness engineering，为什么 Claude Code 的源码是最好的学习材料 |
 | 一、启动与引导 | ⭐ | 用户敲下 `claude` 后发生了什么？两阶段启动如何在毫秒级完成 CLI 分发，又如何延迟加载整个运行时 |
 | 二、核心对话循环 | ⭐⭐ | Claude Code 的心脏——一个请求如何变成代码修改？拆解 User → API → Tool → Result 的完整循环 |
 | 三、工具系统 | ⭐⭐ | LLM 不只是聊天，它能读写文件、执行命令、搜索代码——30+ 工具背后的注册、发现与并发执行机制 |
@@ -99,15 +98,6 @@ MCP 集成、Hooks、状态管理、命令系统、插件、Skills——让 Clau
 ---
 
 ## 章节概要
-
-### 零、引言
-
-> 什么是 Harness Engineering？为什么 Claude Code 的 1902 个源文件是这个领域最好的教材？
-
-- 0.1 Harness Engineering：从概念到实践
-- 0.2 Claude Code 的五大 harness 组件
-- 0.3 这份教材适合谁
-- 0.4 全书结构与阅读指南
 
 ### 一、启动与引导 ⭐
 
