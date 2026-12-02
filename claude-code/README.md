@@ -397,6 +397,7 @@ MCP 集成、Hooks、状态管理、命令系统、插件、Skills——让 Clau
 - 20.7 安全设计模式（Security by Design）
 - 20.8 性能优化模式（Performance Optimization）
 - 20.9 总结：架构模式的统一视角
+
 ---
 
 ## 难度说明
@@ -404,30 +405,6 @@ MCP 集成、Hooks、状态管理、命令系统、插件、Skills——让 Clau
 - ⭐ 入门级：了解 Claude Code 基本架构即可阅读
 - ⭐⭐ 中级：需要 TypeScript / React 基础
 - ⭐⭐⭐ 高级：涉及分布式系统、编译优化等深层设计
-
----
-
-## 源码目录速览
-
-```text
-src/
-├── entrypoints/     # 入口点（CLI、SDK）
-├── main.tsx         # 主应用入口
-├── QueryEngine.ts   # 对话循环引擎
-├── Tool.ts / tools/ # 工具系统（30+）
-├── Task.ts / tasks/ # 任务系统（Agent、Shell）
-├── commands/        # 斜杠命令（80+）
-├── services/        # 服务层（API、MCP、压缩、分析）
-├── hooks/           # React Hooks
-├── components/      # Ink 终端 UI 组件
-├── plugins/         # 插件系统
-├── skills/          # Skills 系统
-├── state/           # 全局状态管理
-├── bridge/          # IDE Bridge 通信
-├── ink/             # Ink 渲染引擎定制
-├── utils/           # 工具函数库（30+）
-└── ...
-```
 
 ---
 
