@@ -356,26 +356,6 @@ src/
 
 ---
 
-## 写作计划
-
-| 阶段 | 章节 | 主题 |
-| ---- | ---- | ---- |
-| Phase 0 | 第 0 章 | 引言：Harness Engineering 与 Claude Code |
-| Phase 1 | 第 1-3 章 | 核心骨架：启动、对话循环、工具系统 |
-| Phase 2 | 第 4 章 | 安全与控制：权限系统 |
-| Phase 3 | 第 5 章 | 多代理：Agent 与多任务 |
-| Phase 4 | 第 6-7 章 | 扩展机制：MCP、Hooks |
-| Phase 5 | 第 8-9 章 | 状态管理、命令系统 |
-| Phase 6 | 第 10-11 章 | 插件与 Skills |
-| Phase 7 | 第 12 章 | 终端 UI 渲染 |
-| Phase 8 | 第 13 章 | API 与网络层 |
-| Phase 9 | 第 14-15 章 | 记忆、设置与配置 |
-| Phase 10 | 第 16 章 | IDE 集成与 Bridge |
-| Phase 11 | 第 17-18 章 | 遥测与高级特性 |
-| Phase 12 | 第 19-20 章 | SDK 与工程模式总结 |
-
----
-
 ## 官方资源
 
 - [Claude Code 官方文档](https://code.claude.com/docs/zh-CN/overview)
