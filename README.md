@@ -17,7 +17,6 @@ coding-agent-analysis/
 基于泄露的 1902 个源文件、51.2 万行 TypeScript 代码的完整架构解析，每章自包含，可独立阅读。
 
 - [本目录 README / 全书大纲](claude-code/README.md)
-- [引言：一份意外泄露的 Harness Engineering 教材](claude-code/chapter-00-introduction.md)
 - [第一章：启动与引导](claude-code/chapter-01-bootstrap.md)
 - [第二章：核心对话循环](claude-code/chapter-02-query-loop.md)
 - [第三章：工具系统](claude-code/chapter-03-tool-system.md)
