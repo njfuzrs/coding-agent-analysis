@@ -8,7 +8,8 @@ Coding Agent 源码解析系列——聚焦 **Harness Engineering**：围绕 LLM
 coding-agent-analysis/
 ├── README.md              # 本文件：系列索引
 ├── outline/               # 研究框架（方法，与被研究对象分开）
-│   ├── README.md          # 研究大纲（15 章）
+│   ├── README.md          # 研究大纲（14 章）
+│   ├── glossary.md        # 术语基线（全系列公用）
 │   └── forms/             # 形态专题
 ├── claude-code/           # 研究对象：Claude Code（21 章）
 └── kimi-code/             # 研究对象：Kimi Code（2 章 + 工具链）
@@ -18,7 +19,8 @@ coding-agent-analysis/
 
 ## 研究大纲
 
-- [outline/README.md](outline/README.md) —— 15 章的问题框架，从「术语基线」到「可观测性」
+- [outline/README.md](outline/README.md) —— 14 章的问题框架，从「整体概况」到「可观测性」
+- [outline/glossary.md](outline/glossary.md) —— 术语基线：全系列公用的命名约定，大纲各章与各项目文档共用
 - [outline/forms/README.md](outline/forms/README.md) —— 形态专题：终端、桌面应用、编辑器插件、派生的浏览器界面、被外部拉起的独立进程
 
 ## 已收录
