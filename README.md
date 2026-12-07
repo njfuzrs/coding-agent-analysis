@@ -6,11 +6,30 @@ Coding Agent 源码解析系列——聚焦 **Harness Engineering**：围绕 LLM
 
 ```
 coding-agent-analysis/
-├── claude-code/    # Claude Code 源码解析（21 章 + 大纲）
-└── ...             # 后续每个 agent 各自独立一个目录
+├── README.md              # 本文件：系列索引
+├── outline/               # 研究框架（方法，与被研究对象分开）
+│   ├── README.md          # 研究大纲（15 章）
+│   └── forms/             # 形态专题
+├── claude-code/           # 研究对象：Claude Code（21 章）
+└── kimi-code/             # 研究对象：Kimi Code（2 章 + 工具链）
 ```
 
+顶层只有三类东西：索引、研究框架（`outline/`）、被研究对象（各项目目录）。框架不含任何项目的实现取值；各项目目录只放自己的调研成果，按大纲章节组织。新增一个 agent 时，`outline/` 不动，只加一个项目目录。
+
+## 研究大纲
+
+- [outline/README.md](outline/README.md) —— 15 章的问题框架，从「术语基线」到「可观测性」
+- [outline/forms/README.md](outline/forms/README.md) —— 形态专题：终端、桌面应用、编辑器插件、派生的浏览器界面、被外部拉起的独立进程
+
 ## 已收录
+
+### Kimi Code
+
+Moonshot AI 的编码 agent 产品。官方分发形态覆盖桌面端、终端与编辑器插件，另有终端内置的浏览器界面；IDE 侧只有编辑器插件与通过协议被动接入的第三方编辑器，没有自研独立 IDE。
+
+- [本目录索引](kimi-code/README.md)
+- [第一章：整体概况](kimi-code/01-整体概况.md)
+- [第二章：代码规模分析](kimi-code/02-代码规模分析.md)
 
 ### Claude Code
 
