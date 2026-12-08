@@ -16,7 +16,7 @@
 
 任何数字都绑定一个快照 sha；本目录所有章节默认取同一 sha。**换代是整体动作**——换 sha 必须同时重测所有受影响章节、重抓文档镜像（`bun run scripts/sync-kimi-code-docs.ts`）并重校 01 章的 `upstream-docs/…:行号` 引用。只改 sha 不改数字视为造假，**代码已换代而文档镜像仍停在旧截面同样视为造假**。
 
-每个章 README、节文件与 `forms/` 下每个 `.md` 的首部必须有统一格式的基线行：
+每个章 README 与 `forms/` 下每个 `.md` 的首部必须有统一格式的基线行：
 
 ```
 > **基线**：`<sha>`（YYYY-MM-DD），见 [`../00-baseline.md`](../00-baseline.md)
@@ -53,5 +53,5 @@ python3 scripts/check-baseline.py
 - 不要为了「看起来是最新的」把旧截面数字改标成新快照日期
 - 不要在 `00-baseline.md` 里写研究结论——它只记前提与取证，结论在章节里
 - 不要手动改 `upstream-docs/`（文档镜像，由 `scripts/sync-kimi-code-docs.ts` 生成）
-- 不要在章节里重复统计口径定义，口径只在 `03-代码规模分析/01-统计口径与可信度.md` 定义一次
+- 不要在章节里重复统计口径定义，口径只在 `03-代码规模分析/README.md` 第 1 节定义一次
 - 不要把本目录的基线规则写进根 `CLAUDE.md`——那是全仓库级文件，只放公共约定
