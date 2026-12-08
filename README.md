@@ -11,11 +11,13 @@ coding-agent-analysis/
 │   ├── README.md          # 研究大纲（14 章）
 │   ├── glossary.md        # 术语基线（全系列公用）
 │   └── forms/             # 形态专题
-├── claude-code/           # 研究对象：Claude Code（21 章）
-└── kimi-code/             # 研究对象：Kimi Code（2 章 + 工具链）
+├── claude-code/           # 研究对象：Claude Code（20 章，模块教程体）
+└── kimi-code/             # 研究对象：Kimi Code（3 章，一章一目录）
 ```
 
 顶层只有三类东西：索引、研究框架（`outline/`）、被研究对象（各项目目录）。框架不含任何项目的实现取值；各项目目录只放自己的调研成果，按大纲章节组织。新增一个 agent 时，`outline/` 不动，只加一个项目目录。
+
+各项目的目录体例可以不同：`claude-code/` 是早期按实现模块组织的教程体（20 章）；`kimi-code/` 按大纲章节组织，采用**一章一目录、一节一文件**，章号节号与大纲锚点对齐，详见 [kimi-code/README.md](kimi-code/README.md) 的「目录约定」。
 
 ## 研究大纲
 
@@ -29,9 +31,12 @@ coding-agent-analysis/
 
 Moonshot AI 的编码 agent 产品。官方分发形态覆盖桌面端、终端与编辑器插件，另有终端内置的浏览器界面；IDE 侧只有编辑器插件与通过协议被动接入的第三方编辑器，没有自研独立 IDE。
 
-- [本目录索引](kimi-code/README.md)
-- [第一章：整体概况](kimi-code/01-整体概况.md)
-- [第二章：代码规模分析](kimi-code/02-代码规模分析.md)
+- [本目录索引](kimi-code/README.md) —— 覆盖矩阵与目录约定
+- [研究基线](kimi-code/00-baseline.md) —— 快照、闸门判定、不可得项（跨章引用前先读）
+- [第一章：整体概况](kimi-code/01-整体概况/README.md) —— 部分覆盖（2/6 节）
+- [第二章：代码规模分析](kimi-code/02-代码规模分析/README.md) —— 全覆盖
+- [第三章：代码仓库分析](kimi-code/03-代码仓库分析/README.md) —— 全覆盖
+- [形态专题](kimi-code/forms/README.md) —— 本项目在各形态下的取值（待补）
 
 ### Claude Code
 
