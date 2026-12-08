@@ -7,7 +7,7 @@
  *   bun run scripts/sync-kimi-code-docs.ts --force    # 跳过「页数骤降」保护
  *   bun run scripts/sync-kimi-code-docs.ts --lang=zh  # 只同步一个语言（zh / en，默认两个都同步）
  *
- * 在 `kimi-code/` 目录下运行，产物落到同级的 `upstream-docs/`，增量状态存 `upstream-docs/.sync-state.json`。
+ * 在 `attachment/`（`kimi-code/attachment/`）目录下运行，产物落到同级的 `upstream-docs/`，增量状态存 `upstream-docs/.sync-state.json`。
  *
  * ## 数据来源（2026-12-08 实测）
  *

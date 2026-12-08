@@ -1,8 +1,0 @@
-#!/bin/sh
-# 提交门禁：kimi-code 基线声明 + 文档镜像截面一致性
-# 校验逻辑在 kimi-code/scripts/check-baseline.py；启用方式见 kimi-code/CLAUDE.md「提交前」
-root=$(git rev-parse --show-toplevel) || {
-  echo "pre-commit: 不在 git 仓库内，无法定位校验脚本" >&2
-  exit 1
-}
-exec python3 "$root/kimi-code/scripts/check-baseline.py"

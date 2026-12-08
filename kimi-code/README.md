@@ -1,6 +1,6 @@
 # Kimi Code 源码解析
 
-> 本项目是「[Coding Agent 源码解析研究大纲](../outline/README.md)」的落地对象之一。本目录只放 Kimi Code 的具体研究成果；研究框架与形态的**分类框架**不在本目录（见 [`../outline/forms/`](../outline/forms/README.md) 与顶层 [README](../README.md)），本项目在各形态下的**取值**见 [`forms/`](forms/README.md)。
+> 本项目是「[Coding Agent 源码解析研究大纲](../outline/README.md)」的落地对象之一。本目录只放 Kimi Code 的具体研究成果；研究框架与形态的**分类框架**不在本目录（见 [`../outline/forms/`](../outline/forms/README.md) 与顶层 [README](../README.md)）。
 >
 > **先读 [`00-baseline.md`](00-baseline.md)**——全部章节的基线、规则、闸门进度与不可得项都登记在那里。跨章引用数字前必须核对其中的截面表。
 >
@@ -10,29 +10,24 @@
 
 ## 目录约定
 
-本目录采用**一章一目录、一节一文件**的结构：
+本目录采用**一章一文件、章内节块**的结构：
 
 ```
 kimi-code/
 ├── 00-baseline.md            # 基线、闸门判定、不可得项（全目录共用的唯一登记处）
 ├── README.md                 # 本文件：覆盖矩阵与索引
-├── CLAUDE.md                 # 本目录写作规则（开工前先读、基线硬约束、提交前门禁）
-├── _templates/               # 新开一章 / 章内一节的模板
-├── NN-章名/                   # 一章一个目录，章号与大纲一级标题对齐
-│   └── README.md             # 整章单文件：导言 + 覆盖声明 + 结论摘要 + 闸门聚合 + 各节正文
-├── forms/                    # 本项目在各形态下的取值（镜像 ../outline/forms/ 的类别；五个类别目录待建，当前只有 README）
-├── scripts/                  # 统计、校验与同步工具链
-│   └── hooks/                # git pre-commit 门禁（core.hooksPath 指向此处）
-├── package.json / bun.lock   # 工具依赖声明（node_modules/ 见 .gitignore）
-└── upstream-docs/            # 官方文档镜像（只读，不手改）
+├── NN-章名.md                # 一章一个文件，章号与大纲一级标题对齐；导言 + 覆盖声明 + 结论摘要 + 闸门聚合 + 各节正文
+└── attachment/               # 附件：脚本与官方文档镜像（不是结论）
 ```
+
+工具与原始材料收在 [`attachment/`](attachment/)：只服务本项目，不混入正文成果。
 
 四条硬规则：
 
-1. **编号即大纲锚点**。章号、节号一律取大纲的序号；章内节标题用大纲标题原文。大纲调整节序时，本目录同步重排节号并更新章 README 的「本章结构」表。
-2. **缺号即未研究**。章内节号出现空缺（如只写第 2、6 节），表示该节尚未研究，不写空节——见章 README 的覆盖声明。
-3. **章 README 必须写覆盖声明**：对应大纲章、已覆盖与未覆盖的节、节号 ↔ 二级标题的映射（「本章结构」表）。缺这一块视为该章未交付。
-4. **三种材料严格分离**：成果（`NN-*/`）可改写、有结论；原始材料（`upstream-docs/`）只读、带同步日期；工具（`scripts/`）只做复现，不含结论。
+1. **编号即大纲锚点**。章号、节号一律取大纲的序号；章内节标题用大纲标题原文。大纲调整节序时，本目录同步重排节号并更新章文件的「本章结构」表。
+2. **缺号即未研究**。章内节号出现空缺（如只写第 2、6 节），表示该节尚未研究，不写空节——见章文件的覆盖声明。
+3. **章文件必须写覆盖声明**：对应大纲章、已覆盖与未覆盖的节、节号 ↔ 二级标题的映射（「本章结构」表）。缺这一块视为该章未交付。
+4. **成果与支承资产分离**：成果（`NN-*.md`）可改写、有结论；原始材料（`attachment/upstream-docs/`）只读、带同步日期；工具（`attachment/scripts/`）只做复现，不含结论。三者不混放。
 
 ---
 
@@ -57,7 +52,7 @@ kimi-code/
 | 13 权限 | 8 | 55 | 13 | 未开始 |
 | 14 可观测性 | 10 | 58 | 6 | 未开始 |
 
-> 闸门判定进度见 [`00-baseline.md`](00-baseline.md) §四：01 **2 / 5**、02 **18 / 19**、03 **5 / 6**，其余章未判。已判定的 27 条中 2 条不成立（02 章「是否存在公开的设计提案或决策记录」、03 章「覆盖率是否可得」），判定与证据见各章 README；「已覆盖」只表示该章各节均已成文，不等于闸门全部成立。
+> 闸门判定进度见 [`00-baseline.md`](00-baseline.md) §四：01 **2 / 5**、02 **18 / 19**、03 **5 / 6**，其余章未判。已判定的 27 条中 2 条不成立（02 章「是否存在公开的设计提案或决策记录」、03 章「覆盖率是否可得」），判定与证据见各章文件；「已覆盖」只表示该章各节均已成文，不等于闸门全部成立。
 
 状态枚举：
 
@@ -71,9 +66,9 @@ kimi-code/
 
 ## 章节目录
 
-- **[01-整体概况/](01-整体概况/README.md)** —— 已交付「交付形态与使用场景」「对外文档与信息面」两节：四个使用面、文档分区、文档源码与发布边界、证据可得性
-- **[02-代码仓库分析/](02-代码仓库分析/README.md)** —— 六节全覆盖：来源与基线、完整性与产物对应、仓库结构与分层声明、技术栈约束、分支与发布、历史与治理
-- **[03-代码规模分析/](03-代码规模分析/README.md)** —— 七节全覆盖：三层统计口径、总体规模、模块与形态分布、测试投入、复杂度排名、跨项目可比口径、局限
+- **[01-整体概况.md](01-整体概况.md)** —— 已交付「交付形态与使用场景」「对外文档与信息面」两节：四个使用面、文档分区、文档源码与发布边界、证据可得性
+- **[02-代码仓库分析.md](02-代码仓库分析.md)** —— 六节全覆盖：来源与基线、完整性与产物对应、仓库结构与分层声明、技术栈约束、分支与发布、历史与治理
+- **[03-代码规模分析.md](03-代码规模分析.md)** —— 七节全覆盖：三层统计口径、总体规模、模块与形态分布、测试投入、复杂度排名、跨项目可比口径、局限
 
 ---
 
@@ -82,36 +77,35 @@ kimi-code/
 大纲的一级标题与本目录的章号是**一一对应**的，不存在自建章节。若发现某类内容在大纲里没有位置，先判断它属于以下哪一种，再决定落点：
 
 - **框架层缺失** → 补大纲（`../outline/README.md`），不在此另开章
-- **形态特有机制** → 补 `forms/`（镜像 `../outline/forms/` 的类别），形态的盘点与计数仍留在对应章
+- **形态特有机制** → 写进最相关的章；跨项目对照时用 `../outline/forms/` 的类别作为提问框架，形态的盘点与计数仍留在对应章
 - **本项目独有的事实** → 写进最相关的那一节，并在该节标注「大纲无对应条目」
 
 ---
 
 ## 工具链
 
-均在 `scripts/` 下，供复现、校验与同步使用：
+均在 `attachment/scripts/` 下，供复现、校验与同步使用：
 
 - `sync-kimi-code-docs.ts` —— 把官方文档站同步到 `upstream-docs/`，按产品分区落盘（增量）
 - `loc-stats.sh` —— 代码规模统计，L1 / L2 / 全仓三层口径，跨样本同一把尺子
 - `module-complexity.py` —— 模块复杂度分析（近似圈复杂度、单函数规模、坑点注释、测试比）
 - `reproduce-all.py` —— 一键复现 03 章的全部数字
 - `check-baseline.py` —— 校验基线行、sha 与文档镜像截面日期（**新增章节后必须跑通再提交**）
-- `hooks/pre-commit` —— 把上一条挂成 git 提交门禁；新 clone 或换机器后启用一次：`git config core.hooksPath kimi-code/scripts/hooks`
 
 调用约定（`loc-stats.sh` 已设可执行位；Python 脚本中仅 `module-complexity.py` 可执行，为统一口径一律显式用解释器调用）：
 
 ```bash
-./scripts/loc-stats.sh <repo> ts apps packages
-python3 scripts/module-complexity.py <repo> --top 25
-python3 scripts/reproduce-all.py <repo>
-python3 scripts/check-baseline.py
-bun run scripts/sync-kimi-code-docs.ts
+attachment/scripts/loc-stats.sh <repo> ts apps packages
+python3 attachment/scripts/module-complexity.py <repo> --top 25
+python3 attachment/scripts/reproduce-all.py <repo>
+python3 attachment/scripts/check-baseline.py
+(cd attachment && bun run scripts/sync-kimi-code-docs.ts)
 ```
 
-运行这些脚本需要 `package.json` / `bun.lock` 声明的依赖（`node_modules/` 与 `__pycache__/` 已在 `.gitignore` 中排除）。
+这些脚本无第三方依赖：Python 脚本只用标准库，`sync-kimi-code-docs.ts` 只用 bun 内置的 `node:*` 模块与 `fetch`，不需要 `package.json` 或 `node_modules`。
 
 ---
 
 ## 外部材料
 
-`upstream-docs/` 是官方文档站的镜像，共 112 页（中英两套），2026-12-08 同步。**只读，不手改**——由 `scripts/sync-kimi-code-docs.ts` 生成，下次同步会覆盖。镜像的分区结构与来源见 [`upstream-docs/README.md`](upstream-docs/README.md)。
+`attachment/upstream-docs/` 是官方文档站的镜像，共 112 页（中英两套），2026-12-08 同步。**只读，不手改**——由 `attachment/scripts/sync-kimi-code-docs.ts` 生成，下次同步会覆盖。镜像的分区结构与来源见 [`attachment/upstream-docs/README.md`](attachment/upstream-docs/README.md)。
