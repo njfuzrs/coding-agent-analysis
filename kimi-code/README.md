@@ -2,7 +2,7 @@
 
 > 本项目是「[Coding Agent 源码解析研究大纲](../outline/README.md)」的落地对象之一。本目录只放 Kimi Code 的具体研究成果；研究框架与形态的**分类框架**不在本目录（见 [`../outline/forms/`](../outline/forms/README.md) 与顶层 [README](../README.md)）。
 >
-> **先读 [`00-baseline.md`](00-baseline.md)**——全部章节的基线、规则、闸门进度与不可得项都登记在那里。跨章引用数字前必须核对其中的截面表。
+> **先读 [`00-基线.md`](00-基线.md)**——全部章节的基线、规则、闸门进度与不可得项都登记在那里。跨章引用数字前必须核对其中的截面表。
 >
 > **当前代码基线：`173c0c05`（2026-12-08，本地 tag `research/2026-12-08`）**。01 / 02 / 03 三章及文档镜像均已于该日统一换代并重测 / 重抓。
 
@@ -14,7 +14,7 @@
 
 ```
 kimi-code/
-├── 00-baseline.md            # 基线、闸门判定、不可得项（全目录共用的唯一登记处）
+├── 00-基线.md                # 基线、闸门判定、不可得项（全目录共用的唯一登记处）
 ├── README.md                 # 本文件：覆盖矩阵与索引
 ├── NN-章名.md                # 一章一个文件，章号与大纲一级标题对齐；导言 + 覆盖声明 + 结论摘要 + 闸门聚合 + 各节正文
 └── attachment/               # 附件：脚本与官方文档镜像（不是结论）
@@ -52,15 +52,15 @@ kimi-code/
 | 13 权限 | 8 | 55 | 13 | 未开始 |
 | 14 可观测性 | 10 | 58 | 6 | 未开始 |
 
-> 闸门判定进度见 [`00-baseline.md`](00-baseline.md) §四：01 **2 / 5**、02 **18 / 19**、03 **5 / 6**，其余章未判。已判定的 27 条中 2 条不成立（02 章「是否存在公开的设计提案或决策记录」、03 章「覆盖率是否可得」），判定与证据见各章文件；「已覆盖」只表示该章各节均已成文，不等于闸门全部成立。
+> 闸门判定进度见 [`00-基线.md`](00-基线.md) §四：01 **2 / 5**、02 **18 / 19**、03 **5 / 6**，其余章未判。已判定的 27 条中 2 条不成立（02 章「是否存在公开的设计提案或决策记录」、03 章「覆盖率是否可得」），判定与证据见各章文件；「已覆盖」只表示该章各节均已成文，不等于闸门全部成立。
 
 状态枚举：
 
 - **未开始**——无一节交付
 - **部分 x/y 节**——有节交付但有缺号，缺号即未研究
 - **已覆盖**——大纲该章全部节均已成文（不代表每条待研究都有结论，逐条情况见章内）
-- **闸门未成立**——该章闸门判定不成立，整组或部分条目按退化路径处理（判定见 `00-baseline.md`）
-- **不可验证**——材料不可得，只能给黑盒推断（登记见 `00-baseline.md` §五）
+- **闸门未成立**——该章闸门判定不成立，整组或部分条目按退化路径处理（判定见 `00-基线.md`）
+- **不可验证**——材料不可得，只能给黑盒推断（登记见 `00-基线.md` §五）
 
 ---
 
@@ -86,26 +86,26 @@ kimi-code/
 
 均在 `attachment/scripts/` 下，供复现、校验与同步使用：
 
-- `sync-kimi-code-docs.ts` —— 把官方文档站同步到 `upstream-docs/`，按产品分区落盘（增量）
-- `loc-stats.sh` —— 代码规模统计，L1 / L2 / 全仓三层口径，跨样本同一把尺子
+- `sync-kimi-code-docs.py` —— 把官方文档站同步到 `upstream-docs/`，按产品分区落盘（增量）
+- `loc-stats.py` —— 代码规模统计，L1 / L2 / 全仓三层口径，跨样本同一把尺子
 - `module-complexity.py` —— 模块复杂度分析（近似圈复杂度、单函数规模、坑点注释、测试比）
 - `reproduce-all.py` —— 一键复现 03 章的全部数字
 - `check-baseline.py` —— 校验基线行、sha 与文档镜像截面日期（**新增章节后必须跑通再提交**）
 
-调用约定（`loc-stats.sh` 已设可执行位；Python 脚本中仅 `module-complexity.py` 可执行，为统一口径一律显式用解释器调用）：
+调用约定（全部脚本为 Python 3、仅用标准库，统一 `#!/usr/bin/env python3` 且均已设可执行位；一律显式用解释器调用）：
 
 ```bash
-attachment/scripts/loc-stats.sh <repo> ts apps packages
+python3 attachment/scripts/loc-stats.py <repo> ts apps packages
 python3 attachment/scripts/module-complexity.py <repo> --top 25
 python3 attachment/scripts/reproduce-all.py <repo>
 python3 attachment/scripts/check-baseline.py
-(cd attachment && bun run scripts/sync-kimi-code-docs.ts)
+(cd attachment && python3 scripts/sync-kimi-code-docs.py)
 ```
 
-这些脚本无第三方依赖：Python 脚本只用标准库，`sync-kimi-code-docs.ts` 只用 bun 内置的 `node:*` 模块与 `fetch`，不需要 `package.json` 或 `node_modules`。
+这些脚本无第三方依赖：全部只用 Python 标准库，不需要 `package.json` 或 `node_modules`，也不需要 bun / node。
 
 ---
 
 ## 外部材料
 
-`attachment/upstream-docs/` 是官方文档站的镜像，共 112 页（中英两套），2026-12-08 同步。**只读，不手改**——由 `attachment/scripts/sync-kimi-code-docs.ts` 生成，下次同步会覆盖。镜像的分区结构与来源见 [`attachment/upstream-docs/README.md`](attachment/upstream-docs/README.md)。
+`attachment/upstream-docs/` 是官方文档站的镜像，共 112 页（中英两套），2026-12-08 同步。**只读，不手改**——由 `attachment/scripts/sync-kimi-code-docs.py` 生成，下次同步会覆盖。镜像的分区结构与来源见 [`attachment/upstream-docs/README.md`](attachment/upstream-docs/README.md)。

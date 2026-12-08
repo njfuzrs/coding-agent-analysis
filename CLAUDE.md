@@ -5,7 +5,7 @@ Coding Agent 源码解析研究仓库。三个部分，**各自管理自己的�
 | 目录 | 是什么 | 规范入口 |
 |---|---|---|
 | `outline/` | 研究框架、大纲、术语基线（**不放任何对象结论**） | [`outline/README.md`](outline/README.md)（框架与闸门）、[`outline/glossary.md`](outline/glossary.md)（术语基线） |
-| `kimi-code/` | 研究对象一：Kimi Code 的**成果**与附件（**持续演进**的公开仓库）；附件在 `attachment/` | [`kimi-code/README.md`](kimi-code/README.md)（目录约定）、[`kimi-code/00-baseline.md`](kimi-code/00-baseline.md)（基线规则） |
+| `kimi-code/` | 研究对象一：Kimi Code 的**成果**与附件（**持续演进**的公开仓库）；附件在 `attachment/` | [`kimi-code/README.md`](kimi-code/README.md)（目录约定）、[`kimi-code/00-基线.md`](kimi-code/00-基线.md)（基线规则） |
 | `claude-code/` | 研究对象二：Claude Code（**已定型**的泄漏源码，2026-03-31 / 1,902 文件） | 不需要基线机制；来源声明见其 [`README`](claude-code/README.md) |
 
 ## 全仓库公共约定
@@ -22,7 +22,7 @@ Coding Agent 源码解析研究仓库。三个部分，**各自管理自己的�
 
 - `outline/` 只放框架与术语，**不放任何具体对象的研究结论**
 - 每个研究对象目录应有**前提登记**，且前提登记只记前提与取证、不写研究结论；形式由对象性质决定：
-  - **会变化的对象**（公开仓库、持续发版）→ 需要快照冻结、漂移登记、换代规则，即 `00-baseline.md` 那一套
+  - **会变化的对象**（公开仓库、持续发版）→ 需要快照冻结、漂移登记、换代规则，即 `00-基线.md` 那一套
   - **已定型且不可获取的对象**（泄漏源码、已归档快照）→ 只需一次性的**来源声明**（何时、从哪、多少文件），不需要 sha 冻结与换代机制
 - **换代是整体动作**：换快照必须同时重测受影响章节、重抓材料镜像；只改 sha 不改数字视为造假
 - 对象若有校验工具，放在该对象目录下的 `attachment/scripts/`，**只校验本对象**；跨对象调用会得到错误的通过/失败结论。脚本只做复现与校验，不写研究结论

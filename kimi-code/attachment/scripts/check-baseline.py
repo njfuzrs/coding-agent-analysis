@@ -6,8 +6,8 @@
 检查五项：
   1. 每个章文件（NN-章名.md）必须有基线声明行
   2. 基线声明的格式必须统一为：> **基线**：`<sha>`（<YYYY-MM-DD>），见 [...]
-  3. 基线 sha 必须在 00-baseline.md 的允许集合内（主快照 或 §二 已登记的快照）
-  4. 非主快照的章，必须在 00-baseline.md §二 的快照登记表里出现
+  3. 基线 sha 必须在 00-基线.md 的允许集合内（主快照 或 §二 已登记的快照）
+  4. 非主快照的章，必须在 00-基线.md §二 的快照登记表里出现
   5. 文档镜像不得落后于代码截面：upstream-docs/ 下每页的 last_verified 不得早于 §一 的「快照日期」
 
 用法：
@@ -16,6 +16,7 @@
 
 退出码：0 = 全部通过；1 = 发现违规。
 """
+import argparse
 import os
 import re
 import sys
@@ -23,7 +24,7 @@ import glob
 
 APPENDIX = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(APPENDIX)           # kimi-code/
-BASELINE_FILE = os.path.join(ROOT, '00-baseline.md')
+BASELINE_FILE = os.path.join(ROOT, '00-基线.md')
 
 # 统一格式：> **基线**：`<sha>`（<YYYY-MM-DD>），见 [<链接>](<链接>)
 BASELINE_RE = re.compile(
@@ -47,7 +48,9 @@ def same_sha(a, b):
 
 
 def main():
-    quiet = '--quiet' in sys.argv
+    ap = argparse.ArgumentParser(description='校验基线声明的一致性')
+    ap.add_argument('--quiet', action='store_true', help='只输出问题')
+    quiet = ap.parse_args().quiet
     problems = []
     warnings = []
 
@@ -59,7 +62,7 @@ def main():
 
     m = MAIN_SHA_RE.search(text)
     if not m:
-        print('致命：00-baseline.md 里找不到主快照（`| **提交** | **`<sha>`** |` 这一行）')
+        print('致命：00-基线.md 里找不到主快照（`| **提交** | **`<sha>`** |` 这一行）')
         return 1
     main_sha = m.group(1)
 
@@ -105,14 +108,14 @@ def main():
             if not mm:
                 problems.append(
                     f'{rel}：基线行格式不合规\n      实际：{found[0][:100]}\n'
-                    f'      应为：> **基线**：`<sha>`（YYYY-MM-DD），见 [`../00-baseline.md`](../00-baseline.md)'
+                    f'      应为：> **基线**：`<sha>`（YYYY-MM-DD），见 [`00-基线.md`](00-基线.md)'
                 )
                 continue
 
             sha, date = mm.group(1), mm.group(2)
             if not any(same_sha(sha, a) for a in allowed):
                 problems.append(
-                    f'{rel}：快照 {sha} 不在允许集合内（既非主快照，也未在 00-baseline.md §二 登记）'
+                    f'{rel}：快照 {sha} 不在允许集合内（既非主快照，也未在 00-基线.md §二 登记）'
                 )
                 continue
 
@@ -121,7 +124,7 @@ def main():
                 chapter_no = chapter[:2]
                 if re.match(r'^\d{2}', chapter) and not re.search(rf'^\|\s*{chapter_no}\b[^|]*\|[^|]*`{sha}`', text, re.M):
                     problems.append(
-                        f'{rel}：用了非主快照 {sha}，但 00-baseline.md §二 里没有第 {chapter_no} 章的这一条登记'
+                        f'{rel}：用了非主快照 {sha}，但 00-基线.md §二 里没有第 {chapter_no} 章的这一条登记'
                     )
                 elif not quiet:
                     warnings.append(f'{rel}：非主快照 {sha}（已在 §二 登记，符合规则）')
@@ -138,7 +141,7 @@ def main():
     if os.path.isdir(mirror_dir):
         date_m = re.search(r'\|\s*快照日期\s*\|\s*(\d{4}-\d{2}-\d{2})\s*\|', text)
         if not date_m:
-            problems.append('00-baseline.md 里找不到「快照日期」行，无法校验文档镜像截面')
+            problems.append('00-基线.md 里找不到「快照日期」行，无法校验文档镜像截面')
         else:
             main_date = date_m.group(1)
             stale = []
@@ -152,7 +155,7 @@ def main():
                 more = f'\n      …另有 {len(stale) - 5} 页' if len(stale) > 5 else ''
                 problems.append(
                     f'文档镜像落后于代码截面：{len(stale)}/{mirror_pages} 页的 last_verified 早于主快照日期 {main_date}\n'
-                    f'      须重抓镜像（`bun run scripts/sync-kimi-code-docs.ts`）并重校 01 章行号引用\n'
+                    f'      须重抓镜像（`python3 scripts/sync-kimi-code-docs.py`）并重校 01 章行号引用\n'
                     f'{detail}{more}'
                 )
 

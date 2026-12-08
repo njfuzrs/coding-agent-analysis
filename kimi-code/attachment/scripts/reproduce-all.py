@@ -2,7 +2,7 @@
 """一键复现《03-代码规模分析.md》的全部数字。
 
 用法：
-    ./reproduce-all.py <repo_dir> [--top 25] [--no-complexity]
+    python3 reproduce-all.py <repo_dir> [--top 25] [--no-complexity]
 
 输出为 JSON，分节对应章节：
     A_loc_stats              §3.1/§3.2 三层口径与各 src 明细
@@ -17,7 +17,7 @@
     H_module_complexity      §3.6 模块榜 + 单函数/单文件 TOP-N
     H2_modules_all           §3.5 全量模块细分（--min-lines 0，含 top_lines）
 
-A 节直接调用同目录的 loc-stats.sh；H 节调用 module-complexity.py；
+A 节直接调用同目录的 loc-stats.py；H 节调用 module-complexity.py；
 其余各节由本脚本统计，口径与正文一致：
     - 行数严格 wc -l（只数换行符）
     - 测试文件按 *.test.ts(x) / *.spec.ts(x) 命名识别
@@ -89,12 +89,12 @@ def main():
             ['git', 'log', '-1', '--format=%h %ad %s', '--date=short'],
             capture_output=True, text=True).stdout.strip()
 
-    # ---------- A. loc-stats.sh 六项主数字 ----------
-    sh = os.path.join(HERE, 'loc-stats.sh')
-    proc = subprocess.run(['bash', sh, '.', 'ts', 'apps', 'packages'],
+    # ---------- A. loc-stats.py 六项主数字 ----------
+    sh = os.path.join(HERE, 'loc-stats.py')
+    proc = subprocess.run([sys.executable, sh, '.', 'ts', 'apps', 'packages'],
                           capture_output=True, text=True)
     if proc.returncode != 0:
-        sys.exit('loc-stats.sh 执行失败:\n' + proc.stderr)
+        sys.exit('loc-stats.py 执行失败:\n' + proc.stderr)
     a = {}
     for key, pat in (
             ('L1', r'L1 毛行数（src/ 全量）\s+(\d+)'),

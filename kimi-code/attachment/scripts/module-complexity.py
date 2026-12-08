@@ -2,7 +2,7 @@
 """模块复杂度分析（近似圈复杂度 / 单函数规模 / 坑点注释 / 测试比）
 
 用法：
-    ./module-complexity.py <repo_dir> [--min-lines 1500] [--top 30]
+    python3 module-complexity.py [<repo_dir>] [--min-lines 1500] [--top 25]
 
 模块发现：
   apps/ 与 packages/ 下**任意层级**的 `src` 目录都会注册为模块，因此
@@ -32,7 +32,7 @@
 
 口径：
   行数        严格 wc -l 语义——只数换行符，末尾无换行的最后一行不计
-  （与 loc-stats.sh 的 `wc -l` 完全一致）
+  （与 loc-stats.py 的 `wc -l` 完全一致）
   分支         先清空注释、字符串、正则字面量，再计数；?? 与 ? 各计 1 次
 
 局限：
@@ -43,12 +43,11 @@
             differential.test.ts）、以及顶层 tests/ 的系统测试不计入
   - 类方法识别依赖「签名行以 ) { 结尾」这一形态，跨多行的签名会漏
 """
+import argparse
 import os
 import re
-import sys
 import json
 import bisect
-from collections import defaultdict
 
 # ---------- 词法清理 ----------
 
@@ -148,8 +147,8 @@ def extract_comments(text, cleaned):
 def count_lines(text):
     """严格 wc -l 语义：只数换行符，末尾无换行的最后一行不计。
 
-    这与 loc-stats.sh 的 `wc -l` 完全同口径；此前「末尾补 1」的写法会让
-    无尾换行文件比 loc-stats.sh 多 1 行（本仓有 1 个这样的文件）。
+    这与 loc-stats.py 的 `wc -l` 完全同口径；此前「末尾补 1」的写法会让
+    无尾换行文件比 loc-stats.py 多 1 行（本仓有 1 个这样的文件）。
     """
     return text.count('\n')
 
@@ -272,7 +271,7 @@ def analyze_file(path):
 
 
 def walk_ts(root):
-    # 排除列表与 loc-stats.sh 的 SRC_ONLY 一致（本仓 src 下无 build/dist，
+    # 排除列表与 loc-stats.py 的 SRC_SKIP_DIRS 一致（本仓 src 下无 build/dist，
     # 保留排除是为了不把未来可能出现的构建产物算进源码）
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = [d for d in dirnames
@@ -511,14 +510,13 @@ def tests_for(mod, top_only, stems, src_files, test_records):
 
 
 def main():
-    repo = sys.argv[1] if len(sys.argv) > 1 else '.'
-    min_lines = 1500
-    top = 25
-    for i, a in enumerate(sys.argv):
-        if a == '--min-lines' and i + 1 < len(sys.argv):
-            min_lines = int(sys.argv[i + 1])
-        elif a == '--top' and i + 1 < len(sys.argv):
-            top = int(sys.argv[i + 1])
+    ap = argparse.ArgumentParser(
+        description='模块复杂度分析（近似圈复杂度 / 单函数规模 / 坑点注释 / 测试比）')
+    ap.add_argument('repo', nargs='?', default='.', help='待分析的仓库目录')
+    ap.add_argument('--min-lines', type=int, default=1500, help='模块榜的体量门槛（行）')
+    ap.add_argument('--top', type=int, default=25, help='函数榜 / 文件榜的条数')
+    args = ap.parse_args()
+    repo, min_lines, top = args.repo, args.min_lines, args.top
     repo = os.path.abspath(repo)
     os.chdir(repo)
 

@@ -6,8 +6,8 @@ last_verified: 2026-12-08
 
 # Kimi Code 官方文档（镜像）
 
-> 来源 https://www.kimi.com/code/docs/ ，由 `bun run scripts/sync-kimi-code-docs.ts` 生成，**不要手改**（下次同步会覆盖）。
-> 共 112 页，最后同步 2026-12-08。脚本：`../scripts/sync-kimi-code-docs.ts`。
+> 来源 https://www.kimi.com/code/docs/ ，由 `python3 scripts/sync-kimi-code-docs.py` 生成，**不要手改**（下次同步会覆盖）。
+> 共 112 页，最后同步 2026-12-08。脚本：`../scripts/sync-kimi-code-docs.py`。
 
 ## 简体中文
 
