@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "平台与模型"
 lang: zh
 menu: "Kimi Code CLI / 配置"

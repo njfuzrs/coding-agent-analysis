@@ -1,13 +1,13 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 ---
 
 # Kimi Code 官方文档（镜像）
 
 > 来源 https://www.kimi.com/code/docs/ ，由 `bun run scripts/sync-kimi-code-docs.ts` 生成，**不要手改**（下次同步会覆盖）。
-> 共 110 页，最后同步 2026-12-02。脚本：`../scripts/sync-kimi-code-docs.ts`。
+> 共 112 页，最后同步 2026-12-08。脚本：`../scripts/sync-kimi-code-docs.ts`。
 
 ## 简体中文
 
@@ -44,6 +44,7 @@ last_verified: 2026-12-02
 - [配置文件](zh/kimi-code-cli/configuration/config-files.md)
 - [数据路径](zh/kimi-code-cli/configuration/data-locations.md)
 - [环境变量](zh/kimi-code-cli/configuration/env-vars.md)
+- [组织受管策略](zh/kimi-code-cli/configuration/managed-policy.md)
 - [配置覆盖](zh/kimi-code-cli/configuration/overrides.md)
 - [平台与模型](zh/kimi-code-cli/configuration/providers.md)
 
@@ -133,6 +134,7 @@ last_verified: 2026-12-02
 - [Configuration files](en/kimi-code-cli/configuration/config-files.md)
 - [Data locations](en/kimi-code-cli/configuration/data-locations.md)
 - [Environment variables](en/kimi-code-cli/configuration/env-vars.md)
+- [Organization-Managed Policy](en/kimi-code-cli/configuration/managed-policy.md)
 - [Config overrides](en/kimi-code-cli/configuration/overrides.md)
 - [Providers and models](en/kimi-code-cli/configuration/providers.md)
 

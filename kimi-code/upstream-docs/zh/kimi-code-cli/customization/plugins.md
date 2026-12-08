@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "Plugins"
 lang: zh
 menu: "Kimi Code CLI / 定制化与集成"
@@ -482,6 +482,8 @@ Plugin 的加载范围有限，安装和运行时的安全边界如下：
 - 所有路径在解析符号链接后仍必须位于 plugin 根目录内
 - 已启用 plugin 的 MCP servers 在 `/reload` 后或新会话中启动，可随时从 `/plugins` 禁用
 - 损坏的 manifest 或不安全路径显示在 `/plugins info <id>` 的 diagnostics 中，不影响其他会话
+
+企业管理员还可以通过操作系统级受管目录下的 `plugins/<dir>/` 下发只读的组织受管插件：同名时遮蔽用户自装插件，用户无法禁用、卸载或覆盖其 MCP server，且可通过 `policy.toml [plugins]` 限制仅允许受管插件。详见[组织受管策略](../configuration/managed-policy.md#受管插件)。
 
 ## 下一步
 

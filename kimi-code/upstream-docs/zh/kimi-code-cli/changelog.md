@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "变更记录"
 lang: zh
 menu: "Kimi Code CLI"
@@ -11,6 +11,34 @@ source: https://www.kimi.com/code/docs/kimi-code-cli/changelog.html
 # 变更记录
 
 本页记录 Kimi Code CLI 每个版本的变更内容。
+
+## 2.9.1（2026-12-07）
+
+### 修复
+
+- 工具调用参数不合法时，将返回失败的工具结果，让 Agent 当场修正调用，不再直接以供应商错误结束轮次。无效调用不再在后台静默重试；失败的工具调用、此前的 Assistant 回复及其 token 用量都会保留并显示在会话中。
+- 保留 OpenAI 兼容第三方供应商返回的自定义扩展字段，修复工具调用后后续请求报 HTTP 400 错误的问题。
+- 修复 MCP 服务器或用户注册的工具的参数 schema 为空或未声明 `type` 时，模型请求报 HTTP 400 错误的问题。
+
+## 2.9.0（2026-12-03）
+
+### 功能
+
+- 新增 Git worktree 支持，可运行 `kimi -w` 在独立工作树中启动会话，或使用 `/worktree` 查看、创建、切换和删除工作树。
+- 新增 `/workspace` 斜杠命令，用于在个人空间与企业空间之间切换。
+- 终端界面默认以全屏模式启动，可在 `/settings` → `TUI mode` 中切换回 Regular。
+- 全屏模式支持按 `Ctrl+F` 或使用 `/find` 搜索对话内容。
+- 全屏模式鼠标滚轮滚动速度默认改为 `auto`，可在 `/settings` 的 Scroll speed 中调整。
+- MCP 工具默认改为按需加载。
+- 实验室命令改为 `/lab`，并优化选项和交互。
+
+### 修复
+
+- 修复外部 Hooks 已知问题。
+- 修复 `loop_control.compaction_trigger_ratio` 设置为低于 `0.85` 时，自动压缩结果被丢弃且回合意外结束为已取消的问题。
+- 修复重新打开旧会话或创建会话分支时，撤回或跟进消息重复出现、归属错乱，以及回合刚结束时 `/undo` 失败的问题。
+- 修复 ACP 的已知问题。
+- 优化了一些功能和修复了已知问题。
 
 ## 2.8.1（2026-11-26）
 
@@ -88,7 +116,7 @@ source: https://www.kimi.com/code/docs/kimi-code-cli/changelog.html
 
 ### 优化
 
-- 移除 `/feedback` 纯文本 “不附带文件” 选项，确认前展示当前会话文件，并附带会话 `request_id` 元数据。
+- 移除 `/feedback` 纯文本“不附带文件”选项，确认前展示当前会话文件，并附带会话 `request_id` 元数据。
 
 ### 修复
 
@@ -283,11 +311,11 @@ source: https://www.kimi.com/code/docs/kimi-code-cli/changelog.html
 
 - 用户技能卡片改为高亮提示词展示，并支持按 Ctrl-S 发送技能提示词。
 - Tower 模式：Agent 运行中发送消息会中止当前 turn，并作为独立 turn 执行。
-- 退出时运行 shutdown hooks 期间显示「Shutting down」状态提示，此时按 Ctrl+C 可立即强制退出，无需等待 hook 超时。
+- 退出时运行 shutdown hooks 期间显示“Shutting down”状态提示，此时按 Ctrl+C 可立即强制退出，无需等待 hook 超时。
 
 ### 修复
 
-- 修复 UserPromptSubmit hook 注入文本时对话错位、回复丢失与渲染乱序的问题；不含「message」字段的 hook JSON 输出不再加入对话。
+- 修复 UserPromptSubmit hook 注入文本时对话错位、回复丢失与渲染乱序的问题；不含“message”字段的 hook JSON 输出不再加入对话。
 - 移除 MCP stdio 服务器配置中从未实现的 `executor = "kaos"` 选项；仍在使用该选项的配置会在加载时校验失败。
 - 修复 fork 出的会话会重复触发源会话 cron 任务的问题。
 - 修复了一些已知问题，并做了若干细节优化。更详细的变更记录见 [GitHub](https://github.com/MoonshotAI/kimi-code/blob/main/apps/kimi-code/CHANGELOG.md)。
@@ -340,7 +368,7 @@ source: https://www.kimi.com/code/docs/kimi-code-cli/changelog.html
 - 移除系统提示词中禁止访问工作目录以外所有文件的规则。
 - 供应商可通过 `config.toml` 中的 [`api_key_env`](configuration/providers.md) 从指定的环境变量读取 API 密钥。
 - 工作区文件监听不再无上限地扫描项目根目录，并新增 `[watch] enabled` 配置与 `KIMI_CODE_WATCH` 环境变量，可完全关闭文件监听，详见 [`watch`](configuration/config-files.md#watch)。
-- 「必要时询问」权限模式下，无法静态分析的 bash 命令不再触发审批请求。
+- “必要时询问”权限模式下，无法静态分析的 bash 命令不再触发审批请求。
 - `kimi install-app` 子命令更名为 `kimi install-desktop`，旧名称仍作为隐藏别名可用。
 
 ### 修复
@@ -435,7 +463,7 @@ source: https://www.kimi.com/code/docs/kimi-code-cli/changelog.html
 
 - 自动权限模式不再拦截危险命令和无法静态分析的命令。
 - 自动压缩前提醒模型关注上下文预算，压缩后指引其查阅会话事件日志获取精确细节。
-- Web 版三档权限模式更名为「始终询问 / 必要时询问 / 完全自动」并更新描述；切换到「必要时询问」或「完全自动」权限模式后，提示该模式下文件可能被直接修改或删除。
+- Web 版三档权限模式更名为“始终询问 / 必要时询问 / 完全自动”并更新描述；切换到“必要时询问”或“完全自动”权限模式后，提示该模式下文件可能被直接修改或删除。
 - Web 版 Esc 不再关闭右侧详情面板。
 - Web 版右侧面板中的 Bash 命令改为终端样式。
 - 后台提问的回答直接送达 Agent，不再经输出文件中转。
@@ -462,7 +490,7 @@ source: https://www.kimi.com/code/docs/kimi-code-cli/changelog.html
 
 ### 新功能
 
-- Web 版设置新增「插件」面板：可浏览插件市场并安装、启停、移除插件。
+- Web 版设置新增“插件”面板：可浏览插件市场并安装、启停、移除插件。
 - 支持在一条消息中同时激活多个技能。
 - 新增 `kimi session list` 命令，可在命令行直接列出会话。
 - Tower 模式（实验性）行为调整：agent 不再自行进入，需用 `/tower on` 或 `/tower <base-branch>` 显式开启。
@@ -473,7 +501,7 @@ source: https://www.kimi.com/code/docs/kimi-code-cli/changelog.html
 
 - 更新配置时完整保留 config.toml 的注释、键顺序与格式。
 - Bash 工具的 cwd 参数不再限制在工作区内。
-- 工作区信任弹窗默认选中「Trust this folder」。
+- 工作区信任弹窗默认选中“Trust this folder”。
 - `kimi acp` 子命令不再识别 `KIMI_CODE_LEGACY_FLAG`，始终运行在默认 agent 引擎。
 - Web 版 Diff 面板新增代码折行开关，并精简了面板头部。
 
@@ -489,7 +517,7 @@ source: https://www.kimi.com/code/docs/kimi-code-cli/changelog.html
 - 修复在一个会话中切换权限模式会改动所有会话的问题，权限模式现按会话独立生效。
 - 修复登录相关问题
 - 修复点击输入框占位提示后，输入法或键盘首个字符被吞的问题
-- 修复新会话中附件上传完成后仍显示 “上传中” 的问题
+- 修复新会话中附件上传完成后仍显示“上传中”的问题
 - 修复了一些已知问题，并做了若干细节优化。更详细的变更记录见 [GitHub](https://github.com/MoonshotAI/kimi-code/blob/main/apps/kimi-code/CHANGELOG.md)。
 
 ## 0.39.0（2026-08-27）
@@ -499,7 +527,7 @@ source: https://www.kimi.com/code/docs/kimi-code-cli/changelog.html
 - 新增实验性远程控制功能：可远程访问本地的 web 会话，设置 `KIMI_CODE_EXPERIMENTAL_REMOTE_CONTROL=1` 后运行 `kimi rc`、`kimi web --remote-control` 或 `/remote-control` 启动。
 - 新增实验性 tower 多 Agent 编排模式：设置 `KIMI_CODE_EXPERIMENTAL_TOWER=1` 后运行 `/tower on` 和 `/tower <objective>` 启动。
 - subagent 与 swarm 工具新增可选 `fork` 参数，子 Agent 以调用方当前对话历史的快照启动；设置 `KIMI_CODE_EXPERIMENTAL_SUBAGENT_FORK=1` 或在 `config.toml` 的 `[experimental]` 下写 `subagent_fork = true` 启用。
-- web: 运行卡片新增 “转到后台” 按钮，可把正在前台运行的 Bash 命令或子 Agent 转为后台运行。
+- web: 运行卡片新增“转到后台”按钮，可把正在前台运行的 Bash 命令或子 Agent 转为后台运行。
 - web: 移动端会话列表新增平铺/按工作区分组的切换标签。
 - 内置插件市场新增 Tencent CloudBase 插件，通过 `/plugins` 安装。
 - 新增 `[swarm] timeout_ms` 配置项（或环境变量 `KIMI_CODE_SWARM_TIMEOUT_MS`）。
@@ -539,7 +567,7 @@ source: https://www.kimi.com/code/docs/kimi-code-cli/changelog.html
 
 ### 优化
 
-- web: 设置页新增 「实验室」标签页，上线「多标签侧边栏开关」功能；开启后侧边栏显示 Open / Done / Workspaces 标签页。
+- web: 设置页新增“实验室”标签页，上线“多标签侧边栏开关”功能；开启后侧边栏显示 Open / Done / Workspaces 标签页。
 - 做了若干细节优化和内部改进。更详细的变更记录见 [GitHub](https://github.com/MoonshotAI/kimi-code/blob/main/apps/kimi-code/CHANGELOG.md)。
 
 ## 0.37.1（2026-08-18）
@@ -729,7 +757,7 @@ source: https://www.kimi.com/code/docs/kimi-code-cli/changelog.html
 
 ### 修复
 
-- 修复启动 kimi web 时偶发的 “model is not configured” 错误。
+- 修复启动 kimi web 时偶发的 "model is not configured" 错误。
 - web: 修复新会话显示思考等级（如 Max）但首条消息实际未开启思考的问题。
 - web: 修复新会话草稿状态下（发送首条消息前）@ 文件提及不可用的问题。
 - web: 修复 Markdown 渲染器升级后聊天代码块以 UI 字体、错误字号渲染的问题，加载回退与高亮块对齐。
@@ -981,7 +1009,7 @@ source: https://www.kimi.com/code/docs/kimi-code-cli/changelog.html
 
 ### 新功能
 
-- web: 新增会话导出功能，运行 `/export` 或在会话的更多菜单中选择「导出会话」，可将会话与故障排查日志打包为 ZIP 下载（上限 64 MiB）。
+- web: 新增会话导出功能，运行 `/export` 或在会话的更多菜单中选择“导出会话”，可将会话与故障排查日志打包为 ZIP 下载（上限 64 MiB）。
 - 前台 `Bash` 命令超时时不再被终止，而是转入后台继续运行，完成后回报结果。在 `config.toml` 的 `[background]` 下设置 `bash_auto_background_on_timeout = false` 可恢复超时即终止的行为。
 
 ### 优化
@@ -1011,7 +1039,7 @@ source: https://www.kimi.com/code/docs/kimi-code-cli/changelog.html
 - 修复会话启动后的首个轮次无法使用 MCP 工具的问题。
 - 修复粘贴的媒体和图片在 `/skill` 与插件命令参数中被丢弃的问题，以及使用 `Ctrl-S` 引导时图片被丢弃的问题。
 - 修复空推理块在跨供应商时被丢弃、导致多步工具调用中断的问题。
-- 修复自动权限模式下 plan 退出被标记为「用户已审阅」的问题：现在正确标记为自动批准，Agent 不会再误将其当作用户开始执行的信号。
+- 修复自动权限模式下 plan 退出被标记为“用户已审阅”的问题：现在正确标记为自动批准，Agent 不会再误将其当作用户开始执行的信号。
 - 修复恢复会话时后台任务可能丢失、或被错误标记为丢失的问题。
 - 修复服务器关闭后可能残留实例文件的问题。
 
@@ -1056,7 +1084,7 @@ source: https://www.kimi.com/code/docs/kimi-code-cli/changelog.html
 ### 修复
 
 - 修复 AVIF、BMP、TIFF、ICO 等不支持的图片格式导致会话中断的问题，覆盖远程图片 URL、工具误标格式等所有入口。已卡住的会话会自动丢弃问题图片并重试，单张异常图片不再导致后续请求全部失败。
-- web: 修复 “Turn finished” 桌面通知与完成提示音每轮触发两次的问题。
+- web: 修复 "Turn finished" 桌面通知与完成提示音每轮触发两次的问题。
 - web: 修复内部的图片压缩说明被当作用户消息文本显示的问题。
 
 ## 0.23.4（2026-07-10）
@@ -1077,13 +1105,13 @@ source: https://www.kimi.com/code/docs/kimi-code-cli/changelog.html
 - 控制图片较多会话的请求体积：超大体量的模型读取与粘贴图片（含 WebP）会自动压缩、缩小；HEIC/HEIF 图片会给出对应平台的转换命令，而非污染会话；HTTP 413 请求过大现可自动恢复——请求和 `/compact` 会用文本标记替换旧媒体后重试。相关限制可通过 `config.toml` 的 `[image]`（或 `KIMI_IMAGE_*` 环境变量）配置，且每个 core 独立保存设置，重新加载某客户端的配置不再影响其他客户端的图片压缩。
 - 修复原工作目录已不存在的会话无法恢复的问题。
 - 修复 prompt 模式目标未运行至完成的问题，并在发送 prompt 前校验并提示无效的目标命令。
-- web: 修复新对话发送首条消息时偶发的 “another turn is active” 错误，并在发送过程中显示启动状态。
+- web: 修复新对话发送首条消息时偶发的 "another turn is active" 错误，并在发送过程中显示启动状态。
 
 ## 0.23.3（2026-07-08）
 
 ### 修复
 
-- 修复当前账户无法使用某模型时错误显示 “OAuth 登录已过期” 的问题。
+- 修复当前账户无法使用某模型时错误显示“OAuth 登录已过期”的问题。
 
 ## 0.23.2（2026-07-08）
 
@@ -1144,7 +1172,7 @@ source: https://www.kimi.com/code/docs/kimi-code-cli/changelog.html
 
 ### 新功能
 
-- web: 在设置中新增「已归档会话」页面，可浏览并恢复已归档的会话，前往「设置 → 已归档」查看。
+- web: 在设置中新增“已归档会话”页面，可浏览并恢复已归档的会话，前往“设置 → 已归档”查看。
 - 新增实验性的按需工具加载（`select_tools`）：开启 `tool-select` 标志后，支持的模型会按需加载 MCP 工具，而非每次请求都发送全部工具，以保留供应商的 prompt cache。默认关闭，且仅对声明了 `select_tools` 能力的模型生效。
 
 ### 修复
@@ -1170,7 +1198,7 @@ source: https://www.kimi.com/code/docs/kimi-code-cli/changelog.html
 - TUI 在 compaction 后显示摘要，可按 Ctrl+O 显示或隐藏。
 - web: 将 AskUserQuestion 的回答渲染为可读的选项列表并高亮已选项，替代原始 JSON。
 - web: 在会话创建前，于输入框中显示可用的 skills。
-- web: 在移动端设置面板新增「已归档会话」入口，并在归档确认提示中说明可从设置中恢复。
+- web: 在移动端设置面板新增“已归档会话”入口，并在归档确认提示中说明可从设置中恢复。
 - web: 在桌面通知中显示 Kimi 图标与更清晰的标题。
 - web: 让 markdown diff 代码块与设计系统对齐：代码文本保持正常文本颜色，由符号与柔和的行背景标识变更，与 `~/diff` 面板一致。
 - web: 避免聊天文本在换行处断字，并渲染代码时不使用字体连字。
@@ -1770,7 +1798,7 @@ source: https://www.kimi.com/code/docs/kimi-code-cli/changelog.html
 - 修复编辑或粘贴已排队目标时的待处理目标队列处理。
 - 在 YOLO 模式下启动目标前进行询问，方便用户切换到 Auto 来处理无人值守工作。
 - 当响应在产生可见输出前被拦截时，显示简洁的供应商过滤错误。
-- 输入无效子命令时显示“unknown command”而不是“too many arguments”。
+- 输入无效子命令时显示 "unknown command" 而不是 "too many arguments"。
 - 将 OpenAI Chat Completions 的 `xhigh` 和 `max` thinking effort 限制为 `high`，除非模型在 `v1/chat/completions` 上支持 `xhigh`。
 - 在压缩长对话时保留 thinking effort。
 - 当能力变化而模型 ID 未变化时刷新供应商模型元数据。

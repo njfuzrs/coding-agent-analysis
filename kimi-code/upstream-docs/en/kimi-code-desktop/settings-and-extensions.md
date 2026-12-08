@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "Settings and Extensions"
 lang: en
 menu: "Kimi Code Desktop"
@@ -14,7 +14,7 @@ Manage your account, models, app options, and shortcuts in Settings, and extend 
 
 ## App settings
 
-The Settings panel includes General, Account, Agent & Sessions, Model Providers, SSH, Remote Control, Plugins, Hotkeys, Browser, About, Lab, and Archived Sessions. It is used to manage appearance, account, models and providers, remote hosts, message folding, permissions, shortcuts, agreement links, and experimental options.
+The Settings panel includes General, Account, Agent & Sessions, Model Providers, SSH, Worktrees, Remote Control, Plugins, Hotkeys, Browser, About, Lab, and Archived Sessions. It is used to manage appearance, account, models and providers, remote hosts, message folding, permissions, shortcuts, agreement links, and experimental options.
 
 On first launch, choose the interface language and theme—you can adjust them later in Settings. The app checks for updates on launch, downloads new versions in the background, and installs them when prompted; you can also download the latest installer from the website at any time and install it over the current version. Check the current version in the About area of Settings.
 
@@ -28,14 +28,28 @@ To keep the computer from going to sleep, enable sleep prevention under **Settin
 
 Edit the connected server's global AGENTS.md directly in **Settings → Agent & Sessions → Custom instructions** to define how the Agent should work. Local and SSH remote projects use the file on their respective hosts. To apply your changes immediately in an open session, [reload the session](project-and-session-management.md#session-management).
 
+### Switch between personal and business workspaces
+
+When your account belongs to a business workspace, open the account menu in the lower-left corner and use the **Workspaces** section to switch between your **Personal workspace** and joined business workspaces, with search when the list is long. Sessions and plan usage follow the selected workspace.
+
 ## Lab
 
-The following experimental options are off by default and can be enabled separately in **Settings → Lab**:
+Options under **Settings → Lab** are grouped by maturity into **Beta** and **Experimental**, all off by default. Desktop toggles are saved under `[experimental.desktop]` in `config.toml`, separate from the CLI's `[experimental.cli]`.
+
+### Beta
+
+- **Context usage**: inspect context usage and composition in the Composer ring and session info sidebar; the details panel lists each item the model receives.
+- **Prompt prediction**: show a predicted next prompt as the Composer placeholder after a turn completes; press `Tab` or Right Arrow to insert it without sending automatically.
+
+Turning on **Enable all Beta features** and confirming enables all current and future Beta features; you can still turn off an individual feature if you run into issues.
+
+### Experimental
 
 - **Progress updates**: show the Agent's real-time work updates in new sessions. The latest update is expanded by default and older updates collapse automatically. Existing sessions are not affected.
-- **Context usage**: inspect context usage and composition in the Composer ring and session info sidebar; the details panel lists each item the model receives.
-- **Prompt prediction**: show a predicted next prompt in the Composer after a turn completes, without sending it automatically.
+- **Wait for background tasks**: let the Agent use `WaitFor` to wait for background tasks within the current turn instead of ending the turn first.
 - **Session mentions**: type `@` in the Composer and open Sessions to search for and reference another session by title, last message, or session ID.
+- **Tabbed session list**: split the session list into **Open**, **Done**, and **Projects** tabs.
+- **Tower multi-agent mode**: coordinate multiple agents on a shared objective with `/tower`; restart Desktop for changes to take effect.
 
 ## Keyboard shortcuts
 
@@ -76,11 +90,15 @@ For how to add plugins, the plugin marketplace, and custom sources, see [Plugins
 
 A Skill is a Markdown file that describes domain knowledge or a workflow, so things like project code conventions or review processes can be saved and reused.
 
-In the desktop app, you can simply ask the Agent in a session to create a Skill for you—for example, "save our team's PR review process as a Skill"—and the Agent will generate the corresponding Skill file. Once created, type `/` at the beginning of the Composer and pick the Skill's command, or type `/skill:` followed by the Skill name directly:
+In the desktop app, you can simply ask the Agent in a session to create a Skill for you—for example, "save our team's PR review process as a Skill"—and the Agent will generate the corresponding Skill file.
+
+To invoke it, type `/` at the beginning of the Composer and pick the Skill's command, or type `/` after a space or newline mid-draft to insert a skill tag at the cursor while keeping the surrounding text. You can also type `/skill:` followed by the Skill name directly:
 
 ```
 /skill:review-pr #1234
 ```
+
+Typing `、` mid-draft stays plain punctuation and does not open the skills list. To use slash commands only at the start of the Composer, turn off **Use / for skills in drafts** under **Settings → Agent & Sessions → Composer**.
 
 When a multi-directory project has same-name Skills, the menu groups them under Skills with directory, global, or built-in labels so you can select, invoke, or open a specific variant. The model can also invoke a Skill automatically when its `description` and `whenToUse` match the situation. Skills use the same file format, storage locations, and priority rules as the CLI—see [Agent Skills](../kimi-code-cli/customization/skills.md).
 

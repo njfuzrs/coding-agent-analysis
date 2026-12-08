@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "Using Kimi in Hermes Agent"
 lang: en
 menu: "Third-Party Tools"
@@ -18,7 +18,7 @@ Complete these preparations before you start. Follow the linked official guides 
 
 [Install Hermes AgentInstall or update Hermes Agent with the official installation docs.](https://hermes-agent.nousresearch.com/docs/getting-started/installation)
 
-[Create an API keyCreate and safely store a membership API key in the Kimi Code Console.](https://www.kimi.com/code/console)
+[Create an API keyCreate and safely store a membership API key in the Kimi Code Console.](https://www.kimi.ai/code/console)
 
 [Check your membership tierSee the available models and quota rules for your tier on the Membership Benefits page.](../kimi-code/membership.md)
 
@@ -156,9 +156,9 @@ After startup, confirm the status bar shows the expected model and context windo
 
 ## Troubleshooting
 
-401 error or key rejectedConfirm the `KIMI_API_KEY` set in Step 1 is an `sk-kimi-` membership key created in the [Kimi Code Console](https://www.kimi.com/code/console), and that your membership tier supports the selected model (see the tier table in Step 2). If you previously ran the `hermes model` setup wizard, check `~/.hermes/.env` for a stale key and remove or update it before retrying.
+401 error or key rejectedConfirm the `KIMI_API_KEY` set in Step 1 is an `sk-kimi-` membership key created in the [Kimi Code Console](https://www.kimi.ai/code/console), and that your membership tier supports the selected model (see the tier table in Step 2). If you previously ran the `hermes model` setup wizard, check `~/.hermes/.env` for a stale key and remove or update it before retrying.
 
-403 errorYou've hit a quota or rate limit. Note the rolling 5-hour rate window; for existing members on legacy plans, the subscription quota also refreshes every 7 days (new members are not subject to the weekly limit) — both recover automatically when their windows reset. You can check your quota usage in the [Kimi Code Console](https://www.kimi.com/code/console). For the exact error messages and how to handle them, see the [error reference](../kimi-code/error-reference.md#quota-account-limits).
+403 errorYou've hit a quota or rate limit. Note the rolling 5-hour rate window; for existing members on legacy plans, the subscription quota also refreshes every 7 days (new members are not subject to the weekly limit) — both recover automatically when their windows reset. You can check your quota usage in the [Kimi Code Console](https://www.kimi.ai/code/console). For the exact error messages and how to handle them, see the [error reference](../kimi-code/error-reference.md#quota-account-limits).
 
 The video tool is not calledConfirm you ran `hermes tools enable video`, explicitly asked for `video_analyze` in your prompt, and used an absolute local path. The encoded payload must stay below approximately 50 MB.
 

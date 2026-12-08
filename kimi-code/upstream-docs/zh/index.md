@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "Kimi Code 概览"
 lang: zh
 menu: "Kimi Code / 产品概览"

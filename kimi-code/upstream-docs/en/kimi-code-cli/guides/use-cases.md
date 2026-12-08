@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "Common use cases"
 lang: en
 menu: "Kimi Code CLI / Guides"

@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "Custom Themes"
 lang: en
 menu: "Kimi Code CLI / Customization and Integrations"

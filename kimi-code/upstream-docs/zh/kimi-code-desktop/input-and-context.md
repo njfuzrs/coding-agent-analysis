@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "输入与上下文"
 lang: zh
 menu: "Kimi Code Desktop"
@@ -20,7 +20,7 @@ source: https://www.kimi.com/code/docs/kimi-code-desktop/input-and-context.html
 | --- | --- | --- |
 | 添加附件 | 粘贴、拖拽或点击 **+** | 上传截图、文档、图片、视频或其他材料，作为当前任务的上下文 |
 | 插入 `@` 提及 | 输入 `@` | 引用工作区中的文件或文件夹，包括被 `.gitignore` 忽略的文件，让 Agent 定位相关代码或资料；开启实验性[引用会话](settings-and-extensions.md#实验室)后，也可在 Sessions 中搜索并引用其他会话 |
-| 插入 `/` 命令 | 输入 `/` | 调用内置命令或已保存的扩展命令，复用固定流程 |
+| 插入 `/` 命令 | 输入 `/` | 调用内置命令或已保存的扩展命令，复用固定流程；在正文空格或换行后输入 `/` 可直接插入[技能标签](settings-and-extensions.md#skills) |
 | 截屏 | 点击 **+** 选择截屏，或使用快捷键 macOS：`Shift + Cmd + S` Windows：`Shift + Ctrl + S` | 开启截屏后框选屏幕区域并添加评论，也可跟随鼠标查看放大像素、坐标并复制 HEX 或 RGBA 色值；首次使用按提示打开权限 |
 | 评论并添加到对话 | 选中内容后选择“评论”或“添加到对话” | 把对话中的文字、代码或工具结果作为引用补充到当前任务，便于继续追问或调整方向 |
 

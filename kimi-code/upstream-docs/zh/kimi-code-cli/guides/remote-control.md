@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "远程控制"
 lang: zh
 menu: "Kimi Code CLI / 指南"

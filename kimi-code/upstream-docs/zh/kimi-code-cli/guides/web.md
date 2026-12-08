@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "在网页中使用"
 lang: zh
 menu: "Kimi Code CLI / 指南"
@@ -67,6 +67,8 @@ Stop:    Ctrl+C
 
 Web 界面和 CLI 共享同一份登录态、配置（`config.toml`）和会话数据。浏览器标签页标题会显示当前项目与会话，便于在多个标签页之间区分任务。
 
+侧边栏的置顶、排序和布局，以及是否完成过引导，保存在数据目录的 `ui-preferences.json` 里（默认是 `~/.kimi-code/ui-preferences.json`），不随浏览器保存：换个端口打开 Web，或者用桌面端、远程控制打开，看到的都是同一份。浏览器里原有的这些设置，会在它第一次连上时自动带过来。
+
 Web 支持的斜杠命令见上文 常用斜杠命令，与 CLI 不完全一致；部分 CLI 指令在 Web 里有对应的图形入口（设置页、模型选择器、账户菜单、任务面板）。
 
 两端能力对照如下：
@@ -108,6 +110,6 @@ Web 支持的斜杠命令见上文 常用斜杠命令，与 CLI 不完全一致�
 ## 下一步
 
 - [print 模式](../reference/kimi-command.md#print-模式) — 单次执行、结构化输出与退出码
-- [在其他 Agent 中使用](other-agents.md) — 从 Claude Code、Codex、Cursor 等 Agent 驱动与交接会话
+- [与其他 Agent 协作](other-agents.md) — 从 Claude Code、Codex、Cursor 等 Agent 驱动与交接会话
 - [kimi 命令](../reference/kimi-command.md#kimi-web) — `kimi web` 的全部命令行选项
 - [远程控制](remote-control.md) — 从公网任意设备远程查看和接管本机会话

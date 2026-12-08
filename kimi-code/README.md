@@ -4,7 +4,7 @@
 >
 > **先读 [`00-baseline.md`](00-baseline.md)**——全部章节的基线、规则、闸门进度与不可得项都登记在那里。跨章引用数字前必须核对其中的截面表。
 >
-> **当前代码基线：`173c0c05`（2026-12-08，本地 tag `research/2026-12-08`）**。01 / 02 / 03 三章已于该日统一换代并全量重测；文档镜像仍停在 2026-12-02 截面（原因见 `00-baseline.md` §二）。
+> **当前代码基线：`173c0c05`（2026-12-08，本地 tag `research/2026-12-08`）**。01 / 02 / 03 三章及文档镜像均已于该日统一换代并重测 / 重抓。
 
 ---
 
@@ -106,4 +106,4 @@ python3 scripts/reproduce-all.py <repo>
 
 ## 外部材料
 
-`upstream-docs/` 是官方文档站的镜像，共 110 页（中英两套），2026-12-02 同步。**只读，不手改**——由 `scripts/sync-kimi-code-docs.ts` 生成，下次同步会覆盖。镜像的分区结构与来源见 [`upstream-docs/README.md`](upstream-docs/README.md)。
+`upstream-docs/` 是官方文档站的镜像，共 112 页（中英两套），2026-12-08 同步。**只读，不手改**——由 `scripts/sync-kimi-code-docs.ts` 生成，下次同步会覆盖。镜像的分区结构与来源见 [`upstream-docs/README.md`](upstream-docs/README.md)。

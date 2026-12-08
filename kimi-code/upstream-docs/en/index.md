@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "Kimi Code Overview"
 lang: en
 menu: "Kimi Code / Product Overview"
@@ -12,7 +12,7 @@ source: https://www.kimi.com/code/docs/en/
 
 ## What is Kimi Code
 
-Kimi Code is an intelligent programming service for developers included in [Kimi membership benefits](https://www.kimi.com/membership/pricing?from=kfc_docs_overview). Built on Kimi's latest flagship models, it provides AI-assisted capabilities—such as code reading, file editing, and command execution—through product forms like the Desktop app, CLI, and VS Code extension. Subscribers can also obtain an API Key to integrate Kimi Code's model capabilities into third-party development tools and platforms.
+Kimi Code is an intelligent programming service for developers included in [Kimi membership benefits](https://www.kimi.ai/membership/pricing?from=kfc_docs_overview). Built on Kimi's latest flagship models, it provides AI-assisted capabilities—such as code reading, file editing, and command execution—through product forms like the Desktop app, CLI, and VS Code extension. Subscribers can also obtain an API Key to integrate Kimi Code's model capabilities into third-party development tools and platforms.
 
 ## Core Advantages
 
@@ -54,17 +54,17 @@ Choose the client that fits you and install with one click:
 
 For developers who prefer a graphical app. Open a local project folder in Kimi Code Desktop and let the Agent read code, edit files, run commands, and verify results through conversation. Available on macOS, Windows, and Linux.
 
-[Kimi Code DesktopmacOS · Apple Silicon](https://code.kimi.com/kimi-code/desktop/download/KimiCode-mac-arm64.dmg)
+[Kimi Code DesktopmacOS · Apple Silicon](https://code.kimi.ai/kimi-code/desktop/download/KimiCode-mac-arm64.dmg)
 
-[Kimi Code DesktopmacOS · Intel](https://code.kimi.com/kimi-code/desktop/download/KimiCode-mac-x64.dmg)
+[Kimi Code DesktopmacOS · Intel](https://code.kimi.ai/kimi-code/desktop/download/KimiCode-mac-x64.dmg)
 
-[Kimi Code DesktopWindows](https://code.kimi.com/kimi-code/desktop/download/KimiCode-win-x64.exe)
+[Kimi Code DesktopWindows](https://code.kimi.ai/kimi-code/desktop/download/KimiCode-win-x64.exe)
 
-[Kimi Code DesktopLinux · AppImage↓](https://code.kimi.com/kimi-code/desktop/download/KimiCode-linux-x86_64.AppImage)
+[Kimi Code DesktopLinux · AppImage↓](https://code.kimi.ai/kimi-code/desktop/download/KimiCode-linux-x86_64.AppImage)
 
-[Kimi Code DesktopLinux · DEB↓](https://code.kimi.com/kimi-code/desktop/download/KimiCode-linux-amd64.deb)
+[Kimi Code DesktopLinux · DEB↓](https://code.kimi.ai/kimi-code/desktop/download/KimiCode-linux-amd64.deb)
 
-[Kimi Code DesktopLinux · RPM↓](https://code.kimi.com/kimi-code/desktop/download/KimiCode-linux-x86_64.rpm)
+[Kimi Code DesktopLinux · RPM↓](https://code.kimi.ai/kimi-code/desktop/download/KimiCode-linux-x86_64.rpm)
 
 After installing, open the app and sign in with your Kimi account as prompted—no API Key management needed. See [Desktop Quick Start](kimi-code-desktop/getting-started.md) for more.
 
@@ -75,12 +75,12 @@ For developers who prefer terminal operations. Chat with AI in the terminal, let
 
 ```bash
 # macOS / Linux
-curl -fsSL https://code.kimi.com/kimi-code/install.sh | bash
+curl -fsSL https://code.kimi.ai/kimi-code/install.sh | bash
 ```
 
 ```powershell
 # Windows (PowerShell)
-irm https://code.kimi.com/kimi-code/install.ps1 | iex
+irm https://code.kimi.ai/kimi-code/install.ps1 | iex
 ```
 
 After installation, run `kimi` in the terminal to start; on first use, log in to the Kimi Code platform with the `/login` command to complete the connection — no need to manually manage an API Key.
@@ -108,8 +108,8 @@ Choose the corresponding address as needed:
 
 | Protocol | Base URL | Common Endpoint Examples |
 | --- | --- | --- |
-| OpenAI Compatible (Chat Completions and Responses protocols) | China: `https://api.kimi.com/coding/v1` Overseas: `https://api.kimi.ai/coding/v1` | `https://api.kimi.com/coding/v1/chat/completions` `https://api.kimi.com/coding/v1/responses` |
-| Anthropic Compatible | China: `https://api.kimi.com/coding/` Overseas: `https://api.kimi.ai/coding/` | `https://api.kimi.com/coding/v1/messages` |
+| OpenAI Compatible (Chat Completions and Responses protocols) | China: `https://api.kimi.com/coding/v1` Overseas: `https://api.kimi.ai/coding/v1` | `https://api.kimi.ai/coding/v1/chat/completions` `https://api.kimi.ai/coding/v1/responses` |
+| Anthropic Compatible | China: `https://api.kimi.com/coding/` Overseas: `https://api.kimi.ai/coding/` | `https://api.kimi.ai/coding/v1/messages` |
 
 #### Model IDs
 
@@ -130,7 +130,7 @@ See [Model configuration](kimi-code/models.md) for model capabilities and setup 
 
 #### Obtaining an API Key
 
-Kimi members can create and manage API Keys in the [Kimi Code Console](https://www.kimi.com/code/console) (up to 5 keys; each is shown only once upon creation—please keep it safe).
+Kimi members can create and manage API Keys in the [Kimi Code Console](https://www.kimi.ai/code/console) (up to 5 keys; each is shown only once upon creation—please keep it safe).
 
 #### Configuring in Third-Party Tools
 

@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "自定义主题"
 lang: zh
 menu: "Kimi Code CLI / 定制化与集成"

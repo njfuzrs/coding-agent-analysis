@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "Input and Context"
 lang: en
 menu: "Kimi Code Desktop"
@@ -20,7 +20,7 @@ When describing a task, state the goal first, then add relevant information—th
 | --- | --- | --- |
 | Add attachments | Paste, drag, or click **+** | Upload screenshots, documents, images, videos, or other materials as context for the current task |
 | Insert `@` mentions | Type `@` | Reference workspace files or folders, including files ignored by `.gitignore`, so the Agent can locate the relevant code or material. With experimental [Session mentions](settings-and-extensions.md#lab) enabled, open Sessions to search for and reference other sessions |
-| Insert `/` commands | Type `/` | Invoke built-in commands or saved extension commands to reuse fixed workflows |
+| Insert `/` commands | Type `/` | Invoke built-in commands or saved extension commands to reuse fixed workflows; type `/` after a space or newline mid-draft to insert a [skill tag](settings-and-extensions.md#skills) directly |
 | Screenshot | Click **+** and choose Screenshot, or use the shortcut macOS: `Shift + Cmd + S` Windows: `Shift + Ctrl + S` | Select a screen region and add comments, or inspect magnified pixels and coordinates under the cursor and copy HEX or RGBA color values; grant the permission as prompted on first use |
 | Comment and add to conversation | Select content, then choose **Comment** or **Add to conversation** | Quote text, code, or tool results from the conversation into the current task, making it easier to follow up or adjust direction |
 

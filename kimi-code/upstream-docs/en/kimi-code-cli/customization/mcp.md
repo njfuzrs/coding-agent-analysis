@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "Model Context Protocol"
 lang: en
 menu: "Kimi Code CLI / Customization and Integrations"
@@ -12,7 +12,7 @@ source: https://www.kimi.com/code/docs/en/kimi-code-cli/customization/mcp.html
 
 [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) is an open protocol that lets models safely call external tools, such as reading GitHub issues, querying databases, or operating the local file system. Kimi Code CLI acts as an MCP client to connect these servers and makes their tools available to the agent alongside built-in tools.
 
-To connect an MCP server, choose a connection method and add it to `mcp.json`, or run `/mcp-config` in the TUI. Tools go straight into the model's top-level tool list by default; when you connect many servers, you can enable on-demand loading to save context.
+To connect an MCP server, choose a connection method and add it to `mcp.json`, or run `/mcp-config` in the TUI. Tools load on demand by default to save context; session startup waits at most 2 seconds for initial tool discovery while slower servers keep connecting in the background.
 
 ## Connection methods
 
@@ -27,10 +27,12 @@ Choose a connection method based on how the server runs; prefer HTTP or stdio fo
 Configuration has two levels, and a project-level entry overrides a user-level entry with the same name:
 
 - **User level**: `~/.kimi-code/mcp.json`, shared across projects, or `$KIMI_CODE_HOME/mcp.json` when `KIMI_CODE_HOME` is set.
-- **Project level**: `.kimi-code/mcp.json` in the working directory, effective only for the current repository.
+- **Project level**: `.kimi-code/mcp.json` at the repository root, effective only for that repository. Starting in a subdirectory still reads the repository-root file, and each worktree reads its own.
 
-Run `/mcp-config` in the TUI to add, edit, or remove servers interactively, and `/mcp` to check connection status. Changes take effect as follows:
+Run `/mcp-config` in the TUI to add, edit, or remove servers interactively, and `/mcp` to check connection status. Servers merge and take effect according to the following rules.
 
+- **Partial overrides**: A project-level entry without connection fields such as `command`, `url`, or `transport` may set only `enabled`, `deferred`, `enabledTools`, or `disabledTools` to reuse a same-named user-level server's connection settings and adjust it per project; for example, `{ "enabled": false }` disables that server for the current project. Adding credential fields such as `env` or `headers` to a partial entry is also rejected as invalid configuration.
+- **Connection sharing**: Disabled servers and lower-priority servers shadowed by a same-named higher-priority entry never start a process or connect. Sessions in the same project share underlying MCP connections, and a shared connection closes only after the last session using it exits.
 - **Editing `mcp.json` or installing a new plugin**: applies only to sessions created later.
 - **Deleting a server**: does not interrupt open sessions; its tools stay visible but calls fail with a removal notice, `/mcp` shows `removed`, and new sessions do not register it.
 - **Managing in `/plugins`**: disabling or removing a server makes calls in open sessions fail immediately; adding or enabling one connects it to open sessions right away.
@@ -67,7 +69,7 @@ Optional fields:
 | `headers` | `Record<string, string>` | HTTP, SSE | Static request headers appended to every request |
 | `bearerTokenEnvVar` | `string` | HTTP, SSE | Name of an environment variable containing a bearer token |
 | `enabled` | `boolean` | All | Set to `false` to disable this server |
-| `deferred` | `boolean` | All | Experimental: set to `true` to let the model load this server's tools on demand; defaults to global `default_deferred` (`false` when unset). See Loading tools on demand |
+| `deferred` | `boolean` | All | Set to `false` to put tools directly into the top-level list; defaults to global `default_deferred` (load on demand). See Loading tools on demand |
 | `startupTimeoutMs` | `number` | All | Connection timeout from `1` to `2147483647` ms; default `30000` |
 | `toolTimeoutMs` | `number` | All | Single tool-call timeout from `1` to `2147483647` ms |
 | `enabledTools` | `string[]` | All | Tool allowlist |
@@ -88,15 +90,16 @@ After you approve an MCP authentication tool call in chat, you still need to con
 
 Because a project-level `mcp.json` can run local commands, Kimi Code enables it only in trusted workspaces:
 
-- **Interactive sessions**: When Kimi Code finds MCP servers in an untrusted folder, the workspace trust prompt lists each server's transport and launch target with `Trust this folder` selected by default. Review the command, arguments, or remote URL before confirming; choosing `Don't trust` leaves project-level servers disabled for that folder.
-- **Headless runs**: Commands such as `kimi -p` in CI cannot show a prompt, so project-level servers stay disabled in untrusted workspaces. Set [`KIMI_CODE_TRUST_WORKSPACE`](../configuration/env-vars.md#environment-switches) to `1` to trust the current process, or set `[workspace] require_trust = false` in `config.toml` to disable the check globally only when every workspace is trusted; see [Configuration files](../configuration/config-files.md#workspace).
+- **Interactive sessions**: When Kimi Code finds MCP servers in an untrusted project, the terminal lists each server's transport and launch target. Review the command, arguments, or remote URL and choose `Trust and continue` to enable them, or `Exit` to quit without enabling them.
+- **Headless runs**: Commands such as `kimi -p` in CI cannot show a prompt, so project-level servers stay disabled in untrusted workspaces. Set [`KIMI_CODE_TRUST_WORKSPACE`](../configuration/env-vars.md#environment-switches) to `1` to trust the current process, or set [`[workspace] require_trust = false`](./../configuration/config-files.html#workspace-trust) in `config.toml` to disable the check globally only when every workspace is trusted.
 
 ## Connection, timeouts, and reconnection
 
-Dropped connections retry automatically with backoff. Adjust timeout and reconnection settings in `config.toml` or environment variables:
+Initial discovery has a wait cap and dropped connections retry automatically, so slow startups and temporary drops do not block conversation. Adjust runtime settings in `config.toml` or environment variables.
 
 | Behavior | `[mcp]` field / environment variable | Default |
 | --- | --- | --- |
+| Initial discovery wait cap | `startup_wait_ms` / `KIMI_MCP_STARTUP_WAIT_MS` | `2000` ms; `0` skips waiting |
 | Connection timeout | `startup_timeout_ms` / `KIMI_MCP_STARTUP_TIMEOUT_MS` | `30000` ms |
 | Single tool-call timeout | `tool_timeout_ms` / `KIMI_MCP_TOOL_TIMEOUT_MS` | Per-server `toolTimeoutMs` |
 | First reconnect delay | `reconnect_initial_delay_ms` / `KIMI_MCP_RECONNECT_INITIAL_DELAY_MS` | `5000` ms |
@@ -104,7 +107,9 @@ Dropped connections retry automatically with backoff. Adjust timeout and reconne
 
 Timeout precedence is: server field > environment variable > `config.toml` > built-in default. See [Configuration files](../configuration/config-files.md#mcp).
 
-**Automatic reconnection**: When a workspace-level MCP server cannot be reached at startup or drops unexpectedly, it reconnects with exponential backoff up to the maximum delay, and its tools come back automatically once reachable. Permanent failures such as an unknown command, invalid configuration, or rejected static credentials are not retried and stay `failed`; session-scoped ephemeral servers are not retried either.
+**Startup waiting**: When the wait cap is reached, the session freezes its tool baseline with the tools already available and starts the conversation. Servers still starting keep connecting in the background up to their `startupTimeoutMs` before timing out. Once a slow server connects, its tools are announced in a reminder: models with dynamic tool loading can load and call them in subsequent steps, while models without dynamic tool loading do not receive them in the top-level tool list for the current session. Increase `[mcp] startup_wait_ms` if those models need a slow server's tools from the first request.
+
+**Automatic reconnection**: HTTP and SSE servers that fail at startup, as well as any server whose established connection drops unexpectedly, reconnect with exponential backoff up to the maximum delay. A stdio server that fails its initial startup stays `failed` because each attempt spawns a new child process; fix the issue and reconnect it manually from `/mcp`. Permanent failures such as an unknown command, invalid configuration, or rejected static credentials are never retried.
 
 ## Running stdio servers in a remote environment
 
@@ -153,17 +158,18 @@ A remote server inherits `PATH`, `HOME`, and other base variables from the targe
 
 ## Loading tools on demand
 
-MCP tools go straight into the top-level tool list by default. When you connect many servers or a server exposes many tools, you can enable on-demand loading so the model sees tool names first and loads full schemas through the built-in `select_tools` tool only when needed.
+To save context, every MCP server's tools load on demand by default: the model sees tool names first and loads full schemas through the built-in `select_tools` tool only when needed.
 
-- **Prerequisite**: The current model must declare the `dynamically_loaded_tools` capability. Official models declare it automatically; for other models, add it to `capabilities` in `config.toml` — see [Configuration files](../configuration/config-files.md#models). Models without this capability ignore the flag and receive tools as ordinary declarations.
-- **Tool disclosure**: Initially deferred tool names are disclosed in a reminder, and later additions and removals are announced as deltas. Duplicate declarations prefer the top-level list.
+- **Prerequisite**: The current model must declare the `dynamically_loaded_tools` capability. Official models declare it automatically; for other models, add it to `capabilities` in `config.toml` — see [Configuration files](../configuration/config-files.md#models).
+- **Tool disclosure**: Models with dynamic loading receive initially deferred tool names in a reminder, and tools from servers that finish connecting after startup as well as later additions and removals are announced as deltas. Duplicate declarations prefer the top-level list.
+- **Frozen baseline**: Models without dynamic loading freeze their top-level tool list when initial discovery ends and receive all baseline MCP tools as ordinary inline declarations. Tools discovered after the baseline freezes, whether from a server that connects after `startup_wait_ms` or from a `tools/list_changed` notification on a connected server, are only announced in a reminder and are not added to the top-level list so the prompt cache prefix stays intact. Start a new session or increase `[mcp] startup_wait_ms` to call them directly on these models.
 
-### Enabling on-demand loading
+### Changing how tools load
 
-Enable it per server or globally:
+To keep tools in the top-level list, disable deferred loading for a single server or globally.
 
-- **Single server**: Set `"deferred": true` in `mcp.json`.
-- **Global default**: Set `default_deferred = true` under `[mcp]` in `config.toml` — see [Configuration files](../configuration/config-files.md#mcp); an individual server can still opt out with `deferred: false`.
+- **Single server**: Set `"deferred": false` in `mcp.json`.
+- **Global default**: Set `default_deferred = false` under `[mcp]` in `config.toml` — see [Configuration files](../configuration/config-files.md#mcp).
 
 The server field always overrides the global default, and authentication tools exposed before OAuth completes follow the same field. The setting is captured when a server connects, so reconnect the server or restart the process after changing it.
 
@@ -172,7 +178,7 @@ The server field always overrides the global default, and authentication tools e
   "mcpServers": {
     "github": {
       "url": "https://mcp.example.com/mcp",
-      "deferred": true
+      "deferred": false
     }
   }
 }

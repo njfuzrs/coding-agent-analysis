@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "错误参考（Error Reference）"
 lang: zh
 menu: "Kimi Code"

@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "FAQ and Troubleshooting"
 lang: en
 menu: "Kimi Code Desktop"
@@ -14,17 +14,17 @@ source: https://www.kimi.com/code/docs/en/kimi-code-desktop/help.html
 
 There are two macOS installers: the Apple Silicon build for Macs with M-series chips, and the Intel build for Intel-based Macs. Check your chip in the Apple menu under About This Mac. Windows users should download the Windows installer. On x86_64 Linux, choose AppImage for a portable package, DEB for Debian/Ubuntu-based distributions, or RPM for Fedora/RHEL-based distributions.
 
-[Kimi Code DesktopmacOS · Apple Silicon↓](https://code.kimi.com/kimi-code/desktop/download/KimiCode-mac-arm64.dmg)
+[Kimi Code DesktopmacOS · Apple Silicon↓](https://code.kimi.ai/kimi-code/desktop/download/KimiCode-mac-arm64.dmg)
 
-[Kimi Code DesktopmacOS · Intel↓](https://code.kimi.com/kimi-code/desktop/download/KimiCode-mac-x64.dmg)
+[Kimi Code DesktopmacOS · Intel↓](https://code.kimi.ai/kimi-code/desktop/download/KimiCode-mac-x64.dmg)
 
-[Kimi Code DesktopWindows↓](https://code.kimi.com/kimi-code/desktop/download/KimiCode-win-x64.exe)
+[Kimi Code DesktopWindows↓](https://code.kimi.ai/kimi-code/desktop/download/KimiCode-win-x64.exe)
 
-[Kimi Code DesktopLinux · AppImage↓](https://code.kimi.com/kimi-code/desktop/download/KimiCode-linux-x86_64.AppImage)
+[Kimi Code DesktopLinux · AppImage↓](https://code.kimi.ai/kimi-code/desktop/download/KimiCode-linux-x86_64.AppImage)
 
-[Kimi Code DesktopLinux · DEB↓](https://code.kimi.com/kimi-code/desktop/download/KimiCode-linux-amd64.deb)
+[Kimi Code DesktopLinux · DEB↓](https://code.kimi.ai/kimi-code/desktop/download/KimiCode-linux-amd64.deb)
 
-[Kimi Code DesktopLinux · RPM↓](https://code.kimi.com/kimi-code/desktop/download/KimiCode-linux-x86_64.rpm)
+[Kimi Code DesktopLinux · RPM↓](https://code.kimi.ai/kimi-code/desktop/download/KimiCode-linux-x86_64.rpm)
 
 ## Why can't I use the official Kimi models?
 

@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "Claude Code"
 lang: en
 menu: "Third-Party Tools"
@@ -14,10 +14,10 @@ source: https://www.kimi.com/code/docs/en/third-party-tools/claude-code.html
 
 ## Before You Start
 
-- Make sure you have subscribed to [Kimi membership](https://www.kimi.com/membership/pricing?from=) and activated Kimi Code benefits.
+- Make sure you have subscribed to [Kimi membership](https://www.kimi.ai/membership/pricing?from=) and activated Kimi Code benefits.
 - Obtain an API Key:
   
-    1. Go to the [Kimi Code Console](https://www.kimi.com/code/console);
+    1. Go to the [Kimi Code Console](https://www.kimi.ai/code/console);
     2. Click "Create API Key", enter a name and confirm;
     3. Copy the generated key and keep it safe (the full key cannot be viewed again after closing the dialog).
 

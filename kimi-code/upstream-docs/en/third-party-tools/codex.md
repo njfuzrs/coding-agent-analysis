@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "Using Kimi in Codex"
 lang: en
 menu: "Third-Party Tools"
@@ -34,7 +34,7 @@ Before configuring, check your membership tier (see [Membership Benefits](../kim
 
 ## Prerequisites
 
-1. Create and save an API Key in the [Kimi Code Console](https://www.kimi.com/code/console).
+1. Create and save an API Key in the [Kimi Code Console](https://www.kimi.ai/code/console).
 2. Install Codex CLI:
 
 ```bash

@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "Model Context Protocol"
 lang: zh
 menu: "Kimi Code CLI / 定制化与集成"
@@ -12,7 +12,7 @@ source: https://www.kimi.com/code/docs/kimi-code-cli/customization/mcp.html
 
 [Model Context Protocol（MCP）](https://modelcontextprotocol.io/) 是一个开放协议，让模型可以安全地调用外部工具，例如读取 GitHub issues、查询数据库或操作本地文件。Kimi Code CLI 作为 MCP client 连接这些 server，把外部工具与内置工具一起交给 Agent 使用。
 
-接入一个 MCP server 只需选择连接方式并写入 `mcp.json`，或在 TUI 中运行 `/mcp-config` 交互式添加。工具默认直接进入模型的顶层工具列表；接入的 server 较多时，可开启按需加载以节省上下文。
+接入一个 MCP server 只需选择连接方式并写入 `mcp.json`，或在 TUI 中运行 `/mcp-config` 交互式添加。工具默认按需加载以节省上下文；会话启动最多等待首轮工具发现 2 秒，慢启动的 server 会在后台继续连接。
 
 ## 接入方式
 
@@ -27,10 +27,12 @@ source: https://www.kimi.com/code/docs/kimi-code-cli/customization/mcp.html
 配置分用户级和项目级两层，同名 server 以项目级为准：
 
 - **用户级**：`~/.kimi-code/mcp.json`，跨项目共享；设置 `KIMI_CODE_HOME` 时位于 `$KIMI_CODE_HOME/mcp.json`。
-- **项目级**：工作目录下的 `.kimi-code/mcp.json`，只对当前仓库生效。
+- **项目级**：仓库根目录下的 `.kimi-code/mcp.json`，只对当前仓库生效。在仓库子目录启动时同样读取根目录配置，每个 worktree 读取各自的文件。
 
-在 TUI 中运行 `/mcp-config` 可交互式增删改 server，运行 `/mcp` 查看连接状态。配置变更的生效范围如下：
+在 TUI 中运行 `/mcp-config` 可交互式增删改 server，运行 `/mcp` 查看连接状态。server 的合并与生效遵循以下规则。
 
+- **局部覆盖**：项目级条目若未写 `command`、`url`、`transport` 等连接字段，只能设置 `enabled`、`deferred`、`enabledTools`、`disabledTools`，用于复用用户级同名 server 的连接配置并按项目调整；例如写入 `{ "enabled": false }` 可在当前项目禁用该 server。局部条目一旦带 `env`、`headers` 等凭证字段也会报错。
+- **连接共享**：被禁用或被高优先级同名条目覆盖的 server 不会启动进程或连接。同一项目下的多个会话共享底层 MCP 连接，最后一个使用该连接的会话退出时才关闭。
 - **编辑 `mcp.json` 或安装新 plugin**：只对之后新建的会话生效。
 - **删除 server**：不打断当前会话；工具在当前会话中保留但调用报错，`/mcp` 显示 `removed`，新会话不再注册。
 - **在 `/plugins` 中管理**：禁用或移除后当前会话调用立即报错；新增或启用后立即连接到当前会话。
@@ -67,7 +69,7 @@ source: https://www.kimi.com/code/docs/kimi-code-cli/customization/mcp.html
 | `headers` | `Record<string, string>` | HTTP、SSE | 附加到每次请求的静态请求头 |
 | `bearerTokenEnvVar` | `string` | HTTP、SSE | 存放 bearer token 的环境变量名 |
 | `enabled` | `boolean` | 全部 | 设为 `false` 禁用该 server |
-| `deferred` | `boolean` | 全部 | 实验功能：设为 `true` 时由模型按需加载该 server 的工具；缺省取全局 `default_deferred`，默认 `false`，见 按需加载工具 |
+| `deferred` | `boolean` | 全部 | 设为 `false` 让工具直接进入顶层列表；缺省取全局 `default_deferred`，默认按需加载，见 按需加载工具 |
 | `startupTimeoutMs` | `number` | 全部 | 连接超时，范围 `1` 到 `2147483647` 毫秒，默认 `30000` |
 | `toolTimeoutMs` | `number` | 全部 | 单次工具调用超时，范围 `1` 到 `2147483647` 毫秒 |
 | `enabledTools` | `string[]` | 全部 | 工具白名单 |
@@ -82,21 +84,22 @@ Plugins 也可以在 manifest 中声明 MCP servers，默认启用，详见 [Plu
 
 静态凭证用 `headers` 或 `bearerTokenEnvVar` 传入；需要 OAuth 时，运行 `/mcp-config login <server-name>` 完成浏览器授权。
 
-Agent 调用 MCP 授权工具并获准执行后，仍需在服务商网页确认授权：桌面端会打开系统浏览器，网页端点击聊天卡片上的「打开授权页」。浏览器未打开或被误关时，再次点击该按钮即可继续，无需重发消息。
+Agent 调用 MCP 授权工具并获准执行后，仍需在服务商网页确认授权：桌面端会打开系统浏览器，网页端点击聊天卡片上的“打开授权页”。浏览器未打开或被误关时，再次点击该按钮即可继续，无需重发消息。
 
 ## 工作区信任
 
 项目级 `mcp.json` 可以执行本地命令，因此只在受信任的工作区启用：
 
-- **交互式会话**：发现未信任文件夹的项目级 MCP server 时，信任提示会列出传输方式和启动目标，默认选中 `Trust this folder`。核对命令、参数或远程 URL 后确认即可启用；选择 `Don't trust` 则不启用该文件夹的项目级 server。
-- **无头运行**：CI 中的 `kimi -p` 等场景无法弹窗确认，未信任工作区的项目级 server 默认禁用。可将 [`KIMI_CODE_TRUST_WORKSPACE`](../configuration/env-vars.md#运行时开关) 设为 `1` 信任当前进程，或在 `config.toml` 中设置 `[workspace] require_trust = false` 全局关闭检查；后者仅在所有工作区均可信时使用，字段说明见 [配置文件](../configuration/config-files.md#workspace)。
+- **交互式会话**：发现未信任项目的 MCP server 时，终端会列出传输方式和启动目标。核对命令、参数或远程 URL 后选择 `Trust and continue` 启用；选择 `Exit` 则退出且不启用。
+- **无头运行**：CI 中的 `kimi -p` 等场景无法弹窗确认，未信任工作区的项目级 server 默认禁用。可将 [`KIMI_CODE_TRUST_WORKSPACE`](../configuration/env-vars.md#运行时开关) 设为 `1` 信任当前进程，或在 `config.toml` 中设置 [`[workspace] require_trust = false`](./../configuration/config-files.html#workspace-trust) 全局关闭检查；后者仅在所有工作区均可信时使用。
 
 ## 连接、超时与重连
 
-临时断连会自动按退避策略重试，超时与重连参数可在 `config.toml` 或环境变量中统一调整：
+首轮工具发现有等待上限，断连后会自动重试，因此慢启动和临时断连不会阻塞对话。运行参数可在 `config.toml` 或环境变量中统一调整。
 
 | 行为 | `[mcp]` 字段 / 环境变量 | 默认值 |
 | --- | --- | --- |
+| 首轮发现等待上限 | `startup_wait_ms` / `KIMI_MCP_STARTUP_WAIT_MS` | `2000` 毫秒，`0` 表示不等待 |
 | 连接超时 | `startup_timeout_ms` / `KIMI_MCP_STARTUP_TIMEOUT_MS` | `30000` 毫秒 |
 | 单次调用超时 | `tool_timeout_ms` / `KIMI_MCP_TOOL_TIMEOUT_MS` | 按 server 的 `toolTimeoutMs` 设置 |
 | 重连首次等待 | `reconnect_initial_delay_ms` / `KIMI_MCP_RECONNECT_INITIAL_DELAY_MS` | `5000` 毫秒 |
@@ -104,7 +107,9 @@ Agent 调用 MCP 授权工具并获准执行后，仍需在服务商网页确认
 
 超时优先级为 server 字段 > 环境变量 > `config.toml` > 内置默认，详见 [配置文件](../configuration/config-files.md#mcp)。
 
-**自动重连**：workspace 级 MCP server 启动时连不上或意外断连时按指数退避重连，每次尝试后等待时间翻倍，直到达到上限；server 恢复可达后，工具会自动回来。命令不存在、配置非法、静态凭据被拒等永久性失败不会重试并保持 `failed`；session 级临时挂载的 server 同样不重试。
+**启动等待**：到达等待上限后，会话以当时已就绪的工具冻结本会话的工具基线并开始对话；未连上的 server 继续在后台启动，直到各自的 `startupTimeoutMs` 才判定超时。慢 server 连上后会通过提醒告知模型：支持动态加载的模型可在后续步骤按需加载调用；不支持动态加载的模型在当前会话的顶层列表中不会包含这些工具，如需在首个请求就使用，请调大 `[mcp] startup_wait_ms`。
+
+**自动重连**：HTTP/SSE 启动失败或连接意外中断时按指数退避重连，每次尝试后等待时间翻倍，直到达到上限。stdio 首次启动失败保持 `failed`，因为每次重试都会拉起新子进程，需排除故障后在 `/mcp` 手动重连。命令不存在、配置非法、静态凭据被拒等永久性失败不会自动重试。
 
 ## 在远程环境中运行 stdio server
 
@@ -153,17 +158,18 @@ defaultCwd = "/srv/work"
 
 ## 按需加载工具
 
-MCP 工具默认直接进入顶层列表；接入的 server 或工具较多时，可开启按需加载，让模型先看到工具名称，需要时通过内置的 `select_tools` 加载完整定义，节省上下文。
+为节省上下文，所有 MCP server 的工具默认按需加载：模型先看到工具名称，需要时通过内置的 `select_tools` 加载完整定义。
 
-- **生效条件**：当前模型需声明 `dynamically_loaded_tools` 能力。官方模型自动声明；其他模型需在 `config.toml` 的 `capabilities` 中追加，见 [配置文件](../configuration/config-files.md#models)。不支持动态加载的模型忽略该标记，按普通声明接收工具。
-- **工具披露**：开启后，初始未加载的工具以提醒形式披露名称，后续增删的工具通过增量公告下发。同名重复声明优先保留顶层列表。
+- **生效条件**：当前模型需声明 `dynamically_loaded_tools` 能力。官方模型自动声明；其他模型需在 `config.toml` 的 `capabilities` 中追加，见 [配置文件](../configuration/config-files.md#models)。
+- **工具披露**：支持动态加载的模型先收到初始工具名提醒，会话启动后才连上的 server 以及后续增删的工具通过增量公告下发；同名重复声明优先保留顶层列表。
+- **基线冻结**：不支持动态加载的模型在首轮发现结束时冻结顶层工具列表，基线内的 MCP 工具全部按普通声明发送。冻结后新发现的工具，无论是超过 `startup_wait_ms` 才连上的 server 还是已连接 server 发出的 `tools/list_changed` 通知，都仅以提醒告知而不加入顶层列表，以保持提示词缓存前缀稳定。在这类模型上直接调用这些工具，需新开会话或调大 `[mcp] startup_wait_ms`。
 
-### 开启按需加载
+### 调整加载方式
 
-可按单个 server 或全局开启：
+需要工具常驻顶层列表时，可按单个 server 或全局关闭按需加载。
 
-- **单个 server**：在 `mcp.json` 中设 `"deferred": true`。
-- **全局默认**：在 `config.toml` 的 `[mcp]` 下设 `default_deferred = true`，见 [配置文件](../configuration/config-files.md#mcp)；单个 server 可用 `deferred: false` 排除。
+- **单个 server**：在 `mcp.json` 中设 `"deferred": false`。
+- **全局默认**：在 `config.toml` 的 `[mcp]` 下设 `default_deferred = false`，见 [配置文件](../configuration/config-files.md#mcp)。
 
 server 字段始终优先于全局默认，OAuth 完成前暴露的认证工具也遵循该字段。配置在 server 连接时固化，修改后需重连该 server 或重启进程才会生效。
 
@@ -172,7 +178,7 @@ server 字段始终优先于全局默认，OAuth 完成前暴露的认证工具�
   "mcpServers": {
     "github": {
       "url": "https://mcp.example.com/mcp",
-      "deferred": true
+      "deferred": false
     }
   }
 }

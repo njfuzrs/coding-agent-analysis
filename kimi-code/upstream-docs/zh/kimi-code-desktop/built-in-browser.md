@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "内置浏览器"
 lang: zh
 menu: "Kimi Code Desktop"

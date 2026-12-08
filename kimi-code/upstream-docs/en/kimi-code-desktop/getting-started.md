@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "Quick Start"
 lang: en
 menu: "Kimi Code Desktop"
@@ -34,7 +34,7 @@ On first launch, follow the Kimi OAuth authorization flow, or skip it for now. W
 
 ### Use official Kimi models
 
-After signing in with your Kimi account, Desktop uses the official models available to your account. You can confirm the current model in the model picker inside the Composer, or view available models and model permissions in Settings.
+After signing in with your Kimi account, Desktop uses the official models available to your account. In the Composer model menu, you can search for models, pick from recently used models, and adjust reasoning effort in the thinking submenu, or view available models and model permissions in Settings.
 
 Accounts without a Kimi membership cannot use the official models directly, and available models vary by membership plan. Open the membership entry from the account area to review and choose a plan. You can check your plan's usage in the account area at the lower-left of the app or in Settings. See [Membership Benefits](../kimi-code/membership.md) and [Model Configuration](../kimi-code/models.md) for details.
 

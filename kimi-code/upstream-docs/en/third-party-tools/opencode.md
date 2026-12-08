@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "Using Kimi in OpenCode"
 lang: en
 menu: "Third-Party Tools"
@@ -54,7 +54,7 @@ $ opencode auth login
 └
 ```
 
-> API Keys can be created and managed in the [Kimi Code Console](https://www.kimi.com/code/console) (up to 5 keys; each key is shown only once at creation).
+> API Keys can be created and managed in the [Kimi Code Console](https://www.kimi.ai/code/console) (up to 5 keys; each key is shown only once at creation).
 
 ## Launch and use
 

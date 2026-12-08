@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """校验全目录的基线声明一致性。
 
-检查四项：
-  1. 每个章节目录的 README.md 与节文件（NN-*.md）必须有基线声明行
+检查五项：
+  1. 每个章节/形态目录（NN-章名/、forms/）下所有 .md 必须有基线声明行
   2. 基线声明的格式必须统一为：> **基线**：`<sha>`（<YYYY-MM-DD>），见 [...]
   3. 基线 sha 必须在 00-baseline.md 的允许集合内（主快照 或 §二 已登记的快照）
   4. 非主快照的章，必须在 00-baseline.md §二 的快照登记表里出现
+  5. 文档镜像不得落后于代码截面：upstream-docs/ 下每页的 last_verified 不得早于 §一 的「快照日期」
 
 用法：
     python3 scripts/check-baseline.py            # 检查，有问题退出码 1
@@ -68,19 +69,22 @@ def main():
         print(f'已登记的其他快照：{sorted(s for s in registered if s != main_sha) or "（无）"}')
         print()
 
-    # 章节目录：NN-章名/
-    chapter_dirs = sorted(
+    # 需要基线声明的目录：章节（NN-章名/）+ forms/（含结论性内容，但不在章节目录下）
+    baseline_dirs = sorted(
         d for d in glob.glob(os.path.join(ROOT, '[0-9][0-9]-*'))
         if os.path.isdir(d)
     )
-    if not chapter_dirs:
-        print('未找到章节目录（NN-章名/）')
+    forms_dir = os.path.join(ROOT, 'forms')
+    if os.path.isdir(forms_dir):
+        baseline_dirs.append(forms_dir)
+    if not baseline_dirs:
+        print('未找到需要基线声明的目录（NN-章名/ 或 forms/）')
         return 1
 
     checked = 0
-    for cdir in chapter_dirs:
+    for cdir in baseline_dirs:
         chapter = os.path.basename(cdir)
-        md_files = sorted(glob.glob(os.path.join(cdir, '*.md')))
+        md_files = sorted(glob.glob(os.path.join(cdir, '**', '*.md'), recursive=True))
         if not md_files:
             problems.append(f'{chapter}/：目录下没有任何 .md')
             continue
@@ -133,7 +137,31 @@ def main():
         if warnings:
             print()
 
-    print(f'检查 {len(chapter_dirs)} 章 / {checked} 个文件')
+    # 5. 文档镜像不得落后于代码截面（换代必须同时重抓镜像）
+    mirror_dir = os.path.join(ROOT, 'upstream-docs')
+    mirror_pages = 0
+    if os.path.isdir(mirror_dir):
+        date_m = re.search(r'\|\s*快照日期\s*\|\s*(\d{4}-\d{2}-\d{2})\s*\|', text)
+        if not date_m:
+            problems.append('00-baseline.md 里找不到「快照日期」行，无法校验文档镜像截面')
+        else:
+            main_date = date_m.group(1)
+            stale = []
+            for fp in glob.glob(os.path.join(mirror_dir, '**', '*.md'), recursive=True):
+                mirror_pages += 1
+                lm = re.search(r'^last_verified:\s*(\d{4}-\d{2}-\d{2})\s*$', read(fp), re.M)
+                if lm and lm.group(1) < main_date:
+                    stale.append((os.path.relpath(fp, ROOT), lm.group(1)))
+            if stale:
+                detail = '\n'.join(f'      {p}（{d}）' for p, d in sorted(stale)[:5])
+                more = f'\n      …另有 {len(stale) - 5} 页' if len(stale) > 5 else ''
+                problems.append(
+                    f'文档镜像落后于代码截面：{len(stale)}/{mirror_pages} 页的 last_verified 早于主快照日期 {main_date}\n'
+                    f'      须重抓镜像（`bun run scripts/sync-kimi-code-docs.ts`）并重校 01 章行号引用\n'
+                    f'{detail}{more}'
+                )
+
+    print(f'检查 {len(baseline_dirs)} 个目录 / {checked} 个文件' + (f' / 镜像 {mirror_pages} 页' if mirror_pages else ''))
 
     if problems:
         print(f'\n发现 {len(problems)} 个问题：\n')

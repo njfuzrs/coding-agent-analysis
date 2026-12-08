@@ -1,24 +1,44 @@
 {
  "pages": {
-  "zh/kimi-code/membership": {
-   "path": "zh/kimi-code/membership.md",
-   "hash": "7193e52eb484bf4e",
-   "title": "会员权益"
+  "zh/index": {
+   "path": "zh/index.md",
+   "hash": "0c2b61729e1f2086",
+   "title": "Kimi Code 概览"
   },
   "zh/kimi-code/error-reference": {
    "path": "zh/kimi-code/error-reference.md",
    "hash": "d5f91cb01f640984",
    "title": "错误参考（Error Reference）"
   },
-  "zh/kimi-code/whats-new": {
-   "path": "zh/kimi-code/whats-new.md",
-   "hash": "ce9a13ce2f23826c",
-   "title": "最新动态"
+  "zh/kimi-code/membership": {
+   "path": "zh/kimi-code/membership.md",
+   "hash": "7193e52eb484bf4e",
+   "title": "会员权益"
   },
   "zh/kimi-code/contact-and-feedback": {
    "path": "zh/kimi-code/contact-and-feedback.md",
    "hash": "cab1b63a13c10ede",
    "title": "联系与反馈"
+  },
+  "zh/kimi-code/community-guidelines": {
+   "path": "zh/kimi-code/community-guidelines.md",
+   "hash": "bc336688aa2c7bde",
+   "title": "Kimi Code 社区倡议"
+  },
+  "zh/kimi-code/models": {
+   "path": "zh/kimi-code/models.md",
+   "hash": "0da1f653611ce9c0",
+   "title": "模型配置"
+  },
+  "zh/kimi-code/faq": {
+   "path": "zh/kimi-code/faq.md",
+   "hash": "7562ac4f19c2a064",
+   "title": "常见问题"
+  },
+  "zh/kimi-code/whats-new": {
+   "path": "zh/kimi-code/whats-new.md",
+   "hash": "3033430aea011831",
+   "title": "最新动态"
   },
   "zh/kimi-code/feedback": {
    "path": "zh/kimi-code/feedback.md",
@@ -27,67 +47,62 @@
   },
   "zh/kimi-code-desktop/getting-started": {
    "path": "zh/kimi-code-desktop/getting-started.md",
-   "hash": "e231e517d416066a",
+   "hash": "3096208891038d3b",
    "title": "快速开始"
-  },
-  "zh/index": {
-   "path": "zh/index.md",
-   "hash": "0c2b61729e1f2086",
-   "title": "Kimi Code 概览"
   },
   "zh/kimi-code-desktop/project-and-session-management": {
    "path": "zh/kimi-code-desktop/project-and-session-management.md",
-   "hash": "012a6725b7f14a70",
+   "hash": "a64720ec6eeaa0cc",
    "title": "项目与会话管理"
   },
-  "zh/kimi-code-desktop/task-execution-and-review": {
-   "path": "zh/kimi-code-desktop/task-execution-and-review.md",
-   "hash": "de5c9e2328c22e2e",
-   "title": "任务执行与检查"
+  "zh/kimi-code-desktop/input-and-context": {
+   "path": "zh/kimi-code-desktop/input-and-context.md",
+   "hash": "b10e3bd0d4528125",
+   "title": "输入与上下文"
   },
   "zh/kimi-code-desktop/interface-and-sessions": {
    "path": "zh/kimi-code-desktop/interface-and-sessions.md",
    "hash": "b3a0560b212c4e74",
    "title": "界面导览"
   },
-  "zh/kimi-code-desktop/built-in-browser": {
-   "path": "zh/kimi-code-desktop/built-in-browser.md",
-   "hash": "eaa854ba647c58f7",
-   "title": "内置浏览器"
-  },
-  "zh/kimi-code-desktop/input-and-context": {
-   "path": "zh/kimi-code-desktop/input-and-context.md",
-   "hash": "cf069d0773f125d5",
-   "title": "输入与上下文"
-  },
-  "zh/kimi-code-desktop/settings-and-extensions": {
-   "path": "zh/kimi-code-desktop/settings-and-extensions.md",
-   "hash": "bc8d7a10a6245e25",
-   "title": "设置与扩展"
-  },
-  "zh/kimi-code-desktop/changelog": {
-   "path": "zh/kimi-code-desktop/changelog.md",
-   "hash": "017c9c7e925b3204",
-   "title": "变更记录"
+  "zh/kimi-code-desktop/task-execution-and-review": {
+   "path": "zh/kimi-code-desktop/task-execution-and-review.md",
+   "hash": "de5c9e2328c22e2e",
+   "title": "任务执行与检查"
   },
   "zh/kimi-code-desktop/remote-control": {
    "path": "zh/kimi-code-desktop/remote-control.md",
    "hash": "1ff19d089249685b",
    "title": "远程控制"
   },
-  "zh/kimi-code/community-guidelines": {
-   "path": "zh/kimi-code/community-guidelines.md",
-   "hash": "bc336688aa2c7bde",
-   "title": "Kimi Code 社区倡议"
+  "zh/kimi-code-desktop/settings-and-extensions": {
+   "path": "zh/kimi-code-desktop/settings-and-extensions.md",
+   "hash": "807f37d9b597474d",
+   "title": "设置与扩展"
+  },
+  "zh/kimi-code-desktop/built-in-browser": {
+   "path": "zh/kimi-code-desktop/built-in-browser.md",
+   "hash": "eaa854ba647c58f7",
+   "title": "内置浏览器"
   },
   "zh/kimi-code-desktop/help": {
    "path": "zh/kimi-code-desktop/help.md",
    "hash": "8e3db1f688073223",
    "title": "常见问题与故障排除"
   },
+  "zh/kimi-code-desktop/changelog": {
+   "path": "zh/kimi-code-desktop/changelog.md",
+   "hash": "2c2e6fc4410db457",
+   "title": "变更记录"
+  },
+  "zh/kimi-code-cli/guides/getting-started": {
+   "path": "zh/kimi-code-cli/guides/getting-started.md",
+   "hash": "4f7826a273cc302e",
+   "title": "开始使用"
+  },
   "zh/kimi-code-cli/guides/migration": {
    "path": "zh/kimi-code-cli/guides/migration.md",
-   "hash": "023697eda63234eb",
+   "hash": "35928271c2d63af6",
    "title": "从 kimi-cli 迁移"
   },
   "zh/kimi-code-cli/guides/use-cases": {
@@ -95,129 +110,154 @@
    "hash": "9ab19780334bb9ae",
    "title": "常见使用案例"
   },
+  "zh/kimi-code-cli/guides/web": {
+   "path": "zh/kimi-code-cli/guides/web.md",
+   "hash": "22e46493211edc53",
+   "title": "在网页中使用"
+  },
+  "zh/kimi-code-cli/guides/interaction": {
+   "path": "zh/kimi-code-cli/guides/interaction.md",
+   "hash": "01d716b19aa03d19",
+   "title": "交互与输入"
+  },
+  "zh/kimi-code-cli/guides/sessions": {
+   "path": "zh/kimi-code-cli/guides/sessions.md",
+   "hash": "9bd766d79efe53e1",
+   "title": "会话与上下文"
+  },
   "zh/kimi-code-cli/guides/tower": {
    "path": "zh/kimi-code-cli/guides/tower.md",
-   "hash": "2935edcd8832dd56",
+   "hash": "8b8074874afaa5e0",
    "title": "Tower 多 Agent 协作（实验）"
-  },
-  "zh/kimi-code-cli/guides/getting-started": {
-   "path": "zh/kimi-code-cli/guides/getting-started.md",
-   "hash": "4f7826a273cc302e",
-   "title": "开始使用"
   },
   "zh/kimi-code-cli/guides/remote-control": {
    "path": "zh/kimi-code-cli/guides/remote-control.md",
    "hash": "b992feff225817d8",
    "title": "远程控制"
   },
-  "zh/kimi-code-cli/guides/web": {
-   "path": "zh/kimi-code-cli/guides/web.md",
-   "hash": "6089f5448ba0c1d2",
-   "title": "在网页中使用"
-  },
-  "zh/kimi-code-cli/guides/interaction": {
-   "path": "zh/kimi-code-cli/guides/interaction.md",
-   "hash": "6e96aae279c01724",
-   "title": "交互与输入"
-  },
-  "zh/kimi-code/faq": {
-   "path": "zh/kimi-code/faq.md",
-   "hash": "7562ac4f19c2a064",
-   "title": "常见问题"
-  },
-  "zh/kimi-code-cli/configuration/overrides": {
-   "path": "zh/kimi-code-cli/configuration/overrides.md",
-   "hash": "f540a2d567619be2",
-   "title": "配置覆盖"
-  },
-  "zh/kimi-code-cli/configuration/config-files": {
-   "path": "zh/kimi-code-cli/configuration/config-files.md",
-   "hash": "3306bfef77903b9c",
-   "title": "配置文件"
-  },
   "zh/kimi-code-cli/guides/remote-environment": {
    "path": "zh/kimi-code-cli/guides/remote-environment.md",
    "hash": "c30d791d773186b6",
    "title": "远程环境"
-  },
-  "zh/kimi-code-cli/configuration/data-locations": {
-   "path": "zh/kimi-code-cli/configuration/data-locations.md",
-   "hash": "0ee31fb2d0150f8f",
-   "title": "数据路径"
-  },
-  "zh/kimi-code-cli/configuration/env-vars": {
-   "path": "zh/kimi-code-cli/configuration/env-vars.md",
-   "hash": "a7193419fed8c7fb",
-   "title": "环境变量"
   },
   "zh/kimi-code-cli/configuration/providers": {
    "path": "zh/kimi-code-cli/configuration/providers.md",
    "hash": "83f35506fe98e453",
    "title": "平台与模型"
   },
+  "zh/kimi-code-cli/configuration/overrides": {
+   "path": "zh/kimi-code-cli/configuration/overrides.md",
+   "hash": "6d7137d5cee351db",
+   "title": "配置覆盖"
+  },
+  "zh/kimi-code-cli/configuration/config-files": {
+   "path": "zh/kimi-code-cli/configuration/config-files.md",
+   "hash": "d9f4330a72888aae",
+   "title": "配置文件"
+  },
+  "zh/kimi-code-cli/configuration/env-vars": {
+   "path": "zh/kimi-code-cli/configuration/env-vars.md",
+   "hash": "335b86dd7850970b",
+   "title": "环境变量"
+  },
+  "zh/kimi-code-cli/configuration/data-locations": {
+   "path": "zh/kimi-code-cli/configuration/data-locations.md",
+   "hash": "99ef588c7c1567f5",
+   "title": "数据路径"
+  },
+  "zh/kimi-code-cli/configuration/managed-policy": {
+   "path": "zh/kimi-code-cli/configuration/managed-policy.md",
+   "hash": "8f450e71cff608f4",
+   "title": "组织受管策略"
+  },
   "zh/kimi-code-cli/customization/mcp": {
    "path": "zh/kimi-code-cli/customization/mcp.md",
-   "hash": "82401f51f06b039f",
+   "hash": "0c5be5971e552cae",
    "title": "Model Context Protocol"
-  },
-  "zh/kimi-code-cli/customization/skills": {
-   "path": "zh/kimi-code-cli/customization/skills.md",
-   "hash": "3081e3fc5fec4b09",
-   "title": "Agent Skills"
   },
   "zh/kimi-code-cli/customization/plugins": {
    "path": "zh/kimi-code-cli/customization/plugins.md",
-   "hash": "924628ebbbf2fa96",
+   "hash": "b03cc1e9689341d6",
    "title": "Plugins"
   },
-  "zh/kimi-code-cli/guides/ides": {
-   "path": "zh/kimi-code-cli/guides/ides.md",
-   "hash": "6c0f5a0d4fc12323",
-   "title": "在 IDE 中使用"
-  },
-  "zh/kimi-code/models": {
-   "path": "zh/kimi-code/models.md",
-   "hash": "0da1f653611ce9c0",
-   "title": "模型配置"
-  },
-  "zh/kimi-code-cli/guides/other-agents": {
-   "path": "zh/kimi-code-cli/guides/other-agents.md",
-   "hash": "27305b3a4d910a5b",
-   "title": "在其他 Agent 中使用"
-  },
-  "zh/kimi-code-cli/customization/hooks": {
-   "path": "zh/kimi-code-cli/customization/hooks.md",
-   "hash": "c257960e9e02e41c",
-   "title": "Hooks"
+  "zh/kimi-code-cli/customization/skills": {
+   "path": "zh/kimi-code-cli/customization/skills.md",
+   "hash": "1f5e7f60e73576e7",
+   "title": "Agent Skills"
   },
   "zh/kimi-code-cli/customization/agents": {
    "path": "zh/kimi-code-cli/customization/agents.md",
-   "hash": "a974922e166a7363",
+   "hash": "1bd6a3a7033887de",
    "title": "Agent 与 subagent"
+  },
+  "zh/kimi-code-cli/customization/hooks": {
+   "path": "zh/kimi-code-cli/customization/hooks.md",
+   "hash": "61d51e8539be9a54",
+   "title": "Hooks"
   },
   "zh/kimi-code-cli/customization/themes": {
    "path": "zh/kimi-code-cli/customization/themes.md",
    "hash": "fbdd86a0d5cf076c",
    "title": "自定义主题"
   },
-  "zh/kimi-code-cli/reference/tools": {
-   "path": "zh/kimi-code-cli/reference/tools.md",
-   "hash": "fdf13bf99b15f2be",
-   "title": "内置工具"
+  "zh/kimi-code-cli/guides/other-agents": {
+   "path": "zh/kimi-code-cli/guides/other-agents.md",
+   "hash": "27305b3a4d910a5b",
+   "title": "在其他 Agent 中使用"
   },
-  "zh/kimi-code-cli/reference/keyboard": {
-   "path": "zh/kimi-code-cli/reference/keyboard.md",
-   "hash": "77015c4e3313263f",
-   "title": "键盘快捷键"
+  "zh/kimi-code-cli/guides/ides": {
+   "path": "zh/kimi-code-cli/guides/ides.md",
+   "hash": "5f37769411e76767",
+   "title": "在 IDE 中使用"
   },
   "zh/kimi-code-cli/reference/kimi-acp": {
    "path": "zh/kimi-code-cli/reference/kimi-acp.md",
-   "hash": "aa77e0a135bd22e7",
+   "hash": "590cbcdbb5642067",
    "title": "kimi acp 子命令"
+  },
+  "zh/kimi-code-cli/reference/kimi-command": {
+   "path": "zh/kimi-code-cli/reference/kimi-command.md",
+   "hash": "6ff4bf03b73082a5",
+   "title": "kimi 命令"
+  },
+  "zh/kimi-code-cli/reference/tools": {
+   "path": "zh/kimi-code-cli/reference/tools.md",
+   "hash": "6f37cc6a793e5f05",
+   "title": "内置工具"
+  },
+  "zh/kimi-code-cli/reference/slash-commands": {
+   "path": "zh/kimi-code-cli/reference/slash-commands.md",
+   "hash": "3fd848fc208d37af",
+   "title": "斜杠命令"
+  },
+  "zh/kimi-code-cli/reference/keyboard": {
+   "path": "zh/kimi-code-cli/reference/keyboard.md",
+   "hash": "b5c0e39ed5edac39",
+   "title": "键盘快捷键"
+  },
+  "zh/kimi-code-for-vscode/core-operations": {
+   "path": "zh/kimi-code-for-vscode/core-operations.md",
+   "hash": "7690cfa00566735e",
+   "title": "核心操作"
+  },
+  "zh/kimi-code-for-vscode/getting-started": {
+   "path": "zh/kimi-code-for-vscode/getting-started.md",
+   "hash": "39d2d9ba1af78ea8",
+   "title": "快速开始"
+  },
+  "zh/kimi-code-for-vscode/customization": {
+   "path": "zh/kimi-code-for-vscode/customization.md",
+   "hash": "b1d6acdbde1b12fd",
+   "title": "定制化"
+  },
+  "zh/third-party-tools/claude-code": {
+   "path": "zh/third-party-tools/claude-code.md",
+   "hash": "4d6c3796c1fc49ab",
+   "title": "Claude Code"
   },
   "zh/kimi-code-cli/changelog": {
    "path": "zh/kimi-code-cli/changelog.md",
-   "hash": "9fe2c1132e54b627",
+   "hash": "f01b95ad0ebe6c4b",
    "title": "变更记录"
   },
   "zh/kimi-code-for-vscode/configuration": {
@@ -225,130 +265,90 @@
    "hash": "79261c38b42c98fa",
    "title": "配置"
   },
-  "zh/kimi-code-for-vscode/getting-started": {
-   "path": "zh/kimi-code-for-vscode/getting-started.md",
-   "hash": "39d2d9ba1af78ea8",
-   "title": "快速开始"
+  "zh/third-party-tools/hermes": {
+   "path": "zh/third-party-tools/hermes.md",
+   "hash": "40ba70c47e811153",
+   "title": "在 Hermes Agent 中使用"
   },
-  "zh/kimi-code-for-vscode/core-operations": {
-   "path": "zh/kimi-code-for-vscode/core-operations.md",
-   "hash": "7690cfa00566735e",
-   "title": "核心操作"
+  "en/index": {
+   "path": "en/index.md",
+   "hash": "1a3ee3770c614d6a",
+   "title": "Kimi Code Overview"
   },
-  "zh/kimi-code-cli/reference/kimi-command": {
-   "path": "zh/kimi-code-cli/reference/kimi-command.md",
-   "hash": "26137108d4a82fcb",
-   "title": "kimi 命令"
+  "en/kimi-code/models": {
+   "path": "en/kimi-code/models.md",
+   "hash": "32546868502a8fa8",
+   "title": "Model Configuration"
   },
   "zh/third-party-tools/opencode": {
    "path": "zh/third-party-tools/opencode.md",
    "hash": "35480ad1f2286ada",
    "title": "在 OpenCode 中使用"
   },
-  "zh/third-party-tools/claude-code": {
-   "path": "zh/third-party-tools/claude-code.md",
-   "hash": "4d6c3796c1fc49ab",
-   "title": "Claude Code"
-  },
-  "zh/kimi-code-for-vscode/customization": {
-   "path": "zh/kimi-code-for-vscode/customization.md",
-   "hash": "b1d6acdbde1b12fd",
-   "title": "定制化"
-  },
-  "en/kimi-code/models": {
-   "path": "en/kimi-code/models.md",
-   "hash": "fa1bc1103c36fa6a",
-   "title": "Model Configuration"
-  },
-  "en/index": {
-   "path": "en/index.md",
-   "hash": "defc67a803bda9af",
-   "title": "Kimi Code Overview"
-  },
-  "zh/third-party-tools/hermes": {
-   "path": "zh/third-party-tools/hermes.md",
-   "hash": "40ba70c47e811153",
-   "title": "在 Hermes Agent 中使用"
-  },
-  "en/kimi-code/membership": {
-   "path": "en/kimi-code/membership.md",
-   "hash": "4a3e4b958f6ea7e7",
-   "title": "Membership Benefits"
-  },
   "zh/third-party-tools/codex": {
    "path": "zh/third-party-tools/codex.md",
    "hash": "51fe664ae6b3dd5d",
    "title": "在 Codex 中使用"
   },
-  "en/kimi-code/faq": {
-   "path": "en/kimi-code/faq.md",
-   "hash": "8644d1a32f63c218",
-   "title": "FAQ"
-  },
-  "zh/kimi-code-cli/guides/sessions": {
-   "path": "zh/kimi-code-cli/guides/sessions.md",
-   "hash": "8e5525c72c0458c0",
-   "title": "会话与上下文"
-  },
-  "en/kimi-code/contact-and-feedback": {
-   "path": "en/kimi-code/contact-and-feedback.md",
-   "hash": "6c7162139882d86e",
-   "title": "Contact and Feedback"
+  "en/kimi-code/membership": {
+   "path": "en/kimi-code/membership.md",
+   "hash": "2ca0041f942870dd",
+   "title": "Membership Benefits"
   },
   "en/kimi-code/community-guidelines": {
    "path": "en/kimi-code/community-guidelines.md",
    "hash": "fc665fe09a432eda",
    "title": "Kimi Code Community Guidelines"
   },
+  "en/kimi-code/faq": {
+   "path": "en/kimi-code/faq.md",
+   "hash": "9fbe1e0f12a9c646",
+   "title": "FAQ"
+  },
   "en/kimi-code/feedback": {
    "path": "en/kimi-code/feedback.md",
    "hash": "062394503e101a44",
    "title": "About feedback collection"
   },
+  "en/kimi-code/contact-and-feedback": {
+   "path": "en/kimi-code/contact-and-feedback.md",
+   "hash": "e05a2ecd917bfc47",
+   "title": "Contact and Feedback"
+  },
+  "en/kimi-code/whats-new": {
+   "path": "en/kimi-code/whats-new.md",
+   "hash": "84f34e528baecd46",
+   "title": "What's New"
+  },
+  "en/kimi-code/error-reference": {
+   "path": "en/kimi-code/error-reference.md",
+   "hash": "2bd5df144fc8461e",
+   "title": "Error Reference"
+  },
   "en/kimi-code-desktop/getting-started": {
    "path": "en/kimi-code-desktop/getting-started.md",
-   "hash": "bbf8214dab13edb5",
+   "hash": "d441400e21c32988",
    "title": "Quick Start"
-  },
-  "en/kimi-code-desktop/input-and-context": {
-   "path": "en/kimi-code-desktop/input-and-context.md",
-   "hash": "67cada5cc97d9982",
-   "title": "Input and Context"
   },
   "en/kimi-code-desktop/interface-and-sessions": {
    "path": "en/kimi-code-desktop/interface-and-sessions.md",
    "hash": "5021b3dba658d86c",
    "title": "Interface Tour"
   },
-  "en/kimi-code/whats-new": {
-   "path": "en/kimi-code/whats-new.md",
-   "hash": "ddca0decb00fb813",
-   "title": "What's New"
-  },
   "en/kimi-code-desktop/project-and-session-management": {
    "path": "en/kimi-code-desktop/project-and-session-management.md",
-   "hash": "6d8b6e50cf1e5594",
+   "hash": "b2b7c592a6dc399c",
    "title": "Project and Session Management"
+  },
+  "en/kimi-code-desktop/input-and-context": {
+   "path": "en/kimi-code-desktop/input-and-context.md",
+   "hash": "f0b03b9b9264a877",
+   "title": "Input and Context"
   },
   "en/kimi-code-desktop/task-execution-and-review": {
    "path": "en/kimi-code-desktop/task-execution-and-review.md",
    "hash": "7674bd242c8c03f0",
    "title": "Task Execution and Review"
-  },
-  "en/kimi-code-desktop/help": {
-   "path": "en/kimi-code-desktop/help.md",
-   "hash": "27fdf5ff0e14e380",
-   "title": "FAQ and Troubleshooting"
-  },
-  "en/kimi-code-desktop/settings-and-extensions": {
-   "path": "en/kimi-code-desktop/settings-and-extensions.md",
-   "hash": "c47addd22bdd0ebb",
-   "title": "Settings and Extensions"
-  },
-  "en/kimi-code/error-reference": {
-   "path": "en/kimi-code/error-reference.md",
-   "hash": "82c477c1976c5b9c",
-   "title": "Error Reference"
   },
   "en/kimi-code-desktop/built-in-browser": {
    "path": "en/kimi-code-desktop/built-in-browser.md",
@@ -360,55 +360,75 @@
    "hash": "2d995b391365f3cb",
    "title": "Remote Control"
   },
-  "en/kimi-code-desktop/changelog": {
-   "path": "en/kimi-code-desktop/changelog.md",
-   "hash": "2016f3a014bcc8db",
-   "title": "Changelog"
+  "en/kimi-code-desktop/settings-and-extensions": {
+   "path": "en/kimi-code-desktop/settings-and-extensions.md",
+   "hash": "0075082dc4ed40cd",
+   "title": "Settings and Extensions"
   },
-  "en/kimi-code-cli/guides/sessions": {
-   "path": "en/kimi-code-cli/guides/sessions.md",
-   "hash": "2d99e74835757c79",
-   "title": "Sessions and context"
-  },
-  "en/kimi-code-cli/guides/tower": {
-   "path": "en/kimi-code-cli/guides/tower.md",
-   "hash": "105471d6725ac154",
-   "title": "Tower multi-agent collaboration (Experimental)"
-  },
-  "en/kimi-code-cli/guides/migration": {
-   "path": "en/kimi-code-cli/guides/migration.md",
-   "hash": "ac3d5232c70d1e44",
-   "title": "Migrating from kimi-cli"
+  "en/kimi-code-desktop/help": {
+   "path": "en/kimi-code-desktop/help.md",
+   "hash": "0ace7b4a0779911b",
+   "title": "FAQ and Troubleshooting"
   },
   "en/kimi-code-cli/guides/getting-started": {
    "path": "en/kimi-code-cli/guides/getting-started.md",
-   "hash": "f97576b37568249e",
+   "hash": "5a0eb49cf0042894",
    "title": "Getting started"
+  },
+  "en/kimi-code-cli/guides/migration": {
+   "path": "en/kimi-code-cli/guides/migration.md",
+   "hash": "6706326f19bfbdc9",
+   "title": "Migrating from kimi-cli"
+  },
+  "en/kimi-code-desktop/changelog": {
+   "path": "en/kimi-code-desktop/changelog.md",
+   "hash": "06dd2c4dc33e3be8",
+   "title": "Changelog"
   },
   "en/kimi-code-cli/guides/use-cases": {
    "path": "en/kimi-code-cli/guides/use-cases.md",
    "hash": "b7d34f2f0086bcb7",
    "title": "Common use cases"
   },
+  "en/kimi-code-cli/guides/interaction": {
+   "path": "en/kimi-code-cli/guides/interaction.md",
+   "hash": "96e4c5fcb4de573f",
+   "title": "Interaction and input"
+  },
+  "en/kimi-code-cli/guides/sessions": {
+   "path": "en/kimi-code-cli/guides/sessions.md",
+   "hash": "6210a109d50fdfe6",
+   "title": "Sessions and context"
+  },
+  "en/kimi-code-cli/guides/tower": {
+   "path": "en/kimi-code-cli/guides/tower.md",
+   "hash": "bf567a3b61f5b17d",
+   "title": "Tower multi-agent collaboration (Experimental)"
+  },
   "en/kimi-code-cli/guides/web": {
    "path": "en/kimi-code-cli/guides/web.md",
-   "hash": "8da8d8e133b8a2b5",
+   "hash": "a4337f647dbbac3e",
    "title": "Using Kimi Code in the browser"
+  },
+  "en/kimi-code-cli/guides/remote-control": {
+   "path": "en/kimi-code-cli/guides/remote-control.md",
+   "hash": "8596dee5619bb066",
+   "title": "Remote Control"
   },
   "en/kimi-code-cli/configuration/providers": {
    "path": "en/kimi-code-cli/configuration/providers.md",
    "hash": "c50f64c5aad47bcb",
    "title": "Providers and models"
   },
+  "en/kimi-code-cli/configuration/config-files": {
+   "path": "en/kimi-code-cli/configuration/config-files.md",
+   "hash": "2bba3209ac66c23d",
+   "title": "Configuration files"
+  },
   "en/kimi-code-cli/configuration/overrides": {
    "path": "en/kimi-code-cli/configuration/overrides.md",
-   "hash": "64874488183e4b27",
+   "hash": "a0871c2453c267e2",
    "title": "Config overrides"
-  },
-  "en/kimi-code-cli/guides/remote-control": {
-   "path": "en/kimi-code-cli/guides/remote-control.md",
-   "hash": "8596dee5619bb066",
-   "title": "Remote Control"
   },
   "en/kimi-code-cli/guides/remote-environment": {
    "path": "en/kimi-code-cli/guides/remote-environment.md",
@@ -417,138 +437,128 @@
   },
   "en/kimi-code-cli/configuration/env-vars": {
    "path": "en/kimi-code-cli/configuration/env-vars.md",
-   "hash": "08a1af6264b97d35",
+   "hash": "adcc8cc6a894c0c0",
    "title": "Environment variables"
-  },
-  "en/kimi-code-cli/guides/interaction": {
-   "path": "en/kimi-code-cli/guides/interaction.md",
-   "hash": "e6de446ef5cdb19e",
-   "title": "Interaction and input"
-  },
-  "en/kimi-code-cli/customization/skills": {
-   "path": "en/kimi-code-cli/customization/skills.md",
-   "hash": "15b21dc4ad8bc33c",
-   "title": "Agent Skills"
-  },
-  "en/kimi-code-cli/configuration/config-files": {
-   "path": "en/kimi-code-cli/configuration/config-files.md",
-   "hash": "4c2f022dcf05f4d9",
-   "title": "Configuration files"
-  },
-  "en/kimi-code-cli/customization/agents": {
-   "path": "en/kimi-code-cli/customization/agents.md",
-   "hash": "522b8ad72ff2b6af",
-   "title": "Agents and Sub-Agents"
-  },
-  "en/kimi-code-cli/customization/mcp": {
-   "path": "en/kimi-code-cli/customization/mcp.md",
-   "hash": "964e7ab7bccf7444",
-   "title": "Model Context Protocol"
   },
   "en/kimi-code-cli/configuration/data-locations": {
    "path": "en/kimi-code-cli/configuration/data-locations.md",
-   "hash": "430f16e1103a5840",
+   "hash": "d07f50da2540c5fe",
    "title": "Data locations"
   },
-  "en/kimi-code-cli/guides/ides": {
-   "path": "en/kimi-code-cli/guides/ides.md",
-   "hash": "801bdf1211a5e02e",
-   "title": "Using Kimi Code CLI in IDEs"
+  "en/kimi-code-cli/configuration/managed-policy": {
+   "path": "en/kimi-code-cli/configuration/managed-policy.md",
+   "hash": "85aea5fd1d20a37c",
+   "title": "Organization-Managed Policy"
+  },
+  "en/kimi-code-cli/customization/mcp": {
+   "path": "en/kimi-code-cli/customization/mcp.md",
+   "hash": "28e4f5a7f7630bb4",
+   "title": "Model Context Protocol"
+  },
+  "en/kimi-code-cli/customization/skills": {
+   "path": "en/kimi-code-cli/customization/skills.md",
+   "hash": "ca7b73b4b2cb0a50",
+   "title": "Agent Skills"
   },
   "en/kimi-code-cli/customization/plugins": {
    "path": "en/kimi-code-cli/customization/plugins.md",
-   "hash": "f8a9d77ad5397056",
+   "hash": "c7cf9a4be8183140",
    "title": "Plugins"
   },
-  "en/kimi-code-cli/reference/kimi-command": {
-   "path": "en/kimi-code-cli/reference/kimi-command.md",
-   "hash": "85c60ebdd8a2809c",
-   "title": "kimi Command"
-  },
-  "en/kimi-code-cli/guides/other-agents": {
-   "path": "en/kimi-code-cli/guides/other-agents.md",
-   "hash": "0810534a912a8595",
-   "title": "Using in Other Agents"
-  },
-  "en/kimi-code-cli/reference/tools": {
-   "path": "en/kimi-code-cli/reference/tools.md",
-   "hash": "0d98a1a10e73a84e",
-   "title": "Built-in Tools"
+  "en/kimi-code-cli/customization/agents": {
+   "path": "en/kimi-code-cli/customization/agents.md",
+   "hash": "6f3b582a21da3c57",
+   "title": "Agents and Sub-Agents"
   },
   "en/kimi-code-cli/customization/hooks": {
    "path": "en/kimi-code-cli/customization/hooks.md",
-   "hash": "b4df38bb10b3b388",
+   "hash": "75b5bfe2ad703b2f",
    "title": "Hooks"
-  },
-  "en/kimi-code-cli/reference/keyboard": {
-   "path": "en/kimi-code-cli/reference/keyboard.md",
-   "hash": "0ecc07819199dc27",
-   "title": "Keyboard Shortcuts"
-  },
-  "en/kimi-code-cli/reference/kimi-acp": {
-   "path": "en/kimi-code-cli/reference/kimi-acp.md",
-   "hash": "30ee17378658f0b6",
-   "title": "kimi acp Subcommand"
   },
   "en/kimi-code-cli/customization/themes": {
    "path": "en/kimi-code-cli/customization/themes.md",
    "hash": "e6d6a309fd718172",
    "title": "Custom Themes"
   },
-  "en/kimi-code-for-vscode/core-operations": {
-   "path": "en/kimi-code-for-vscode/core-operations.md",
-   "hash": "2f353cd7957776f6",
-   "title": "Core Operations"
+  "en/kimi-code-cli/guides/ides": {
+   "path": "en/kimi-code-cli/guides/ides.md",
+   "hash": "801bdf1211a5e02e",
+   "title": "Using Kimi Code CLI in IDEs"
+  },
+  "en/kimi-code-cli/guides/other-agents": {
+   "path": "en/kimi-code-cli/guides/other-agents.md",
+   "hash": "44092602038be2b7",
+   "title": "Using in Other Agents"
+  },
+  "en/kimi-code-cli/reference/kimi-command": {
+   "path": "en/kimi-code-cli/reference/kimi-command.md",
+   "hash": "227016aee43a799d",
+   "title": "kimi Command"
+  },
+  "en/kimi-code-cli/reference/kimi-acp": {
+   "path": "en/kimi-code-cli/reference/kimi-acp.md",
+   "hash": "6c863b77c91c86fd",
+   "title": "kimi acp Subcommand"
   },
   "en/kimi-code-cli/reference/slash-commands": {
    "path": "en/kimi-code-cli/reference/slash-commands.md",
-   "hash": "f746cfdf04f0dc93",
+   "hash": "a227b8c28f408c6b",
    "title": "Slash Commands"
+  },
+  "en/kimi-code-cli/reference/tools": {
+   "path": "en/kimi-code-cli/reference/tools.md",
+   "hash": "72210ad6c5a67086",
+   "title": "Built-in Tools"
+  },
+  "en/kimi-code-cli/reference/keyboard": {
+   "path": "en/kimi-code-cli/reference/keyboard.md",
+   "hash": "14ab34487dc402f7",
+   "title": "Keyboard Shortcuts"
   },
   "en/kimi-code-for-vscode/getting-started": {
    "path": "en/kimi-code-for-vscode/getting-started.md",
    "hash": "541e800b0157b0e3",
    "title": "Quick Start"
   },
-  "en/kimi-code-for-vscode/customization": {
-   "path": "en/kimi-code-for-vscode/customization.md",
-   "hash": "365ed44f37477733",
-   "title": "Customization"
+  "en/kimi-code-cli/changelog": {
+   "path": "en/kimi-code-cli/changelog.md",
+   "hash": "755cb1af838f211f",
+   "title": "Changelog"
+  },
+  "en/kimi-code-for-vscode/core-operations": {
+   "path": "en/kimi-code-for-vscode/core-operations.md",
+   "hash": "2f353cd7957776f6",
+   "title": "Core Operations"
+  },
+  "en/third-party-tools/claude-code": {
+   "path": "en/third-party-tools/claude-code.md",
+   "hash": "0d9a43468a6f08c3",
+   "title": "Claude Code"
   },
   "en/kimi-code-for-vscode/configuration": {
    "path": "en/kimi-code-for-vscode/configuration.md",
    "hash": "1193b511a3febc8f",
    "title": "Configuration"
   },
+  "en/kimi-code-for-vscode/customization": {
+   "path": "en/kimi-code-for-vscode/customization.md",
+   "hash": "365ed44f37477733",
+   "title": "Customization"
+  },
   "en/third-party-tools/opencode": {
    "path": "en/third-party-tools/opencode.md",
-   "hash": "b58271491bffad89",
+   "hash": "7bc9dc4456324901",
    "title": "Using Kimi in OpenCode"
-  },
-  "en/third-party-tools/claude-code": {
-   "path": "en/third-party-tools/claude-code.md",
-   "hash": "c746def694c48db1",
-   "title": "Claude Code"
-  },
-  "zh/kimi-code-cli/reference/slash-commands": {
-   "path": "zh/kimi-code-cli/reference/slash-commands.md",
-   "hash": "dfd22521812714ca",
-   "title": "斜杠命令"
   },
   "en/third-party-tools/codex": {
    "path": "en/third-party-tools/codex.md",
-   "hash": "d32c4653504f787c",
+   "hash": "62e33a4e14df680a",
    "title": "Using Kimi in Codex"
   },
   "en/third-party-tools/hermes": {
    "path": "en/third-party-tools/hermes.md",
-   "hash": "3c9681116b46e448",
+   "hash": "64b770b541d71105",
    "title": "Using Kimi in Hermes Agent"
-  },
-  "en/kimi-code-cli/changelog": {
-   "path": "en/kimi-code-cli/changelog.md",
-   "hash": "282f61364566b32d",
-   "title": "Changelog"
   }
  }
 }

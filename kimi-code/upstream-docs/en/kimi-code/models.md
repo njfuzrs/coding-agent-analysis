@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "Model Configuration"
 lang: en
 menu: "Kimi Code"
@@ -39,7 +39,7 @@ Kimi Code currently offers six model IDs across K3.1 Pro (including K3.1 Pro Hig
 | Multimodal input | Image, video | Image, video | Image, video | Image only | Image, video | Image, video |
 
 > [!TIP] Explore or upgrade your membership plan?
-> Different membership plans unlock different models, context windows, and speeds. [Membership subscription →](https://www.kimi.com/code/#pricing)
+> Different membership plans unlock different models, context windows, and speeds. [Membership subscription →](https://www.kimi.ai/code/#pricing)
 
 ## How to Switch Models
 
@@ -58,7 +58,7 @@ If you don't have a client yet, download Desktop, the CLI, or the VS Code extens
 
 ### Third-party tools
 
-1. Create an API Key in the [Kimi Code Console](https://www.kimi.com/code/console).
+1. Create an API Key in the [Kimi Code Console](https://www.kimi.ai/code/console).
 2. Fill in the Base URL and the target model ID in your tool.
 
 The Kimi Code API supports OpenAI (Responses / Chat Completions) and Anthropic protocols. Tools that support the Responses API should use the native Responses format. Base URLs:
@@ -93,7 +93,7 @@ Changing thinking effort also invalidates the context cache. Keep the same effor
 
 ## FAQ
 
-The model ID is correct, but the API returns 403 or 400A valid model ID only identifies the model. Whether the request succeeds also depends on account permissions, thinking mode, and context limits. Check the error message:**Your account doesn't have access to the model or 1M context (403)**: your current plan doesn't include the requested capability. Check plan requirements in the model table, then [go to Membership subscription →](https://www.kimi.com/code/#pricing) as needed.**Thinking is disabled (400)**: K3.1 Pro models only support thinking mode. Keep thinking enabled; `none` or `disabled` is rejected.**The selected model doesn't support 1M or the request exceeds the context limit (400)**: some models, such as `k3-256k` and `kimi-for-coding-highspeed`, don't support 1M context—check the model table for details. Compact long context, or switch to a model and plan that supports up to 1M.
+The model ID is correct, but the API returns 403 or 400A valid model ID only identifies the model. Whether the request succeeds also depends on account permissions, thinking mode, and context limits. Check the error message:**Your account doesn't have access to the model or 1M context (403)**: your current plan doesn't include the requested capability. Check plan requirements in the model table, then [go to Membership subscription →](https://www.kimi.ai/code/#pricing) as needed.**Thinking is disabled (400)**: K3.1 Pro models only support thinking mode. Keep thinking enabled; `none` or `disabled` is rejected.**The selected model doesn't support 1M or the request exceeds the context limit (400)**: some models, such as `k3-256k` and `kimi-for-coding-highspeed`, don't support 1M context—check the model table for details. Compact long context, or switch to a model and plan that supports up to 1M.
 
 How can I preserve model quality and reduce usage?Keep the same model and thinking effort within a session instead of switching back and forth. Switching models or thinking effort invalidates the existing context cache, requiring a new prefill and increasing token usage. Reasoning chains from different models can also affect each other.
 

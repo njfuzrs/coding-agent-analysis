@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "在 IDE 中使用"
 lang: zh
 menu: "Kimi Code CLI / 指南"
@@ -53,7 +53,7 @@ ACP server 以子命令 `kimi acp` 暴露，IDE 通过子进程方式启动它�
 
 JetBrains 系列 IDE（IntelliJ IDEA、PyCharm、WebStorm 等）通过 AI 聊天插件支持 ACP。
 
-如果没有 JetBrains AI 订阅，可以在注册表中启用 `llm.enable.mock.response`，便于在仅使用 ACP 的场景里访问 AI 聊天面板。连按两次 Shift 搜索 "Registry / 注册表" 即可打开。
+如果没有 JetBrains AI 订阅，可以在注册表中启用 `llm.enable.mock.response`，便于在仅使用 ACP 的场景里访问 AI 聊天面板。连按两次 Shift 搜索“Registry / 注册表”即可打开。
 
 在 AI 聊天面板的菜单中点击 "Configure ACP agents"，添加以下配置：
 

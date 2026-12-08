@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "Changelog"
 lang: en
 menu: "Kimi Code CLI"
@@ -11,6 +11,34 @@ source: https://www.kimi.com/code/docs/en/kimi-code-cli/changelog.html
 # Changelog
 
 This page documents the changes in each Kimi Code CLI release.
+
+## 2.9.1 (2026-12-07)
+
+### Bug Fixes
+
+- Return invalid tool call arguments as a failed tool result so the agent can correct the call instead of ending the turn with a provider error. Invalid calls are no longer retried silently in the background; the failed tool call, the assistant text before it, and its token usage remain visible in the conversation.
+- Preserve custom extension fields returned by OpenAI-compatible third-party providers, fixing HTTP 400 errors on follow-up requests after tool calls.
+- Fix HTTP 400 errors when an MCP server or user-registered tool provides an empty parameter schema or omits `type`.
+
+## 2.9.0 (2026-12-03)
+
+### Features
+
+- Add Git worktree support so you can run `kimi -w` to start a session in an isolated worktree, or use `/worktree` to list, create, switch, and delete worktrees.
+- Add the `/workspace` slash command to switch between personal and business workspaces.
+- The terminal UI now starts in fullscreen mode by default; switch back to Regular in `/settings` → `TUI mode`.
+- Search conversations in fullscreen mode with `Ctrl+F` or `/find`.
+- Mouse-wheel scrolling in fullscreen mode now defaults to `auto` speed; adjust Scroll speed in `/settings`.
+- MCP tools now load on demand by default.
+- Rename the Lab command to `/lab` and refine its options and interactions.
+
+### Bug Fixes
+
+- Fix known issues with external Hooks.
+- Fix automatic compaction being discarded and turns ending as cancelled when `loop_control.compaction_trigger_ratio` is set below `0.85`.
+- Fix undone or follow-up prompts being duplicated, misassigned, or reappearing, and `/undo` failing right after a turn, when reopening or forking older sessions.
+- Fix known issues with ACP editors.
+- Make various refinements and fix known issues.
 
 ## 2.8.1 (2026-11-26)
 

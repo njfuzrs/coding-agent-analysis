@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "Membership Benefits"
 lang: en
 menu: "Kimi Code"
@@ -15,9 +15,9 @@ source: https://www.kimi.com/code/docs/en/kimi-code/membership.html
 
 ## Overview
 
-Kimi Code is the developer-focused AI coding service within [Kimi membership benefits](https://www.kimi.com/membership/pricing?from=kfc_docs_membership), provided together with a Kimi membership subscription and sharing the same quota. Requests from the CLI, VS Code, Desktop, and third-party tools all count toward that quota.
+Kimi Code is the developer-focused AI coding service within [Kimi membership benefits](https://www.kimi.ai/membership/pricing?from=kfc_docs_membership), provided together with a Kimi membership subscription and sharing the same quota. Requests from the CLI, VS Code, Desktop, and third-party tools all count toward that quota.
 
-See the [Kimi membership page](https://www.kimi.com/membership/pricing?from=kfc_docs_membership) for tiers and pricing.
+See the [Kimi membership page](https://www.kimi.ai/membership/pricing?from=kfc_docs_membership) for tiers and pricing.
 
 ## Membership Tiers
 
@@ -48,9 +48,9 @@ Quota rules differ between new and existing members:
 - **New members**: the weekly quota limit is removed — quota no longer refreshes every 7 days. The **rolling 5-hour rate window** still applies: too many requests in a short time trigger rate limiting, which recovers automatically once the window rolls over.
 - **Existing members on legacy plans**: rules are unchanged — quota **refreshes automatically every 7 days** from your subscription date, unused quota does not roll over, and the same 5-hour rolling rate window applies.
 
-Both groups share the Kimi membership monthly total quota: if the monthly total is reached, Kimi Code quota is frozen until the monthly quota resets or you upgrade. Monthly usage can be viewed on the [Subscription](https://www.kimi.com/membership/subscription) page.
+Both groups share the Kimi membership monthly total quota: if the monthly total is reached, Kimi Code quota is frozen until the monthly quota resets or you upgrade. Monthly usage can be viewed on the [Subscription](https://www.kimi.ai/membership/subscription) page.
 
-All logged-in devices and API Keys share the same quota; devices inactive for over 30 days are automatically unbound and can be restored by running `/login` again. Log in to the [Kimi Code Console](https://www.kimi.com/code/console) at any time to check remaining quota and rate-limit status and to manage API Keys and devices.
+All logged-in devices and API Keys share the same quota; devices inactive for over 30 days are automatically unbound and can be restored by running `/login` again. Log in to the [Kimi Code Console](https://www.kimi.ai/code/console) at any time to check remaining quota and rate-limit status and to manage API Keys and devices.
 
 ## Extra Usage
 
@@ -60,7 +60,7 @@ When your subscription quota runs out, you can keep making requests using your E
 
 **Top-up entry points**
 
-- **From the main site**: go to the Kimi [Subscription page](https://www.kimi.com/membership/subscription?tab=quota), scroll to the "Extra Usage" module at the bottom then choose an amount and complete payment.
+- **From the main site**: go to the Kimi [Subscription page](https://www.kimi.ai/membership/subscription?tab=quota), scroll to the "Extra Usage" module at the bottom then choose an amount and complete payment.
 - **From the Kimi Code Console**: once your weekly quota (existing members on legacy plans) or 5-hour quota reaches over **80%** used, the progress card shows a **Buy Extra Usage** button that takes you to the subscription page to purchase.
 
 ![The Extra Usage entry in the Kimi Code Console](https://www.kimi.com/code/docs/images/zh/kimi-code/membership/extra-usage-console-en.png)
@@ -71,7 +71,7 @@ Turn on the "Extra Usage" toggle, and when your subscription quota runs out, the
 
 **Billing and rules**
 
-- **Billing**: charged by actual usage — the more content read and generated, and the more complex the task, the higher the cost; the balance is shown in RMB, with rates as displayed on the platform. Extra Usage pricing is close to the official API pricing of the [Kimi Open Platform](https://platform.kimi.com); for heavy usage, upgrading your subscription is usually more cost-effective.
+- **Billing**: charged by actual usage — the more content read and generated, and the more complex the task, the higher the cost; the balance is shown in RMB, with rates as displayed on the platform. Extra Usage pricing is close to the official API pricing of the [Kimi Open Platform](https://platform.kimi.ai); for heavy usage, upgrading your subscription is usually more cost-effective.
 - **Deduction priority**: time-limited quotas such as the subscription are deducted first; **Extra Usage is deducted last** as a fallback. Once enabled, even if your subscription quota is maxed out, Extra Usage is consumed seamlessly and tasks don't stop or error out.
 - **Spending cap**: enable a "monthly spending cap" in settings to limit how much Extra Usage can be spent this month; without it, there is no cap.
 - **Validity and stacking**: the balance does not expire and stacks across top-ups; it remains usable after the subscription lapses, but you can't top up during the lapse — re-subscribe first to top up again.
@@ -83,8 +83,8 @@ Turn on the "Extra Usage" toggle, and when your subscription quota runs out, the
 
 **Checking your usage**
 
-- **Kimi web / app**: Settings → Subscription & Invoices → [My Quota](https://www.kimi.com/membership/subscription?tab=quota).
-- **Kimi Code Console**: **once Extra Usage is enabled**, log in to the [Console](https://www.kimi.com/code/console) to view your balance and usage.
+- **Kimi web / app**: Settings → Subscription & Invoices → [My Quota](https://www.kimi.ai/membership/subscription?tab=quota).
+- **Kimi Code Console**: **once Extra Usage is enabled**, log in to the [Console](https://www.kimi.ai/code/console) to view your balance and usage.
 - **Kimi Code CLI**: type `/usage` on the command line to check directly.
 
 ![Checking Extra Usage with /usage in the CLI](https://www.kimi.com/code/docs/images/zh/kimi-code/membership/extra-usage-cli.png)
@@ -97,7 +97,7 @@ Which is deducted first, Extra Usage or subscription quota?Time-limited quotas s
 
 When I hit the monthly / weekly (legacy plans) / hourly limit, or get rate-limited mid-session, can I keep going?Yes. Once Extra Usage is enabled you're not affected by subscription limits — whenever any quota is reached it seamlessly switches to the Extra Usage balance, so tasks don't stop or error out, and only Extra Usage is deducted without affecting your membership quota refresh.
 
-How is Extra Usage billed, and how does it compare with a same-priced subscription or Open Platform API?Billing depends on the request's input/output volume and cache hit rate; Extra Usage pricing is close to the [Kimi Open Platform](https://platform.kimi.com)'s official API, and for heavy usage upgrading your subscription is usually more cost-effective.
+How is Extra Usage billed, and how does it compare with a same-priced subscription or Open Platform API?Billing depends on the request's input/output volume and cache hit rate; Extra Usage pricing is close to the [Kimi Open Platform](https://platform.kimi.ai)'s official API, and for heavy usage upgrading your subscription is usually more cost-effective.
 
 Can unused balance roll over to next month, and does it stack?Yes — it's credit-based, doesn't expire, and stacks; it stays usable after the subscription lapses, but you can't top up during the lapse and must re-subscribe to top up again.
 
@@ -105,7 +105,7 @@ When the balance is nearly used up (e.g. a 25 RMB top-up), will the current requ
 
 Is Extra Usage available for Enterprise?Not yet supported.
 
-How do I request an invoice or upgrade my membership?Visit the [Kimi Membership page](https://www.kimi.com/membership/pricing?from=kfc_docs_faq#pricing-faq) and follow the instructions to submit an invoice request or upgrade your plan.
+How do I request an invoice or upgrade my membership?Visit the [Kimi Membership page](https://www.kimi.ai/membership/pricing?from=kfc_docs_faq#pricing-faq) and follow the instructions to submit an invoice request or upgrade your plan.
 
 ## Next steps
 

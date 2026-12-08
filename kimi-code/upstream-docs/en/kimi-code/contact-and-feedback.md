@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "Contact and Feedback"
 lang: en
 menu: "Kimi Code"
@@ -29,7 +29,7 @@ Still stuck, or want to share a feature request or feedback? Pick whichever chan
 
 ### Online support
 
-Go to [Kimi.ai](https://www.kimi.com/) on the web, click your profile picture in the bottom-left corner, then select **Get Help** → **User Feedback** to reach our support team. Product usage, bugs, quota, and refund questions are all handled here — please describe the problem, the steps you took, and any relevant logs.
+Go to [Kimi.ai](https://www.kimi.ai/) on the web, click your profile picture in the bottom-left corner, then select **Get Help** → **User Feedback** to reach our support team. Product usage, bugs, quota, and refund questions are all handled here — please describe the problem, the steps you took, and any relevant logs.
 
 ### Report from the CLI (recommended)
 

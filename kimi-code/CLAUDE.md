@@ -1,6 +1,6 @@
 # CLAUDE.md（kimi-code）
 
-> **本文件只约束 `kimi-code/` 目录。** 全仓库公共约定（术语基线、证据分级）见 [`../CLAUDE.md`](../CLAUDE.md)；研究对象二 `claude-code/` 不适用本文件的任何规则。
+> **本文件只约束 `kimi-code/` 目录。** 全仓库公共约定（术语基线、证据分级）见 [`../CLAUDE.md`](../CLAUDE.md)。
 
 ## 开工前先读什么
 
@@ -14,9 +14,9 @@
 
 ## 硬约束：基线唯一
 
-任何数字都绑定一个快照 sha；本目录所有章节默认取同一 sha。**换代是整体动作**——换 sha 必须同时重测所有受影响章节，只改 sha 不改数字视为造假。
+任何数字都绑定一个快照 sha；本目录所有章节默认取同一 sha。**换代是整体动作**——换 sha 必须同时重测所有受影响章节、重抓文档镜像（`bun run scripts/sync-kimi-code-docs.ts`）并重校 01 章的 `upstream-docs/…:行号` 引用。只改 sha 不改数字视为造假，**代码已换代而文档镜像仍停在旧截面同样视为造假**。
 
-每个章 README 与节文件首部必须有统一格式的基线行：
+每个章 README、节文件与 `forms/` 下每个 `.md` 的首部必须有统一格式的基线行：
 
 ```
 > **基线**：`<sha>`（YYYY-MM-DD），见 [`../00-baseline.md`](../00-baseline.md)
@@ -26,16 +26,25 @@
 
 ## 提交前
 
+**已配置为 pre-commit 门禁**：`core.hooksPath` 指向 `kimi-code/scripts/hooks`，每次提交自动校验，未通过即拒绝提交。新 clone 或换机器后启用一次：
+
+```bash
+git config core.hooksPath kimi-code/scripts/hooks
+```
+
+也可手动跑：
+
 ```bash
 python3 scripts/check-baseline.py
 ```
 
-**该脚本只校验 `kimi-code/` 目录**（扫 `NN-章名/*.md` 与章 README），不涉及 `claude-code/` 或 `outline/`。它检查四项：
+**该脚本只校验 `kimi-code/` 目录**（扫 `NN-章名/` 与 `forms/` 下所有 `.md`，外加 `upstream-docs/` 镜像的截面日期），不涉及 `claude-code/` 或 `outline/`。它检查五项：
 
-1. 每章 README 与节文件是否都有基线行
+1. 章节与形态目录（`NN-章名/`、`forms/`）下每个 `.md` 是否都有基线行
 2. 格式是否统一（一条正则精确匹配，不接受变体）
 3. sha 是否等于 `00-baseline.md` §一 的主快照
 4. 非主快照是否已在 §二 登记
+5. 文档镜像是否落后于代码截面：`upstream-docs/` 每页的 `last_verified` 不得早于 §一「快照日期」
 
 **新增章节后必须跑通再提交。** 退出码 0 才算通过。
 

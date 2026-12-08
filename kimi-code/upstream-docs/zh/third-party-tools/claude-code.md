@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "Claude Code"
 lang: zh
 menu: "在更多第三方工具中使用"

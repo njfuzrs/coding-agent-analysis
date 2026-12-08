@@ -693,6 +693,10 @@ async function main() {
 
     if (old && old.hash === hash && old.path === page.path && existsSync(abs)) {
       unchanged++;
+      // 正文未变，但本次抓取已与线上比对过：刷新 last_verified，让镜像整体截面日期一致
+      const cur = readFileSync(abs, "utf8");
+      const relabeled = cur.replace(/^last_verified: .*$/m, `last_verified: ${TODAY}`);
+      if (relabeled !== cur) write(abs, relabeled);
       return;
     }
     if (old && old.path !== page.path && existsSync(join(OUT, old.path)) && !DRY) rmSync(join(OUT, old.path));

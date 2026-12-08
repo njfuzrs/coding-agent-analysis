@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "What's New"
 lang: en
 menu: "Kimi Code"
@@ -13,6 +13,42 @@ source: https://www.kimi.com/code/docs/en/kimi-code/whats-new.html
 A record of new features and key fixes across Kimi Code products — focused on the changes most worth knowing about.
 
 Latest
+
+Kimi Code Desktop
+
+## v1.6.0 December 3, 2026
+
+#### Run sessions in isolated Git worktrees
+
+Choose **Worktree** in the **Environment** selector of a local Git project to run a session on its own branch and directory, keeping parallel tasks from overwriting each other. View and clean up existing worktrees under **Settings → Worktrees**. → [Run sessions in a Git worktree](../kimi-code-desktop/project-and-session-management.md#run-sessions-in-a-git-worktree)
+
+#### Switch between personal and business workspaces
+
+Use the **Workspaces** section in the lower-left account menu to switch between your personal workspace and joined business workspaces, with sessions and plan usage scoped to the active workspace. → [Switch between personal and business workspaces](../kimi-code-desktop/settings-and-extensions.md#switch-between-personal-and-business-workspaces)
+
+#### Insert skill pills mid-draft
+
+Type `/` after a space or newline in a draft to insert a skill tag at the cursor while keeping the surrounding text, without clearing and retyping your draft. → [Skills](../kimi-code-desktop/settings-and-extensions.md#skills)
+
+Also in this release: the redesigned model menu adds recent models, search, and a thinking submenu, and Lab splits options into Beta and Experimental groups with a single switch for all Beta features. → [Lab](../kimi-code-desktop/settings-and-extensions.md#lab)
+
+Kimi Code CLI
+
+## v2.9.0 December 3, 2026
+
+#### Isolate parallel tasks with Git worktrees
+
+Run `kimi -w` to start a new session in an isolated worktree, optionally set a base ref with `--worktree-base`, or use `/worktree` in the TUI to list, create, switch, and delete worktrees. → [Git worktrees](../kimi-code-cli/guides/sessions.md#isolating-work-in-a-git-worktree)
+
+#### Fullscreen TUI by default with conversation search
+
+The terminal UI now starts in fullscreen mode by default, where you can press `Ctrl+F` or run `/find` to search the current conversation. Switch back to Regular under `TUI mode` in `/settings` if you prefer the classic layout. → [Keyboard shortcuts](../kimi-code-cli/reference/keyboard.md#general-shortcuts) · [Slash commands](../kimi-code-cli/reference/slash-commands.md#session-management)
+
+#### Load MCP tools on demand by default
+
+Every MCP server's tools now load on demand by default, and session startup waits at most 2 seconds for initial discovery while slower servers keep connecting in the background, saving context and startup time. → [Loading tools on demand](../kimi-code-cli/customization/mcp.md#loading-tools-on-demand)
+
+Also in this release: switch between personal and business workspaces with `/workspace`, open Lab with `/lab`, and let IT administrators enforce configuration, plugins, and permission boundaries through organization-managed policy. → [Slash commands](../kimi-code-cli/reference/slash-commands.md#account-configuration) · [Organization-Managed Policy](../kimi-code-cli/configuration/managed-policy.md)
 
 Kimi Code Desktop
 
@@ -38,7 +74,7 @@ Kimi Code CLI
 
 #### Accept prompt predictions more naturally
 
-Predictions hide while you type and reappear when the input is cleared. Press Tab or Right Arrow to insert one, edit it, and submit it yourself; it is never sent automatically. → [Prompt prediction](../kimi-code-cli/guides/interaction.md#prompt-prediction-experimental)
+Predictions hide while you type and reappear when the input is cleared. Press Tab or Right Arrow to insert one, edit it, and submit it yourself; it is never sent automatically. → [Prompt prediction](../kimi-code-cli/guides/interaction.md#prompt-prediction-beta)
 
 #### Fewer repeated approvals for read-only shell commands
 
@@ -78,7 +114,7 @@ Select Steer under `/settings` → **Follow-up behavior** to send a message into
 
 #### Experimental next-prompt prediction
 
-Set `KIMI_CODE_EXPERIMENTAL_PROMPT_PREDICTION=1` to see a suggested next prompt after completed TUI turns. Press Tab or Right Arrow to accept it; the suggestion is never sent automatically. → [Prompt prediction](../kimi-code-cli/guides/interaction.md#prompt-prediction-experimental)
+Set `KIMI_CODE_EXPERIMENTAL_PROMPT_PREDICTION=1` to see a suggested next prompt after completed TUI turns. Press Tab or Right Arrow to accept it; the suggestion is never sent automatically. → [Prompt prediction](../kimi-code-cli/guides/interaction.md#prompt-prediction-beta)
 
 Also in this release: view running foreground agents and their activity in `/tasks`. → [Session management commands](../kimi-code-cli/reference/slash-commands.md#session-management)
 
@@ -309,7 +345,7 @@ Goal mode keeps long-running objectives moving and can be paused, resumed, or ca
 
 The browser lives in the right panel, with tabs that stay with the session and page context shared with the Agent; screenshot annotation, text selection comments, `@` file mentions, and element picking on web pages tell the Agent exactly what to change. → [Verify in the terminal](../kimi-code-desktop/task-execution-and-review.md#built-in-terminal)
 
-Download: [macOS · Apple Silicon](https://code.kimi.com/kimi-code/desktop/download/KimiCode-mac-arm64.dmg) · [macOS · Intel](https://code.kimi.com/kimi-code/desktop/download/KimiCode-mac-x64.dmg) · [Windows](https://code.kimi.com/kimi-code/desktop/download/KimiCode-win-x64.exe)
+Download: [macOS · Apple Silicon](https://code.kimi.ai/kimi-code/desktop/download/KimiCode-mac-arm64.dmg) · [macOS · Intel](https://code.kimi.ai/kimi-code/desktop/download/KimiCode-mac-x64.dmg) · [Windows](https://code.kimi.ai/kimi-code/desktop/download/KimiCode-win-x64.exe)
 
 Kimi Code CLI
 
@@ -731,7 +767,7 @@ Kimi Code
 
 #### ⚡ HighSpeed is now available
 
-Kimi Code now offers two tiers — **Standard** and **HighSpeed** — built on the same model with identical coding ability; HighSpeed delivers roughly **5–6× the output speed** of Standard. Switch instantly with `/model` in the CLI, or set the model ID to `kimi-for-coding-highspeed` in third-party tools. HighSpeed requires an [Allegretto](https://www.kimi.com/membership/pricing?from=kfc_membership_topbar&track_id=a7764d49-73ad-4d08-b2f3-a8d7433917f8) plan or above. → [How to Switch Models](models.md#switch-model)
+Kimi Code now offers two tiers — **Standard** and **HighSpeed** — built on the same model with identical coding ability; HighSpeed delivers roughly **5–6× the output speed** of Standard. Switch instantly with `/model` in the CLI, or set the model ID to `kimi-for-coding-highspeed` in third-party tools. HighSpeed requires an [Allegretto](https://www.kimi.ai/membership/pricing?from=kfc_membership_topbar&track_id=a7764d49-73ad-4d08-b2f3-a8d7433917f8) plan or above. → [How to Switch Models](models.md#switch-model)
 
 #### Extra Usage is now available
 

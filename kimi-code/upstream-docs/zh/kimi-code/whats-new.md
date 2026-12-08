@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "最新动态"
 lang: zh
 menu: "Kimi Code"
@@ -13,6 +13,42 @@ source: https://www.kimi.com/code/docs/kimi-code/whats-new.html
 记录 Kimi Code 各产品的新功能与核心修复，重点介绍最值得关注的变化。
 
 最新
+
+Kimi Code Desktop
+
+## v1.6.0 2026 年 12 月 3 日
+
+#### 在独立 Git 工作树中运行会话
+
+在本地 Git 项目的“运行环境”中选择“工作树”，会话会在独立分支和目录中执行，多个任务并行修改互不覆盖；已有工作树可在 **设置 → 工作树** 中统一查看和清理。→ [在 Git 工作树中运行会话](../kimi-code-desktop/project-and-session-management.md#在-git-工作树中运行会话)
+
+#### 在个人空间与企业空间之间切换
+
+从左下角账号菜单的“工作空间”区域切换个人空间与已加入的企业空间，会话和套餐用量随当前空间隔离。→ [切换个人空间与企业空间](../kimi-code-desktop/settings-and-extensions.md#切换个人空间与企业空间)
+
+#### 在正文中直接插入技能标签
+
+在已有文字的空格或换行后输入 `/`，即可在光标处插入技能标签并保留前后文字，无需清空草稿重新输入。→ [Skills](../kimi-code-desktop/settings-and-extensions.md#skills)
+
+此外：模型菜单支持最近使用、搜索与思考强度子菜单；实验室按 Beta 与实验性功能分组，可一键开启全部 Beta 功能。→ [实验室](../kimi-code-desktop/settings-and-extensions.md#实验室)
+
+Kimi Code CLI
+
+## v2.9.0 2026 年 12 月 3 日
+
+#### 使用 Git worktree 隔离并行任务
+
+运行 `kimi -w` 即可在独立工作树中启动新会话，也可用 `--worktree-base` 指定基础分支，或在 TUI 中通过 `/worktree` 查看、创建、切换和删除工作树。→ [在 Git worktree 中隔离工作目录](../kimi-code-cli/guides/sessions.md#在-git-worktree-中隔离工作目录)
+
+#### 全屏终端界面默认开启并支持对话搜索
+
+终端界面默认以全屏模式启动，按 `Ctrl+F` 或输入 `/find` 即可搜索当前对话内容；需要旧版布局时可在 `/settings` 的 `TUI mode` 中切回 Regular。→ [键盘快捷键](../kimi-code-cli/reference/keyboard.md#通用快捷键) · [斜杠命令](../kimi-code-cli/reference/slash-commands.md#会话管理)
+
+#### MCP 工具默认按需加载
+
+所有 MCP server 的工具默认按需加载，会话启动最多等待首轮工具发现 2 秒，慢启动的 server 在后台继续连接，减少上下文占用和启动等待。→ [按需加载工具](../kimi-code-cli/customization/mcp.md#按需加载工具)
+
+此外：新增 `/workspace` 切换个人空间与企业空间，实验室命令改为 `/lab`；企业 IT 管理员可通过组织受管策略统一管控配置、插件与权限边界。→ [斜杠命令](../kimi-code-cli/reference/slash-commands.md#账号与配置) · [组织受管策略](../kimi-code-cli/configuration/managed-policy.md)
 
 Kimi Code Desktop
 
@@ -38,7 +74,7 @@ Kimi Code CLI
 
 #### 更自然地采纳提示词预测
 
-输入其他内容时预测暂时隐藏，清空输入后重新显示；按 Tab 或右方向键填入，编辑后再提交，不会自动发送。→ [提示词预测](../kimi-code-cli/guides/interaction.md#提示词预测-实验)
+输入其他内容时预测暂时隐藏，清空输入后重新显示；按 Tab 或右方向键填入，编辑后再提交，不会自动发送。→ [提示词预测](../kimi-code-cli/guides/interaction.md#提示词预测-beta)
 
 #### 只读 Shell 命令减少重复审批
 
@@ -78,7 +114,7 @@ Kimi Code CLI
 
 #### 实验性下一提示词预测
 
-设置 `KIMI_CODE_EXPERIMENTAL_PROMPT_PREDICTION=1` 后，TUI 会在轮次完成后给出下一条提示词建议，按 Tab 或右方向键采纳，不会自动发送。→ [提示词预测](../kimi-code-cli/guides/interaction.md#提示词预测-实验)
+设置 `KIMI_CODE_EXPERIMENTAL_PROMPT_PREDICTION=1` 后，TUI 会在轮次完成后给出下一条提示词建议，按 Tab 或右方向键采纳，不会自动发送。→ [提示词预测](../kimi-code-cli/guides/interaction.md#提示词预测-beta)
 
 此外：`/tasks` 可查看前台运行中的 Agent 及其活动。→ [会话管理命令](../kimi-code-cli/reference/slash-commands.md#会话管理)
 

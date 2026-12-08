@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "Getting started"
 lang: en
 menu: "Kimi Code CLI / Guides"
@@ -34,13 +34,13 @@ Two installation options are available: the official install script (recommended
 **macOS / Linux**
 
 ```sh
-curl -fsSL https://code.kimi.com/kimi-code/install.sh | bash
+curl -fsSL https://code.kimi.ai/kimi-code/install.sh | bash
 ```
 
 **Windows (PowerShell)**
 
 ```powershell
-irm https://code.kimi.com/kimi-code/install.ps1 | iex
+irm https://code.kimi.ai/kimi-code/install.ps1 | iex
 ```
 
 > On Windows, install [Git for Windows](https://gitforwindows.org/) before first launch. Kimi Code CLI uses the bundled Git Bash as its shell environment; if Git Bash is installed in a custom location, set `KIMI_SHELL_PATH` to the absolute path of `bash.exe`.

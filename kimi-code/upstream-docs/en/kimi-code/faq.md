@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "FAQ"
 lang: en
 menu: "Kimi Code"
@@ -21,12 +21,12 @@ If you see the error "No models available for the selected platform" when runnin
 
 **Note: Distinguish Platforms**
 
-Kimi Code membership benefits and the [Kimi Platform](https://platform.kimi.com) have different Base URLs. Please ensure your Base URL and API Key are matched correctly.
+Kimi Code membership benefits and the [Kimi Platform](https://platform.kimi.ai) have different Base URLs. Please ensure your Base URL and API Key are matched correctly.
 
 | Platform | Base URL | Billing | Key Source |
 | --- | --- | --- | --- |
-| **Kimi Code** | Anthropic-compatible: China `https://api.kimi.com/coding/` Overseas `https://api.kimi.ai/coding/` | Membership subscription (quota included) | [Kimi Code Console](https://www.kimi.com/code/console) |
-| **Kimi Open Platform** | China `https://api.moonshot.cn/v1` Overseas `https://api.moonshot.ai/v1` | Pay-as-you-go | [Kimi Open Platform](https://platform.kimi.com) |
+| **Kimi Code** | Anthropic-compatible: China `https://api.kimi.com/coding/` Overseas `https://api.kimi.ai/coding/` | Membership subscription (quota included) | [Kimi Code Console](https://www.kimi.ai/code/console) |
+| **Kimi Open Platform** | China `https://api.moonshot.cn/v1` Overseas `https://api.moonshot.ai/v1` | Pay-as-you-go | [Kimi Open Platform](https://platform.kimi.ai) |
 
 ### Invalid API key
 
@@ -37,13 +37,13 @@ Possible reasons:
 
 ### Membership expired or quota exhausted
 
-Use the `/usage` command to check your current quota and membership status. If your quota is exhausted or membership has expired, renew or upgrade at [Kimi Code](https://kimi.com/code).
+Use the `/usage` command to check your current quota and membership status. If your quota is exhausted or membership has expired, renew or upgrade at [Kimi Code](https://www.kimi.ai/code).
 
 ## Subscription
 
 ### How do I request an invoice or upgrade my membership?
 
-Visit the [Kimi Membership page](https://www.kimi.com/membership/pricing?from=kfc_docs_faq#pricing-faq) and follow the instructions to submit an invoice request or upgrade your plan.
+Visit the [Kimi Membership page](https://www.kimi.ai/membership/pricing?from=kfc_docs_faq#pricing-faq) and follow the instructions to submit an invoice request or upgrade your plan.
 
 ## Interaction Issues
 
@@ -105,4 +105,4 @@ Certain errors prevent sending messages in VS Code, such as CLI not found, versi
 
 ### Problem not resolved by this page
 
-If the above content hasn't resolved your issue, please go to [Kimi.ai](https://www.kimi.com/) on the web, click your profile picture in the bottom-left corner, then select **Get Help** → **User Feedback** to consult our support team. Please describe the problem, steps taken, and any relevant logs — we'll get back to you as soon as possible.
+If the above content hasn't resolved your issue, please go to [Kimi.ai](https://www.kimi.ai/) on the web, click your profile picture in the bottom-left corner, then select **Get Help** → **User Feedback** to consult our support team. Please describe the problem, steps taken, and any relevant logs — we'll get back to you as soon as possible.

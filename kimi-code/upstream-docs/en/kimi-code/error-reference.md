@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "Error Reference"
 lang: en
 menu: "Kimi Code"
@@ -78,7 +78,7 @@ Errors fall into two groups: **model call errors** occur while the model is gene
 
 ## Errors Not Covered Here
 
-If none of the entries above match the error you encountered, go to [Kimi.ai](https://www.kimi.com/) on the web, click your profile picture in the bottom-left corner, then select **Get Help** → **User Feedback** to contact our support team, and include the full error message, Request ID, and the time of the request.
+If none of the entries above match the error you encountered, go to [Kimi.ai](https://www.kimi.ai/) on the web, click your profile picture in the bottom-left corner, then select **Get Help** → **User Feedback** to contact our support team, and include the full error message, Request ID, and the time of the request.
 
 ## Authentication Errors
 
@@ -99,7 +99,7 @@ The API Key is incorrect, or the key has been revoked or expired in the console.
 **How to fix:**
 
 - **Typo in key**: Check for extra spaces or missing characters
-- **Key revoked or expired**: Go to [Console](https://www.kimi.com/code/console?from=kfc_overview_topbar) › API Keys and verify the key's status
+- **Key revoked or expired**: Go to [Console](https://www.kimi.ai/code/console?from=kfc_overview_topbar) › API Keys and verify the key's status
 - **Environment variable override**: Check whether a `KIMI_API_KEY` or `OPENAI_API_KEY` environment variable is overriding your config file — run `echo $KIMI_API_KEY` to check
 
 ### Invalid Authentication
@@ -112,10 +112,10 @@ The request did not carry valid credentials, or uses an unsupported authenticati
 
 **How to fix:**
 
-The most common cause is accidentally using an API key or Base URL from the Kimi Open Platform. Kimi Code and the [Kimi Open Platform](https://platform.kimi.com) are two separate systems — keys and Base URLs are not interchangeable:
+The most common cause is accidentally using an API key or Base URL from the Kimi Open Platform. Kimi Code and the [Kimi Open Platform](https://platform.kimi.ai) are two separate systems — keys and Base URLs are not interchangeable:
 
-- Kimi Code: get your key from the [Console](https://www.kimi.com/code/console?from=kfc_overview_topbar), Base URL is `https://api.kimi.ai/coding/v1` (OpenAI protocol) or `https://api.kimi.ai/coding/` (Anthropic protocol)
-- Open Platform: get your key from [platform.kimi.com](https://platform.kimi.com), Base URL is `https://api.moonshot.ai/v1`
+- Kimi Code: get your key from the [Console](https://www.kimi.ai/code/console?from=kfc_overview_topbar), Base URL is `https://api.kimi.ai/coding/v1` (OpenAI protocol) or `https://api.kimi.ai/coding/` (Anthropic protocol)
+- Open Platform: get your key from [platform.kimi.ai](https://platform.kimi.ai), Base URL is `https://api.moonshot.ai/v1`
 
 ### Account Not Found or Deactivated
 
@@ -150,8 +150,8 @@ error, status code: 403, message: We're unable to verify your membership benefit
 
 - Confirm your Kimi Code subscription is still active
 - Wait a moment and retry
-- Check your subscription status in the [Console](https://www.kimi.com/code/console?from=kfc_overview_topbar)
-- If the issue persists, go to [Kimi.ai](https://www.kimi.com/) on the web, click your profile picture in the bottom-left corner, then select **Get Help** → **User Feedback** to consult our support team
+- Check your subscription status in the [Console](https://www.kimi.ai/code/console?from=kfc_overview_topbar)
+- If the issue persists, go to [Kimi.ai](https://www.kimi.ai/) on the web, click your profile picture in the bottom-left corner, then select **Get Help** → **User Feedback** to consult our support team
 
 ### No K3.1 Pro Access
 
@@ -163,7 +163,7 @@ Your current subscription does not include access to `k3.1-pro`. K3.1 Pro requir
 
 **How to fix:**
 
-- [Upgrade](https://www.kimi.com/code/#pricing) to a plan that includes `k3.1-pro`
+- [Upgrade](https://www.kimi.ai/code/#pricing) to a plan that includes `k3.1-pro`
 - If you prefer not to upgrade, switch to a model supported by your current plan
 
 ### No `k3.1-pro` 1M Access
@@ -176,7 +176,7 @@ Your current plan only supports up to 256K context when calling `k3.1-pro`. To u
 
 **How to fix:**
 
-- [Upgrade](https://www.kimi.com/code/#pricing) to a Pro / Allegretto plan or above
+- [Upgrade](https://www.kimi.ai/code/#pricing) to a Pro / Allegretto plan or above
 - If you prefer not to upgrade, keep using `k3.1-pro` with 256K context
 
 ### No K3 Access
@@ -189,7 +189,7 @@ Your current subscription does not include access to `k3`. Calling K3 requires a
 
 **How to fix:**
 
-- [Upgrade](https://www.kimi.com/code/#pricing) to a Moderato / Plus plan or above to call `k3`
+- [Upgrade](https://www.kimi.ai/code/#pricing) to a Moderato / Plus plan or above to call `k3`
 - If you prefer not to upgrade, keep using the standard model `kimi-for-coding`
 
 ### No 1M Access
@@ -202,7 +202,7 @@ Your current plan only supports up to 256K context when calling `k3`. The 1M con
 
 **How to fix:**
 
-- [Upgrade](https://www.kimi.com/code/#pricing) to an Allegretto / Pro plan or above to use `k3` with up to 1M context
+- [Upgrade](https://www.kimi.ai/code/#pricing) to an Allegretto / Pro plan or above to use `k3` with up to 1M context
 - If you prefer not to upgrade, keep using `k3` with 256K context, or switch to the standard model `kimi-for-coding`
 
 ### HighSpeed Model Access Denied
@@ -215,7 +215,7 @@ Your current subscription does not include access to `kimi-for-coding-highspeed`
 
 **How to fix:**
 
-- [Upgrade](https://www.kimi.com/membership/pricing?from=server_highspeed_error) to an Allegretto / Pro plan or above to unlock the high-speed model
+- [Upgrade](https://www.kimi.ai/membership/pricing?from=server_highspeed_error) to an Allegretto / Pro plan or above to unlock the high-speed model
 - If you prefer not to upgrade, keep using the standard model `kimi-for-coding` — identical capabilities, just slower output
 
 ### K3.1 Pro Highspeed Access Denied
@@ -228,7 +228,7 @@ Your current subscription does not include access to `k3.1-pro-highspeed`. K3.1 
 
 **How to fix:**
 
-- [Upgrade](https://www.kimi.com/code/#pricing) to a plan that includes `k3.1-pro-highspeed`
+- [Upgrade](https://www.kimi.ai/code/#pricing) to a plan that includes `k3.1-pro-highspeed`
 - If you prefer not to upgrade, switch to a model supported by your current plan
 
 ## Quota & Account Limits
@@ -249,8 +249,8 @@ The call volume within the current 5-hour rolling window has reached its limit.
 
 **How to fix:**
 
-- Wait for the current 5-hour window to end and the quota to reset; check the reset time in the [Console](https://www.kimi.com/code/console?from=kfc_overview_topbar)
-- Go to the [Subscription page](https://www.kimi.com/membership/subscription?tab=quota) to purchase extra usage or upgrade your plan for a higher limit
+- Wait for the current 5-hour window to end and the quota to reset; check the reset time in the [Console](https://www.kimi.ai/code/console?from=kfc_overview_topbar)
+- Go to the [Subscription page](https://www.kimi.ai/membership/subscription?tab=quota) to purchase extra usage or upgrade your plan for a higher limit
 
 ### Weekly (7-Day) Quota Exhausted
 
@@ -262,8 +262,8 @@ Kimi Code subscription quota refreshes every 7 days, and the quota in the curren
 
 **How to fix:**
 
-- Wait for the current 7-day window to end and the quota to refresh; view usage details in the [Console](https://www.kimi.com/code/console?from=kfc_overview_topbar)
-- Go to the [Subscription page](https://www.kimi.com/membership/subscription?tab=quota) to purchase extra usage or upgrade your plan for a higher quota
+- Wait for the current 7-day window to end and the quota to refresh; view usage details in the [Console](https://www.kimi.ai/code/console?from=kfc_overview_topbar)
+- Go to the [Subscription page](https://www.kimi.ai/membership/subscription?tab=quota) to purchase extra usage or upgrade your plan for a higher quota
 
 ### Monthly Kimi Quota Exhausted
 
@@ -271,7 +271,7 @@ Kimi Code subscription quota refreshes every 7 days, and the quota in the curren
 error, status code: 429, message: You've reached your monthly usage limit for this billing cycle. Your quota will be refreshed in the next cycle. To continue now, purchase extra usage or upgrade your plan: https://www.kimi.com/membership/subscription?tab=quota
 ```
 
-Your Kimi [monthly quota](https://www.kimi.com/membership/subscription) has been fully consumed.
+Your Kimi [monthly quota](https://www.kimi.ai/membership/subscription) has been fully consumed.
 
 All Kimi membership benefits — including PPT, Agent Cluster, Kimi Code, etc. — share the same monthly quota. Once the total quota is exhausted, further requests cannot be made even if Kimi Code still has remaining quota. You must wait for the quota to automatically reset next month or upgrade your plan. See [Kimi Membership Credits](https://www.kimi.com/membership-credits) for details. When the quota is exhausted, your account enters a frozen state, as shown below:
 
@@ -280,7 +280,7 @@ All Kimi membership benefits — including PPT, Agent Cluster, Kimi Code, etc. �
 **How to fix:**
 
 - Wait for automatic reset at the start of the next billing cycle
-- Go to the [Subscription page](https://www.kimi.com/membership/subscription?tab=quota) to purchase extra usage or upgrade your plan for a higher monthly quota
+- Go to the [Subscription page](https://www.kimi.ai/membership/subscription?tab=quota) to purchase extra usage or upgrade your plan for a higher monthly quota
 
 ### Insufficient Credit Balance
 
@@ -292,7 +292,7 @@ The account's available credit balance is insufficient to continue making calls.
 
 **How to fix:**
 
-- Go to the [Subscription page](https://www.kimi.com/membership/subscription?tab=quota) to purchase extra usage or upgrade your plan, then retry
+- Go to the [Subscription page](https://www.kimi.ai/membership/subscription?tab=quota) to purchase extra usage or upgrade your plan, then retry
 
 ### Organization Extra Usage Balance Exhausted
 
@@ -474,7 +474,7 @@ The model request triggered content safety detection and was rejected by the ser
 **How to fix:**
 
 - Review your prompt for sensitive content and retry after modification
-- If you believe this is a false positive, go to [Kimi.ai](https://www.kimi.com/) on the web, click your profile picture in the bottom-left corner, then select **Get Help** → **User Feedback** to contact our support team with the content that triggered the error
+- If you believe this is a false positive, go to [Kimi.ai](https://www.kimi.ai/) on the web, click your profile picture in the bottom-left corner, then select **Get Help** → **User Feedback** to contact our support team with the content that triggered the error
 
 ## Resource Not Found
 
@@ -493,7 +493,7 @@ error, status code: 404, message: Not found the model kimi-for-coding or Permiss
 **How to fix:**
 
 - Confirm the model name is spelled correctly (`kimi-for-coding`)
-- Confirm the account has [Kimi Code](https://kimi.com/code) access enabled
+- Confirm the account has [Kimi Code](https://www.kimi.ai/code) access enabled
 
 ### Endpoint Not Found
 
@@ -536,7 +536,7 @@ The page fetch or web search tool found no target content: the page does not exi
 
 **HTTP 500**
 
-An unexpected error occurred on the server — **not caused by request content or account status**. In most cases, waiting a moment and retrying will resolve it. If the issue persists, go to [Kimi.ai](https://www.kimi.com/) on the web, click your profile picture in the bottom-left corner, then select **Get Help** → **User Feedback** to contact our support team.
+An unexpected error occurred on the server — **not caused by request content or account status**. In most cases, waiting a moment and retrying will resolve it. If the issue persists, go to [Kimi.ai](https://www.kimi.ai/) on the web, click your profile picture in the bottom-left corner, then select **Get Help** → **User Feedback** to contact our support team.
 
 **Next steps: Retry later**
 
@@ -558,7 +558,7 @@ The `bot_id` is not a valid UUID v4. This field is automatically attached by cli
 **How to fix:**
 
 - Update to the latest version of your client and retry
-- If the issue persists after updating, go to [Kimi.ai](https://www.kimi.com/) on the web, click your profile picture in the bottom-left corner, then select **Get Help** → **User Feedback** to contact our support team with the full error message
+- If the issue persists after updating, go to [Kimi.ai](https://www.kimi.ai/) on the web, click your profile picture in the bottom-left corner, then select **Get Help** → **User Feedback** to contact our support team with the full error message
 
 ### Database Connection Failed
 

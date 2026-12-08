@@ -1,7 +1,7 @@
 ---
 status: mirror
 era: timeless
-last_verified: 2026-12-02
+last_verified: 2026-12-08
 title: "Using in Other Agents"
 lang: en
 menu: "Kimi Code CLI / Guides"
@@ -36,14 +36,14 @@ Install the `use-kimi-code` Skill when you want another agent to use the prepare
 ### Install with the CLI
 
 ```sh
-npx skills add https://code.kimi.com/kimi-code/skills/use-kimi-code.md -g
+npx skills add https://code.kimi.ai/kimi-code/skills/use-kimi-code.md -g
 ```
 
 ### Ask your agent to install it
 
 Give your agent the following instruction:
 
-> Read `https://code.kimi.com/kimi-code/skills/use-kimi-code.md` and save it as a local `use-kimi-code` Skill.
+> Read `https://code.kimi.ai/kimi-code/skills/use-kimi-code.md` and save it as a local `use-kimi-code` Skill.
 
 ## Usage scenarios
 
