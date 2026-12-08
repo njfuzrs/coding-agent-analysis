@@ -1,6 +1,6 @@
-# 03 代码仓库分析
+# 02 代码仓库分析
 
-> **对应大纲**：`../../outline/README.md` §3「代码仓库分析」（6 节 / 44 条待研究 / 19 个闸门）
+> **对应大纲**：`../../outline/README.md` §2「代码仓库分析」（6 节 / 44 条待研究 / 19 个闸门）
 > **本次覆盖**：6 节全覆盖
 > **基线**：`173c0c05`（2026-12-08），见 [`../00-baseline.md`](../00-baseline.md)
 >
@@ -24,7 +24,7 @@
 - **基线可精确固定**，三章已统一到同一快照 `173c0c05`（见 `00-baseline.md` §二）
 - **结构是「packages 按运行时职责 + apps 按产品形态」两级混合**，分层靠三处声明式检查脚本约束，不是靠文档；**2026-07-31 曾主动移除 L0–L7 领域分层**（640 文件 / −5,337 行），说明分层设计换过一代
 - **技术栈是单语言单运行时**：TypeScript + Node ≥24.16 + pnpm 10.33，`strict` 且开了 `noUncheckedIndexedAccess`。原生代码只有 2,036 行，承担终端能力与 macOS 平台接口
-- **分支模型：433 个远程分支，零合并提交**——全部 squash，分支拓扑不留痕。这决定了「按提交归因设计决策」在本仓不成立
+- **分支模型：430 个远程分支（2026-12-08 实测），零合并提交**——全部 squash，分支拓扑不留痕。这决定了「按提交归因设计决策」在本仓不成立
 - **两次大规模删注释**（2026-08-18 −22,908 行、2026-11-17 −20,404 行）+ `pnpm lint` 里的 `check-comments.mjs` 主动拒绝注释——低注释密度是**主动工程的产物，不是从来没写**
 - **协作是「受限开放」**：外部只接受已批准的缺陷修复，新特性不接受；3 人 CODEOWNERS 覆盖全部关键路径；18 个 CI workflow，门禁很严
 - **决策记录闸门不成立**：无 ADR / RFC 目录，设计动机只能从代码与提交反推
@@ -41,7 +41,7 @@
 >
 > 全目录 113 个闸门的总体进度见 [`../00-baseline.md`](../00-baseline.md) §四。
 
-**§3.1 仓库来源、基线与完整性**
+**§2.1 仓库来源、基线与完整性**
 
 | # | 闸门 | 判定 | 证据 |
 |---|---|---|---|
@@ -51,37 +51,37 @@
 | 4 | 基线能否固定到唯一标识 | 成立 | 提交 sha 可固定；tag 中 canary 版命名内嵌提交短 sha（如 `@moonshot-ai/kimi-code@2.10.0-canary.20261208020426-ea66aaf` → `ea66aaf`） |
 | 5 | 产物与源码的对应 | 成立 | tag 命名把「包名 + 版本 + 时间戳 + 提交短 sha」绑定在同一标识里，产物到源码是直接锚定；`.changeset/` 175 个变更记录 + 各包 `CHANGELOG.md`（`apps/kimi-code/CHANGELOG.md` 550 KB） |
 
-**§3.2 仓库结构与组织原则**
+**§2.2 仓库结构与组织原则**
 
 | # | 闸门 | 判定 | 证据 |
 |---|---|---|---|
-| 6 | 是否存在可辨识的分层或共享代码边界 | 成立 | `packages/` 23 个包按职责分离（引擎 `agent-core-v2`/`core`、服务 `kap-server`、客户端 `app-*`、SDK `node-sdk`/`klient`、工具 `pi-tui`/`tree-sitter-bash`），`apps/` 4 个形态壳；`app-*` 七包被 Desktop/Web 共用（02 章 §2.3 计 89,790 行） |
+| 6 | 是否存在可辨识的分层或共享代码边界 | 成立 | `packages/` 23 个包按职责分离（引擎 `agent-core-v2`/`core`、服务 `kap-server`、客户端 `app-*`、SDK `node-sdk`/`klient`、工具 `pi-tui`/`tree-sitter-bash`），`apps/` 4 个形态壳；`app-*` 七包被 Desktop/Web 共用（03 章 §3.3 计 89,790 行） |
 | 7 | 是否存在可观察的仓库边界形态 | 成立 | 单仓多包（`pnpm-workspace.yaml` 声明 `packages/*`、`apps/*` 等 7 类成员）；**无 git 子模块**（无 `.gitmodules`）；外部代码以 `patches/` 下的补丁形式携带 |
 | 8 | 是否存在声明式的分层或结构约定 | 成立 | `AGENTS.md` 项目地图（逐包一句话职责）；`packages/agent-core-v2/scripts/check-import-boundaries.mjs`（模块级导入白名单）；`scripts/checks/app-boundaries.mjs`（Desktop 与 `app-*` 的边界规则 + baseline 冻结机制）；`scripts/checks/cli-dependencies.mjs`；`pnpm lint` 串起 17 个守卫脚本 |
 
-**§3.3 技术栈与工程约束**
+**§2.3 技术栈与工程约束**
 
 | # | 闸门 | 判定 | 证据 |
 |---|---|---|---|
-| 9 | 语言与运行时构成是否可判定 | 成立 | TypeScript 为唯一主语言（02 章 §2.2 计全仓 1,297,108 行）；Node `>=24.16.0`（根 `package.json` `engines` + `.nvmrc` = `24.16.0`）；pnpm `10.33.0`（`packageManager`）；原生代码 2,036 行 C/C++/ObjC/Swift；无 Rust、无 Go |
+| 9 | 语言与运行时构成是否可判定 | 成立 | TypeScript 为唯一主语言（03 章 §3.2 计全仓 1,297,108 行）；Node `>=24.16.0`（根 `package.json` `engines` + `.nvmrc` = `24.16.0`）；pnpm `10.33.0`（`packageManager`）；原生代码 2,036 行 C/C++/ObjC/Swift；无 Rust、无 Go |
 | 10 | 多包版本组合 | 成立 | 各包独立版本：`agent-core-v2` 0.7.1、`core` 0.3.1、`pi-tui` 0.88.0、CLI 2.9.1、Desktop 1.6.1；由 changesets 统一管理；根包 `@moonshot-ai/monorepo` 0.1.1 private |
 | 11 | 依赖声明是否可得 | 成立 | `pnpm-lock.yaml` 792 KB；`pnpm-workspace.yaml` 含 `catalog`、`overrides`（8 条，含类型统一与安全修复）与 `patchedDependencies` |
 
-**§3.4 分支、版本与发布**
+**§2.4 分支、版本与发布**
 
 | # | 闸门 | 判定 | 证据 |
 |---|---|---|---|
-| 12 | 是否存在可观察的分支线 | 成立 | 本地仅 `main`，远程 **433 个分支**（`git ls-remote --heads origin`）。三类：短期特性分支（`fix/` 96、`feat/` 93、`test/` 19、`refactor/` 17…）、**按发布日切的发布分支 `release/<日期>` 23 个**（2026-10-13 ～ 2026-12-07）、changesets 自动分支 `changeset-release/release/<日期>` 5 个。**没有长期 LTS 分支** |
+| 12 | 是否存在可观察的分支线 | 成立 | 本地只有 `main` 一个分支（工作副本为 tag 检出的 detached HEAD），远程 **430 个分支**（`git ls-remote --heads origin`，2026-12-08 实测）。三类：短期特性分支（`fix/` 96、`feat/` 93、`test/` 16、`refactor/` 17…）、**按发布日切的发布分支 `release/<日期>` 23 个**（2026-10-13 ～ 2026-12-07）、changesets 自动分支 `changeset-release/*` 6 个（含 `changeset-release/main`）。**没有长期 LTS 分支** |
 | 13 | 是否存在可观察的版本标识与发布记录 | 成立 | **193 个远程 tag，两条独立发布线**：`@moonshot-ai/kimi-code@*`（CLI，138 个，最新 2.10.0-canary）与 `kimi-code-desktop@*`（Desktop，63 个，最新 1.7.0-canary）；正式版与 canary 双通道 |
 | 14 | 是否存在变更记录或发布说明 | 成立 | 四个并存的记录面：`release-notes/` 46 个版本目录、`.changeset/` 175 个待发布说明、两个包的 `CHANGELOG.md`（CLI 550 KB / Desktop 290 KB）、GitHub Releases（tag 驱动） |
 
-**§3.5 历史与活跃度**
+**§2.5 历史与活跃度**
 
 | # | 闸门 | 判定 | 证据 |
 |---|---|---|---|
 | 15 | 是否存在可考察的版本历史 | 成立 | 2,540 个连续提交，首次 `2026-05-22`，无快照式发布痕迹 |
 
-**§3.6 协作与治理**
+**§2.6 协作与治理**
 
 | # | 闸门 | 判定 | 证据 |
 |---|---|---|---|
@@ -92,7 +92,7 @@
 
 ## 与其他章的边界
 
-- 规模数字（行数、文件数、复杂度）→ 第 02 章「代码规模分析」
+- 规模数字（行数、文件数、复杂度）→ 第 03 章「代码规模分析」
 - 构建、依赖安装、测试执行的具体过程 → 第 04 章「本地开发与运行」
 - 各形态自身的结构事实 → [`../forms/`](../forms/README.md)
 - 公开程度分档、自研与外部依赖的能力层划分 → 第 01 章「公开范围与证据边界」「自研与外部依赖的边界」（均未研究，本章只做落档与取证）

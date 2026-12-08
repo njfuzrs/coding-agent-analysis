@@ -1,6 +1,6 @@
 # Kimi Code 源码解析
 
-> 本项目是「[Coding Agent 源码解析研究大纲](../outline/README.md)」的落地对象之一。本目录只放 Kimi Code 的具体研究成果；研究框架与形态专题不在本目录（见顶层 [README](../README.md)）。
+> 本项目是「[Coding Agent 源码解析研究大纲](../outline/README.md)」的落地对象之一。本目录只放 Kimi Code 的具体研究成果；研究框架与形态的**分类框架**不在本目录（见 [`../outline/forms/`](../outline/forms/README.md) 与顶层 [README](../README.md)），本项目在各形态下的**取值**见 [`forms/`](forms/README.md)。
 >
 > **先读 [`00-baseline.md`](00-baseline.md)**——全部章节的基线、规则、闸门进度与不可得项都登记在那里。跨章引用数字前必须核对其中的截面表。
 >
@@ -16,12 +16,16 @@
 kimi-code/
 ├── 00-baseline.md            # 基线、闸门判定、不可得项（全目录共用的唯一登记处）
 ├── README.md                 # 本文件：覆盖矩阵与索引
+├── CLAUDE.md                 # 本目录写作规则（开工前先读、基线硬约束、提交前门禁）
+├── _templates/               # 新开一章 / 一节的模板（复制后改名）
 ├── NN-章名/                   # 一章一个目录，章号与大纲一级标题对齐
 │   ├── README.md             # 章导言 + 覆盖声明 + 结论摘要 + 节索引
 │   ├── 01-节名.md             # 一节一个文件，节号与大纲二级标题对齐
 │   └── ...
-├── forms/                    # 形态特有的机制结论，镜像 ../outline/forms/ 的类别划分
-├── scripts/                  # 统计与同步工具链
+├── forms/                    # 本项目在各形态下的取值（镜像 ../outline/forms/ 的类别；五个类别目录待建，当前只有 README）
+├── scripts/                  # 统计、校验与同步工具链
+│   └── hooks/                # git pre-commit 门禁（core.hooksPath 指向此处）
+├── package.json / bun.lock   # 工具依赖声明（node_modules/ 见 .gitignore）
 └── upstream-docs/            # 官方文档镜像（只读，不手改）
 ```
 
@@ -41,8 +45,8 @@ kimi-code/
 | 章 | 节 | 待研究 | 闸门 | 状态 |
 |---|---|---|---|---|
 | 01 整体概况 | 6 | 29 | 5 | 部分 2/6 节 |
-| 02 代码规模分析 | 7 | 36 | 6 | 已覆盖 |
-| 03 代码仓库分析 | 6 | 44 | 19 | 已覆盖 |
+| 02 代码仓库分析 | 6 | 44 | 19 | 已覆盖 6/6 节 |
+| 03 代码规模分析 | 7 | 36 | 6 | 已覆盖 7/7 节 |
 | 04 本地开发与运行 | 7 | 40 | 6 | 未开始 |
 | 05 启动与引导 | 9 | 57 | 9 | 未开始 |
 | 06 多模型适配 | 10 | 61 | 6 | 未开始 |
@@ -54,6 +58,8 @@ kimi-code/
 | 12 多代理协作 | 9 | 46 | 8 | 未开始 |
 | 13 权限 | 8 | 55 | 13 | 未开始 |
 | 14 可观测性 | 10 | 58 | 6 | 未开始 |
+
+> 闸门判定进度见 [`00-baseline.md`](00-baseline.md) §四：01 未判 / 5、02 **18 / 19**、03 未判 / 6，其余章未判。已判定的 19 条中 1 条不成立（02 章「是否存在公开的设计提案或决策记录」），判定与证据见 [`02-代码仓库分析/README.md`](02-代码仓库分析/README.md)；「已覆盖」只表示节文件齐全，不等于闸门全部成立。
 
 状态枚举：
 
@@ -68,8 +74,8 @@ kimi-code/
 ## 章节目录
 
 - **[01-整体概况/](01-整体概况/README.md)** —— 已交付「交付形态与使用场景」「对外文档与信息面」两节：四个使用面、文档分区、文档源码与发布边界、证据可得性
-- **[02-代码规模分析/](02-代码规模分析/README.md)** —— 七节全覆盖：三层统计口径、总体规模、模块与形态分布、测试投入、复杂度排名、跨项目可比口径、局限
-- **[03-代码仓库分析/](03-代码仓库分析/README.md)** —— 六节全覆盖：来源与基线、完整性与产物对应、仓库结构与分层声明、技术栈约束、分支与发布、历史与治理
+- **[02-代码仓库分析/](02-代码仓库分析/README.md)** —— 六节全覆盖：来源与基线、完整性与产物对应、仓库结构与分层声明、技术栈约束、分支与发布、历史与治理
+- **[03-代码规模分析/](03-代码规模分析/README.md)** —— 七节全覆盖：三层统计口径、总体规模、模块与形态分布、测试投入、复杂度排名、跨项目可比口径、局限
 
 ---
 
@@ -85,19 +91,23 @@ kimi-code/
 
 ## 工具链
 
-均在 `scripts/` 下，供复现与同步使用：
+均在 `scripts/` 下，供复现、校验与同步使用：
 
 - `sync-kimi-code-docs.ts` —— 把官方文档站同步到 `upstream-docs/`，按产品分区落盘（增量）
 - `loc-stats.sh` —— 代码规模统计，L1 / L2 / 全仓三层口径，跨样本同一把尺子
 - `module-complexity.py` —— 模块复杂度分析（近似圈复杂度、单函数规模、坑点注释、测试比）
-- `reproduce-all.py` —— 一键复现 02 章的全部数字
+- `reproduce-all.py` —— 一键复现 03 章的全部数字
+- `check-baseline.py` —— 校验基线行、sha 与文档镜像截面日期（**新增章节后必须跑通再提交**）
+- `hooks/pre-commit` —— 把上一条挂成 git 提交门禁；新 clone 或换机器后启用一次：`git config core.hooksPath kimi-code/scripts/hooks`
 
-调用约定（两个 Python 脚本未设可执行位，须显式用解释器）：
+调用约定（`loc-stats.sh` 已设可执行位；Python 脚本中仅 `module-complexity.py` 可执行，为统一口径一律显式用解释器调用）：
 
 ```bash
 ./scripts/loc-stats.sh <repo> ts apps packages
 python3 scripts/module-complexity.py <repo> --top 25
 python3 scripts/reproduce-all.py <repo>
+python3 scripts/check-baseline.py
+bun run scripts/sync-kimi-code-docs.ts
 ```
 
 运行这些脚本需要 `package.json` / `bun.lock` 声明的依赖（`node_modules/` 与 `__pycache__/` 已在 `.gitignore` 中排除）。

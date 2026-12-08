@@ -9,7 +9,7 @@
  *
  * 在 `kimi-code/` 目录下运行，产物落到同级的 `upstream-docs/`，增量状态存 `upstream-docs/.sync-state.json`。
  *
- * ## 数据来源（2026-12-02 实测）
+ * ## 数据来源（2026-12-08 实测）
  *
  * 1. **站点是 VitePress v2.0.0-alpha.17**，没有 Claude Code 那种 `.md` 端点：
  *    `llms.txt` / `llms-full.txt` / `sitemap.xml` / `<page>.md` 全部 404，

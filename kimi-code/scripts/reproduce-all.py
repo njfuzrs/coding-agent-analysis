@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
-"""一键复现《02-代码规模分析.md》的全部数字。
+"""一键复现《03-代码规模分析.md》的全部数字。
 
 用法：
     ./reproduce-all.py <repo_dir> [--top 25] [--no-complexity]
 
 输出为 JSON，分节对应章节：
-    A_loc_stats              §2.1/§2.2 三层口径与各 src 明细
-    B_file_counts            §2.2 文件数（L1 / 全仓 / 测试）
-    C_test_distribution      §2.3 测试四类分布
-    C2_top_tests_breakdown   §2.3 顶层 tests/ 的 e2e / scenarios 拆分
-    C3_pkg_test_files        §2.3 各包测试文件数（降序前 8）
-    D_scripts / D_native / D_python   §2.2/§2.4 脚本、原生、Python
-    E_todo                   §2.6 TODO/FIXME/HACK 文件数
-    F_comments               §2.6 行首/行尾注释
-    G_commits                §2.6 近 6 个月提交数
-    H_module_complexity      §2.6 模块榜 + 单函数/单文件 TOP-N
-    H2_modules_all           §2.5 全量模块细分（--min-lines 0，含 top_lines）
+    A_loc_stats              §3.1/§3.2 三层口径与各 src 明细
+    B_file_counts            §3.2 文件数（L1 / 全仓 / 测试）
+    C_test_distribution      §3.3 测试四类分布
+    C2_top_tests_breakdown   §3.3 顶层 tests/ 的 e2e / scenarios 拆分
+    C3_pkg_test_files        §3.3 各包测试文件数（降序前 8）
+    D_scripts / D_native / D_python   §3.2/§3.4 脚本、原生、Python
+    E_todo                   §3.6 TODO/FIXME/HACK 文件数
+    F_comments               §3.6 行首/行尾注释
+    G_commits                §3.6 近 6 个月提交数
+    H_module_complexity      §3.6 模块榜 + 单函数/单文件 TOP-N
+    H2_modules_all           §3.5 全量模块细分（--min-lines 0，含 top_lines）
 
 A 节直接调用同目录的 loc-stats.sh；H 节调用 module-complexity.py；
 其余各节由本脚本统计，口径与正文一致：
@@ -64,7 +64,7 @@ def in_src(p):
 
 
 def classify_test(p):
-    """测试命名文件的位置分类（四类互斥，与 §2.3 表格一致）"""
+    """测试命名文件的位置分类（四类互斥，与 §3.3 表格一致）"""
     if in_src(p):
         return 'src_inline'
     if p.startswith('tests' + os.sep):
@@ -240,7 +240,7 @@ def main():
             sys.exit('module-complexity.py 执行失败:\n' + r.stderr)
         out['H_module_complexity'] = json.loads(r.stdout)
 
-        # H2. 不设体量门槛的完整模块列表（§2.5 的小目录细分用；函数/文件榜取 1 条即可）
+        # H2. 不设体量门槛的完整模块列表（§3.5 的小目录细分用；函数/文件榜取 1 条即可）
         r2 = subprocess.run(
             [sys.executable, mc_path, '.', '--min-lines', '0', '--top', '1'],
             capture_output=True, text=True)

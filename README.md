@@ -34,8 +34,8 @@ Moonshot AI 的编码 agent 产品。官方分发形态覆盖桌面端、终端�
 - [本目录索引](kimi-code/README.md) —— 覆盖矩阵与目录约定
 - [研究基线](kimi-code/00-baseline.md) —— 快照、闸门判定、不可得项（跨章引用前先读）
 - [第一章：整体概况](kimi-code/01-整体概况/README.md) —— 部分覆盖（2/6 节）
-- [第二章：代码规模分析](kimi-code/02-代码规模分析/README.md) —— 全覆盖
-- [第三章：代码仓库分析](kimi-code/03-代码仓库分析/README.md) —— 全覆盖
+- [第二章：代码仓库分析](kimi-code/02-代码仓库分析/README.md) —— 全覆盖
+- [第三章：代码规模分析](kimi-code/03-代码规模分析/README.md) —— 全覆盖
 - [形态专题](kimi-code/forms/README.md) —— 本项目在各形态下的取值（待补）
 
 ### Claude Code

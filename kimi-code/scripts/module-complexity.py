@@ -14,7 +14,7 @@
 
 维度说明（与《最复杂模块排名》一致）：
   体量        src 行数、文件数（排除 *.test.ts / *.spec.ts）
-              top_lines 为模块**直接子文件**的行数（不含子目录），用于 §2.5 的
+              top_lines 为模块**直接子文件**的行数（不含子目录），用于 §3.5 的
               「其余为顶层文件」这类拆分（如 tui 的 8,186 行）
   分支数      \b(if|for|while|case|catch)\b + && + || + ?? + 三元 ? 的正则近似（非真 McCabe）
   单函数规模  括号匹配得到的函数体行数 + 该区间内分支数
@@ -525,7 +525,7 @@ def main():
     # 1. 模块发现：任意层级的 P/src（顶层文件）、P/src/X、P/src/X/Y
     modules, pkg_roots = discover_modules()
     # 二级：默认仅对明显很大的目录（features / tui / agent / app / webview-ui）切分；
-    # --min-lines 0 时全量切分，便于核对 §2.5 里的小目录细分（如 human/provider-catalog）
+    # --min-lines 0 时全量切分，便于核对 §3.5 里的小目录细分（如 human/provider-catalog）
     size_gate = 0 if min_lines == 0 else 400_000
     for m in [k for k in modules if not modules[k]]:
         sz = sum(os.path.getsize(os.path.join(dp, f))
