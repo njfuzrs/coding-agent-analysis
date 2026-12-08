@@ -4,7 +4,7 @@ Coding Agent 源码解析研究仓库。三个部分，**各自管理自己的�
 
 | 目录 | 是什么 | 规范入口 |
 |---|---|---|
-| `outline/` | 研究框架、大纲、术语基线（**不放任何对象结论**） | [`outline/README.md`](outline/README.md)（框架与闸门）、[`outline/glossary.md`](outline/glossary.md)（术语基线） |
+|`outline/`|研究框架、大纲、术语基线、跨章专题（**不放任何对象结论**）|[`outline/README.md`](outline/README.md)（框架与闸门）、[`outline/glossary.md`](outline/glossary.md)（术语基线）、[`outline/topics/`](outline/topics/README.md)（跨章专题）|
 | `kimi-code/` | 研究对象一：Kimi Code 的**成果**与附件（**持续演进**的公开仓库）；附件在 `attachment/` | [`kimi-code/README.md`](kimi-code/README.md)（目录约定）、[`kimi-code/00-基线.md`](kimi-code/00-基线.md)（基线规则） |
 | `claude-code/` | 研究对象二：Claude Code（**已定型**的泄漏源码，2026-03-31 / 1,902 文件） | 不需要基线机制；来源声明见其 [`README`](claude-code/README.md) |
 
@@ -20,7 +20,8 @@ Coding Agent 源码解析研究仓库。三个部分，**各自管理自己的�
 
 ## 目录边界
 
-- `outline/` 只放框架与术语，**不放任何具体对象的研究结论**
+- `outline/` 只放框架、术语与跨章专题，**不放任何具体对象的研究结论**
+- `outline/topics/` 只放「跨章问题 + 章节分工 + 综合判据 + 结论落点」，不拥有机制、不重写章节问题、不列第二份扩权入口或度量口径
 - 每个研究对象目录应有**前提登记**，且前提登记只记前提与取证、不写研究结论；形式由对象性质决定：
   - **会变化的对象**（公开仓库、持续发版）→ 需要快照冻结、漂移登记、换代规则，即 `00-基线.md` 那一套
   - **已定型且不可获取的对象**（泄漏源码、已归档快照）→ 只需一次性的**来源声明**（何时、从哪、多少文件），不需要 sha 冻结与换代机制

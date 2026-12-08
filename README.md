@@ -10,7 +10,8 @@ coding-agent-analysis/
 ├── outline/               # 研究框架（方法，与被研究对象分开）
 │   ├── README.md          # 研究大纲（14 章）
 │   ├── glossary.md        # 术语基线（全系列公用）
-│   └── forms/             # 形态专题
+│   ├── forms/             # 形态专题（按交付结构改问）
+│   └── topics/            # 跨章专题（成本、安全与隐私）
 ├── claude-code/           # 研究对象：Claude Code（20 章，模块教程体）
 └── kimi-code/             # 研究成果：Kimi Code（3 章，一章一文件）
     └── attachment/          # 附件：脚本与官方文档镜像
@@ -22,9 +23,10 @@ coding-agent-analysis/
 
 ## 研究大纲
 
-- [outline/README.md](outline/README.md) —— 14 章的问题框架，从「整体概况」到「可观测性」
+- [outline/README.md](outline/README.md) —— 14 章的问题框架与专题层的三层结构，从「整体概况」到「可观测性」
 - [outline/glossary.md](outline/glossary.md) —— 术语基线：全系列公用的命名约定，大纲各章与各项目文档共用
 - [outline/forms/README.md](outline/forms/README.md) —— 形态专题：终端、桌面应用、编辑器插件、派生的浏览器界面、被外部拉起的独立进程
+- [outline/topics/README.md](outline/topics/README.md) —— 跨章专题：成本管控、安全与隐私，以及专题页的统一结构
 
 ## 已收录
 
