@@ -5,9 +5,9 @@
     python3 loc-stats.py <repo_dir> [ts|rs] [src_roots...]
 
 例：
-    python3 loc-stats.py ~/Code/person/github/kimi-code ts apps packages
-    python3 loc-stats.py ~/Code/person/sid-code ts src
-    python3 loc-stats.py ~/Code/person/github/codex rs codex-rs
+    python3 loc-stats.py <repo_dir> ts apps packages
+    python3 loc-stats.py <repo_dir> ts src
+    python3 loc-stats.py <repo_dir> rs src
 
 口径定义（与《代码规模横向对比分析》§2.5 一致）：
   L1 毛行数 = 各 src_root 下所有 **/src/** 内目标扩展名文件的物理行数（wc -l 口径）
