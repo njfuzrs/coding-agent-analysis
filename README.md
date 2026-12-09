@@ -18,7 +18,7 @@ coding-agent-analysis/
     └── attachment/          # 附件：脚本、官方文档镜像、GitHub 生态截面
 ```
 
-顶层有三类东西：索引、研究框架（`_outline/`）、被研究对象（各项目目录）。框架不含任何项目的实现取值；各项目目录只放自己的调研成果，按大纲章节组织。对象专用的非成果资产（脚本、原始材料、活数据截面）收在对象目录下的 `attachment/`，不混入成果。**协作面数据（issue / PR / review 等）先拉取落盘、再计算**：按查询日分目录、不覆盖，章内数字须能从落盘文件离线复算；只给查询命令、不给落盘文件不算复现（规则见 [CLAUDE.md](CLAUDE.md) 第 4 条，流程见 [_outline/README.md](_outline/README.md) 判据 6）。新增一个 agent 时，`_outline/` 不动，只加一个项目目录（支承资产放其 `attachment/`）。
+顶层有三类东西：索引、研究框架（`_outline/`）、被研究对象（各项目目录）。框架不含任何项目的实现取值；各项目目录只放自己的调研成果，按大纲章节组织。对象专用的非成果资产（脚本、原始材料、活数据截面）收在对象目录下的 `attachment/`，不混入成果。**协作面数据（issue / PR / review 等）先拉取落盘、再计算**：按查询日分目录、不覆盖，章内数字须能从落盘文件离线复算；只给查询命令、不给落盘文件不算复现（规则见 [AGENTS.md](AGENTS.md) 第 4 条，流程见 [_outline/README.md](_outline/README.md) 判据 6）。新增一个 agent 时，`_outline/` 不动，只加一个项目目录（支承资产放其 `attachment/`）。
 
 各项目的目录体例可以不同：`claude-code/` 是早期按实现模块组织的教程体（20 章）；`kimi-code/` 按大纲章节组织，采用**一章一文件、章内节块**，章号节号与大纲锚点对齐，详见 [kimi-code/README.md](kimi-code/README.md) 的「目录约定」。
 
