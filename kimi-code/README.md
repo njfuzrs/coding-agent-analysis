@@ -5,6 +5,8 @@
 > **先读 [`00-基线.md`](00-基线.md)**——全部章节的基线、规则、闸门进度与不可得项都登记在那里。跨章引用数字前必须核对其中的截面表。
 >
 > **当前代码基线：`173c0c05`（2026-12-08，本地 tag `research/2026-12-08`）**。01 / 02 / 03 三章及文档镜像均已于该日统一换代并重测 / 重抓。
+>
+> **生态截面另计：2026-12-09**（issue / PR / review / 评论），落盘在 `attachment/github-metrics/2026-12-09/`。它与代码 sha 不绑定，引用时各自标注日期。
 
 ---
 
@@ -17,7 +19,7 @@ kimi-code/
 ├── 00-基线.md                # 基线、闸门判定、不可得项（全目录共用的唯一登记处）
 ├── README.md                 # 本文件：章节规模、目录与索引
 ├── NN-章名.md                # 一章一个文件，章号与大纲一级标题对齐；导言 + 覆盖声明 + 结论摘要 + 闸门聚合 + 各节正文
-└── attachment/               # 附件：脚本与官方文档镜像（不是结论）
+└── attachment/               # 附件：脚本、官方文档镜像、GitHub 生态截面（不是结论）
 ```
 
 工具与原始材料收在 [`attachment/`](attachment/)：只服务本项目，不混入正文成果。
@@ -33,12 +35,12 @@ kimi-code/
 
 ## 章节规模
 
-大纲共 **14 章 / 108 节 / 747 条待研究 / 113 个闸门**。各章规模：
+大纲共 **14 章 / 108 节 / 750 条待研究 / 113 个闸门**。各章规模：
 
 | 章 | 节 | 待研究 |
 |---|---|---|
 | 01 整体概况 | 6 | 28 |
-| 02 代码仓库分析 | 6 | 44 |
+| 02 代码仓库分析 | 6 | 47 |
 | 03 代码规模分析 | 7 | 36 |
 | 04 本地开发与运行 | 7 | 39 |
 | 05 启动与引导 | 9 | 58 |
@@ -59,7 +61,7 @@ kimi-code/
 ## 章节目录
 
 - **[01-整体概况.md](01-整体概况.md)** —— 六节全覆盖：公开范围与证据边界、三个分发形态与四个使用面、接入面与凭证共享、自研/外部边界、单代快速演进、文档同源与偏差抽样
-- **[02-代码仓库分析.md](02-代码仓库分析.md)** —— 六节全覆盖：来源与基线、完整性与产物对应、仓库结构与分层声明、技术栈约束、分支与发布、历史与治理
+- **[02-代码仓库分析.md](02-代码仓库分析.md)** —— 六节全覆盖：来源与基线、完整性与产物对应、仓库结构与分层声明、技术栈约束、分支与发布、历史与治理；含 issue / PR / review 的量化（2026-12-09 生态截面）
 - **[03-代码规模分析.md](03-代码规模分析.md)** —— 七节全覆盖：三层统计口径、总体规模、模块与形态分布、测试投入、复杂度排名、跨项目可比口径、局限
 
 ---
@@ -83,7 +85,8 @@ kimi-code/
 - `loc-stats.py` —— 代码规模统计，L1 / L2 / 全仓三层口径，跨样本同一把尺子
 - `module-complexity.py` —— 模块复杂度分析（近似圈复杂度、单函数规模、坑点注释、测试比）
 - `reproduce-all.py` —— 一键复现 03 章的全部数字
-- `check-baseline.py` —— 校验基线行、sha 与文档镜像截面日期（**新增章节后必须跑通再提交**）
+- `sync-github-metrics.py` —— 抓取 issue / PR / review / 关联 / 评论并落盘为生态截面；`--from-dump` 可离线重算指标
+- `check-baseline.py` —— 校验基线行、sha、文档镜像截面日期与生态截面落盘（**新增章节后必须跑通再提交**）
 
 调用约定（全部脚本为 Python 3、仅用标准库，统一 `#!/usr/bin/env python3` 且均已设可执行位；一律显式用解释器调用）：
 
@@ -93,6 +96,7 @@ python3 attachment/scripts/module-complexity.py <repo> --top 25
 python3 attachment/scripts/reproduce-all.py <repo>
 python3 attachment/scripts/check-baseline.py
 (cd attachment && python3 scripts/sync-kimi-code-docs.py)
+(cd attachment && python3 scripts/sync-github-metrics.py --from-dump github-metrics/2026-12-09)
 ```
 
 这些脚本无第三方依赖：全部只用 Python 标准库，不需要 `package.json` 或 `node_modules`，也不需要 bun / node。
@@ -102,3 +106,5 @@ python3 attachment/scripts/check-baseline.py
 ## 外部材料
 
 `attachment/upstream-docs/` 是官方文档站的镜像，共 112 页（中英两套），2026-12-08 同步。**只读，不手改**——由 `attachment/scripts/sync-kimi-code-docs.py` 生成，下次同步会覆盖。镜像的分区结构与来源见 [`attachment/upstream-docs/README.md`](attachment/upstream-docs/README.md)。
+
+`attachment/github-metrics/` 是 GitHub 生态数据的落盘截面，按查询日分目录（当前 `2026-12-09/`），含 `meta.json`、`issues.jsonl`、`pulls.jsonl`、`bodies.jsonl.gz`、`comments.jsonl.gz`、`reviews.jsonl.gz`、`metrics.json`。**只读，不手改**——由 `sync-github-metrics.py` 生成；数字一律从 `metrics.json` 取，口径见 [`02-代码仓库分析.md`](02-代码仓库分析.md) 的「统计口径：生态截面」。

@@ -1,0 +1,278 @@
+{
+  "repo": "MoonshotAI/kimi-code",
+  "snapshot_date": "2026-12-09",
+  "fetched_at": "2026-12-09T03:01:24Z",
+  "fetched_by": "scripts/sync-github-metrics.py",
+  "endpoints": {
+    "issues": "GET /repos/MoonshotAI/kimi-code/issues?state=all&sort=created&direction=asc",
+    "pulls": "GET /repos/MoonshotAI/kimi-code/pulls?state=all&sort=created&direction=asc",
+    "comments": "GET /repos/MoonshotAI/kimi-code/issues/:number/comments",
+    "graphql": "repository.pullRequest(number){reviewDecision reviews{totalCount} closingIssuesReferences}"
+  },
+  "collection": {
+    "issues": 1869,
+    "pulls": 4247,
+    "issues_with_comments": 805,
+    "comment_records": 1586,
+    "review_records": 13168,
+    "max_number": 6160,
+    "missing_numbers_count": 44,
+    "missing_numbers": [
+      143,
+      292,
+      293,
+      716,
+      724,
+      864,
+      1412,
+      1802,
+      2234,
+      2235,
+      2252,
+      2253,
+      2423,
+      2574,
+      2758,
+      2850,
+      2936,
+      3067,
+      3533,
+      4344,
+      4619,
+      4696,
+      5052,
+      5171,
+      5225,
+      5419,
+      5459,
+      5471,
+      5496,
+      5580,
+      5614,
+      5615,
+      5647,
+      5736,
+      5747,
+      5855,
+      5864,
+      5908,
+      5920,
+      5979,
+      6047,
+      6067,
+      6126,
+      6127
+    ],
+    "missing_probe": [
+      {
+        "number": 143,
+        "status": "http_404"
+      },
+      {
+        "number": 292,
+        "status": "http_404"
+      },
+      {
+        "number": 293,
+        "status": "http_404"
+      },
+      {
+        "number": 716,
+        "status": "http_404"
+      },
+      {
+        "number": 724,
+        "status": "http_404"
+      },
+      {
+        "number": 864,
+        "status": "http_404"
+      },
+      {
+        "number": 1412,
+        "status": "http_404"
+      },
+      {
+        "number": 1802,
+        "status": "http_404"
+      },
+      {
+        "number": 2234,
+        "status": "http_404"
+      },
+      {
+        "number": 2235,
+        "status": "http_404"
+      },
+      {
+        "number": 2252,
+        "status": "http_404"
+      },
+      {
+        "number": 2253,
+        "status": "http_404"
+      },
+      {
+        "number": 2423,
+        "status": "http_404"
+      },
+      {
+        "number": 2574,
+        "status": "http_404"
+      },
+      {
+        "number": 2758,
+        "status": "http_404"
+      },
+      {
+        "number": 2850,
+        "status": "http_404"
+      },
+      {
+        "number": 2936,
+        "status": "http_404"
+      },
+      {
+        "number": 3067,
+        "status": "http_404"
+      },
+      {
+        "number": 3533,
+        "status": "http_404"
+      },
+      {
+        "number": 4344,
+        "status": "http_404"
+      },
+      {
+        "number": 4619,
+        "status": "http_404"
+      },
+      {
+        "number": 4696,
+        "status": "http_404"
+      },
+      {
+        "number": 5052,
+        "status": "exists"
+      },
+      {
+        "number": 5171,
+        "status": "http_404"
+      },
+      {
+        "number": 5225,
+        "status": "http_404"
+      },
+      {
+        "number": 5419,
+        "status": "http_404"
+      },
+      {
+        "number": 5459,
+        "status": "http_404"
+      },
+      {
+        "number": 5471,
+        "status": "http_404"
+      },
+      {
+        "number": 5496,
+        "status": "http_404"
+      },
+      {
+        "number": 5580,
+        "status": "http_404"
+      },
+      {
+        "number": 5614,
+        "status": "http_404"
+      },
+      {
+        "number": 5615,
+        "status": "http_404"
+      },
+      {
+        "number": 5647,
+        "status": "http_404"
+      },
+      {
+        "number": 5736,
+        "status": "http_404"
+      },
+      {
+        "number": 5747,
+        "status": "http_404"
+      },
+      {
+        "number": 5855,
+        "status": "http_404"
+      },
+      {
+        "number": 5864,
+        "status": "http_404"
+      },
+      {
+        "number": 5908,
+        "status": "http_404"
+      },
+      {
+        "number": 5920,
+        "status": "http_404"
+      },
+      {
+        "number": 5979,
+        "status": "http_404"
+      },
+      {
+        "number": 6047,
+        "status": "http_404"
+      },
+      {
+        "number": 6067,
+        "status": "http_404"
+      },
+      {
+        "number": 6126,
+        "status": "http_404"
+      },
+      {
+        "number": 6127,
+        "status": "http_404"
+      }
+    ],
+    "failures": []
+  },
+  "caveats": [
+    "PR 与 issue 同号段，总数 = 两者之和；编号空洞不补、不当作对象。",
+    "PR 列表端点不返回体积、提交数、评论数——pulls.jsonl 不含这些字段；需要时按 PR 详情另抓。",
+    "bot 账号单列，不进人类贡献者与内外划分。",
+    "label 覆盖率低，只报覆盖率，不按 label 归纳主题。",
+    "不使用 search 的 total_count 作最终数字（索引滞后、1000 条封顶）。",
+    "内外划分只看 author_association；CONTRIBUTOR 不等于外部人，外部占比只作上限。",
+    "合并以 merged_at 非空判定；不按 closed_at 推断。",
+    "评论只取元数据与首响时间，不取正文（正文在 bodies.jsonl.gz）。"
+  ],
+  "rate_limit": {
+    "core": {
+      "limit": 5000,
+      "used": 2044,
+      "remaining": 2956,
+      "reset": 1796787221
+    },
+    "search": {
+      "limit": 30,
+      "used": 0,
+      "remaining": 30,
+      "reset": 1796786377
+    },
+    "graphql": {
+      "limit": 5000,
+      "used": 42,
+      "remaining": 4958,
+      "reset": 1796787848
+    }
+  },
+  "metrics_recomputed_at": "2026-12-09T03:23:21Z",
+  "automation_rule": "(?i)(\\[bot\\]$|bot$|^copilot-|^codex-|^github-actions$|^dependabot|^renovate|-connector$|^changesets?)"
+}

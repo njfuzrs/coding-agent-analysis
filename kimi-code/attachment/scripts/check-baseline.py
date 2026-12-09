@@ -3,12 +3,14 @@
 
 本脚本位于 `kimi-code/attachment/scripts/`：成果在 `../`（即 `kimi-code/`），镜像在本附件 `upstream-docs/`。
 
-检查五项：
+检查六项：
   1. 每个章文件（NN-章名.md）必须有基线声明行
   2. 基线声明的格式必须统一为：> **基线**：`<sha>`（<YYYY-MM-DD>），见 [...]
   3. 基线 sha 必须在 00-基线.md 的允许集合内（主快照 或 §二 已登记的快照）
   4. 非主快照的章，必须在 00-基线.md §二 的快照登记表里出现
   5. 文档镜像不得落后于代码截面：upstream-docs/ 下每页的 last_verified 不得早于 §一 的「快照日期」
+  6. 生态截面（issue / PR / review）：§二 登记的日期必须有落盘目录与 meta.json，
+     meta.snapshot_date 必须与目录名一致，登记该截面的章正文必须出现同一日期
 
 用法：
     python3 scripts/check-baseline.py            # 检查，有问题退出码 1
@@ -17,10 +19,11 @@
 退出码：0 = 全部通过；1 = 发现违规。
 """
 import argparse
+import glob
+import json
 import os
 import re
 import sys
-import glob
 
 APPENDIX = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(APPENDIX)           # kimi-code/
@@ -159,7 +162,52 @@ def main():
                     f'{detail}{more}'
                 )
 
-    print(f'检查 {len(chapter_files)} 个章文件 / {checked} 个文件' + (f' / 镜像 {mirror_pages} 页' if mirror_pages else ''))
+    # 6. 生态截面：登记日期 ↔ 落盘目录 ↔ meta ↔ 章内日期
+    eco_dates = set(re.findall(r'生态截面\s*(\d{4}-\d{2}-\d{2})', text))
+    for date in sorted(eco_dates):
+        dirp = os.path.join(APPENDIX, 'github-metrics', date)
+        meta_fp = os.path.join(dirp, 'meta.json')
+        if not os.path.isdir(dirp):
+            problems.append(f'生态截面 {date}：缺少落盘目录 {os.path.relpath(dirp, ROOT)}')
+            continue
+        missing = [f for f in ('meta.json', 'issues.jsonl', 'pulls.jsonl', 'metrics.json')
+                   if not os.path.exists(os.path.join(dirp, f))]
+        if missing:
+            problems.append(f'生态截面 {date}：落盘目录缺文件 {missing}')
+            continue
+        try:
+            meta = json.loads(read(meta_fp))
+        except (json.JSONDecodeError, OSError) as e:
+            problems.append(f'生态截面 {date}：meta.json 不可读（{e}）')
+            continue
+        if meta.get('snapshot_date') != date:
+            problems.append(
+                f'生态截面 {date}：meta.snapshot_date = {meta.get("snapshot_date")}，与登记日期不一致'
+            )
+        if not os.path.exists(os.path.join(dirp, 'metrics.json')):
+            problems.append(f'生态截面 {date}：缺 metrics.json')
+
+    # 登记了生态截面的章，正文必须出现同一日期（否则跨章引用会对着不同截面说话）
+    for m in re.finditer(r'^\|\s*(\d{2})[^|]*\|[^|]*\|([^|]*)\|', text, re.M):
+        ch, cell = m.group(1), m.group(2)
+        if '生态' not in cell:
+            continue
+        dm = re.search(r'(\d{4}-\d{2}-\d{2})', cell)
+        if not dm:
+            problems.append(f'00-基线.md §二 第 {ch} 章生态截面登记缺日期')
+            continue
+        chapter_path = glob.glob(os.path.join(ROOT, f'{ch}-*.md'))
+        if not chapter_path:
+            continue
+        if dm.group(1) not in read(chapter_path[0]):
+            problems.append(
+                f'{os.path.basename(chapter_path[0])}：§二 登记生态截面 {dm.group(1)}，'
+                f'但正文未出现该日期'
+            )
+
+    print(f'检查 {len(chapter_files)} 个章文件 / {checked} 个文件'
+          + (f' / 镜像 {mirror_pages} 页' if mirror_pages else '')
+          + (f' / 生态截面 {len(eco_dates)} 个' if eco_dates else ''))
 
     if problems:
         print(f'\n发现 {len(problems)} 个问题：\n')

@@ -1,0 +1,238 @@
+{
+  "repo": "MoonshotAI/kimi-code",
+  "fetched_at": "2026-12-09T03:01:24Z",
+  "counts": {
+    "issues": 1869,
+    "issues_open": 1405,
+    "issues_closed": 464,
+    "issues_with_labels": 721,
+    "issues_zero_comment": 1064,
+    "issues_cjk_title": 586,
+    "issues_bot": 35,
+    "issues_non_author_replied": 611,
+    "issues_maintainer_replied": 120,
+    "issues_approved_by_maintainer": 4,
+    "issues_approved_by_anyone": 6,
+    "issue_state_reasons": {
+      "completed": 390,
+      "not_planned": 65,
+      "duplicate": 9
+    },
+    "issues_closed_by_merged_pr": 106,
+    "prs": 4247,
+    "prs_open": 610,
+    "prs_merged": 2800,
+    "prs_closed_unmerged": 837,
+    "prs_bot": 424,
+    "prs_bot_merged": 318,
+    "prs_with_closing_refs": 619,
+    "prs_merged_with_closing_refs": 105,
+    "prs_cjk_title": 7
+  },
+  "author_association": {
+    "issues": {
+      "NONE": 1764,
+      "CONTRIBUTOR": 64,
+      "COLLABORATOR": 41
+    },
+    "issues_human": {
+      "NONE": 1761,
+      "CONTRIBUTOR": 63,
+      "COLLABORATOR": 10
+    },
+    "issues_closed_by_merged_pr": {
+      "NONE": 62,
+      "CONTRIBUTOR": 29,
+      "COLLABORATOR": 15
+    },
+    "prs": {
+      "COLLABORATOR": 2963,
+      "NONE": 694,
+      "CONTRIBUTOR": 590
+    },
+    "prs_merged": {
+      "COLLABORATOR": 2442,
+      "CONTRIBUTOR": 356,
+      "NONE": 2
+    },
+    "prs_merged_human": {
+      "COLLABORATOR": 2228,
+      "CONTRIBUTOR": 252,
+      "NONE": 2
+    },
+    "issue_comments": {
+      "NONE": 1337,
+      "COLLABORATOR": 126,
+      "CONTRIBUTOR": 123
+    }
+  },
+  "external_merged_upper_bound": {
+    "count": 254,
+    "denominator": 2482,
+    "note": "CONTRIBUTOR 含用个人账号提交的内部人，故此数是上限，不是外部贡献的确数"
+  },
+  "reviews": {
+    "human_prs": 3823,
+    "human_prs_with_any_review": 2582,
+    "human_prs_with_any_review_ratio": 0.6754,
+    "human_prs_without_any_review": 1241,
+    "human_prs_with_human_review": 1101,
+    "human_prs_with_human_review_ratio": 0.288,
+    "human_prs_without_human_review": 2722,
+    "human_prs_with_approved_review": 676,
+    "human_prs_with_human_approved": 631,
+    "human_prs_with_changes_requested": 3,
+    "human_prs_comment_only": 1906,
+    "review_event_states": {
+      "COMMENTED": 10382,
+      "APPROVED": 715,
+      "DISMISSED": 58,
+      "CHANGES_REQUESTED": 3
+    },
+    "human_review_event_states": {
+      "COMMENTED": 4117,
+      "APPROVED": 667,
+      "DISMISSED": 58,
+      "CHANGES_REQUESTED": 3
+    },
+    "total_review_events_human_prs": 11158,
+    "automation_review_events": 6313,
+    "automation_reviewers": [
+      {
+        "login": "chatgpt-codex-connector",
+        "n": 5249
+      },
+      {
+        "login": "chatgpt-codex-connector[bot]",
+        "n": 746
+      },
+      {
+        "login": "copilot-pull-request-reviewer",
+        "n": 234
+      },
+      {
+        "login": "kimi-agent-bot",
+        "n": 48
+      },
+      {
+        "login": "copilot-pull-request-reviewer[bot]",
+        "n": 36
+      }
+    ],
+    "top_human_reviewers": [
+      {
+        "login": "wbxl2000",
+        "n": 1256
+      },
+      {
+        "login": "Grapedge",
+        "n": 839
+      },
+      {
+        "login": "liruifengv",
+        "n": 663
+      },
+      {
+        "login": "RealKai42",
+        "n": 543
+      },
+      {
+        "login": "sailist",
+        "n": 305
+      },
+      {
+        "login": "7Sageer",
+        "n": 207
+      },
+      {
+        "login": "chengluyu",
+        "n": 195
+      },
+      {
+        "login": "mangeshraut712",
+        "n": 125
+      },
+      {
+        "login": "creatiVision",
+        "n": 104
+      },
+      {
+        "login": "liukx0205",
+        "n": 65
+      }
+    ],
+    "decision_dist_all_human": {
+      "REVIEW_REQUIRED": 2921,
+      "APPROVED": 662,
+      "NO_DECISION": 240
+    },
+    "decision_dist_human_merged": {
+      "REVIEW_REQUIRED": 1678,
+      "APPROVED": 650,
+      "NO_DECISION": 154
+    },
+    "decision_note": "reviewDecision 是当前判定；APPROVED 才表示当前满足批准条件，REVIEW_REQUIRED 表示仍未满足（即使曾有人 approve）",
+    "truncation_note": "GraphQL 每 PR 取前 50 条，超过 50 条的 PR 已用 REST 补全；state 分布为全量，PR 级占比不受影响",
+    "automation_note": "automation_review_events 按登录名启发式判定（bot 后缀、copilot-/codex-、*-connector 等），不是 GitHub 官方字段；人工 review 统计已扣除这些账号"
+  },
+  "links": {
+    "issues_closed_by_merged_pr": 106,
+    "issues_closed_by_merged_pr_ratio": 0.0567,
+    "prs_with_closing_refs": 619,
+    "merged_prs_with_closing_refs": 105,
+    "distinct_issues_referenced": 106
+  },
+  "timing_hours": {
+    "issue_time_to_close_median": 59.06,
+    "issue_time_to_close_p90": 1268.87,
+    "issue_first_response_median": 23.31,
+    "issue_first_response_p90": 763.68,
+    "issue_first_non_author_response_median": 49.27,
+    "issue_first_non_author_response_p90": 1079.02,
+    "pr_time_to_merge_median": 1.18,
+    "pr_time_to_merge_p90": 41.41,
+    "basis": "仅统计有该时间戳的对象，不是全体；首响只统计有评论的 issue；issue 的关闭时间取 closed_at，与是否由 PR 关闭无关"
+  },
+  "monthly": {
+    "issues_created": {
+      "2026-05": 85,
+      "2026-06": 295,
+      "2026-07": 399,
+      "2026-08": 371,
+      "2026-09": 269,
+      "2026-10": 189,
+      "2026-11": 220,
+      "2026-12": 41
+    },
+    "issues_closed": {
+      "2026-05": 29,
+      "2026-06": 116,
+      "2026-07": 56,
+      "2026-08": 131,
+      "2026-09": 39,
+      "2026-10": 35,
+      "2026-11": 44,
+      "2026-12": 14
+    },
+    "prs_created": {
+      "2026-05": 176,
+      "2026-06": 683,
+      "2026-07": 843,
+      "2026-08": 537,
+      "2026-09": 420,
+      "2026-10": 295,
+      "2026-11": 941,
+      "2026-12": 352
+    },
+    "prs_merged": {
+      "2026-05": 120,
+      "2026-06": 430,
+      "2026-07": 492,
+      "2026-08": 317,
+      "2026-09": 303,
+      "2026-10": 171,
+      "2026-11": 663,
+      "2026-12": 304
+    }
+  }
+}
