@@ -7,26 +7,28 @@ Coding Agent 源码解析系列——聚焦 **Harness Engineering**：围绕 LLM
 ```
 coding-agent-analysis/
 ├── README.md              # 本文件：系列索引
-├── outline/               # 研究框架（方法，与被研究对象分开）
-│   ├── README.md          # 研究大纲（14 章）
-│   ├── glossary.md        # 术语基线（全系列公用）
-│   ├── forms/             # 形态专题（按交付结构改问）
-│   └── topics/            # 跨章专题（成本、安全与隐私）
+├── _outline/              # 研究框架（下划线标识非对象目录）
+│   ├── README.md          # 总纲：三层结构、判据归属与索引
+│   ├── 术语.md            # 术语基线（全系列公用）
+│   ├── 章节/              # 章节层：14 章，一章一文件
+│   ├── 形态/              # 形态层：按交付结构改问
+│   └── 专题/              # 专题层：成本、安全与隐私
 ├── claude-code/           # 研究对象：Claude Code（20 章，模块教程体）
 └── kimi-code/             # 研究成果：Kimi Code（3 章，一章一文件）
     └── attachment/          # 附件：脚本与官方文档镜像
 ```
 
-顶层有三类东西：索引、研究框架（`outline/`）、被研究对象（各项目目录）。框架不含任何项目的实现取值；各项目目录只放自己的调研成果，按大纲章节组织。对象专用的非成果资产（脚本、原始材料）收在对象目录下的 `attachment/`，不混入成果。新增一个 agent 时，`outline/` 不动，只加一个项目目录（支承资产放其 `attachment/`）。
+顶层有三类东西：索引、研究框架（`_outline/`）、被研究对象（各项目目录）。框架不含任何项目的实现取值；各项目目录只放自己的调研成果，按大纲章节组织。对象专用的非成果资产（脚本、原始材料）收在对象目录下的 `attachment/`，不混入成果。新增一个 agent 时，`_outline/` 不动，只加一个项目目录（支承资产放其 `attachment/`）。
 
 各项目的目录体例可以不同：`claude-code/` 是早期按实现模块组织的教程体（20 章）；`kimi-code/` 按大纲章节组织，采用**一章一文件、章内节块**，章号节号与大纲锚点对齐，详见 [kimi-code/README.md](kimi-code/README.md) 的「目录约定」。
 
 ## 研究大纲
 
-- [outline/README.md](outline/README.md) —— 14 章的问题框架与专题层的三层结构，从「整体概况」到「可观测性」
-- [outline/glossary.md](outline/glossary.md) —— 术语基线：全系列公用的命名约定，大纲各章与各项目文档共用
-- [outline/forms/README.md](outline/forms/README.md) —— 形态专题：终端、桌面应用、编辑器插件、派生的浏览器界面、被外部拉起的独立进程
-- [outline/topics/README.md](outline/topics/README.md) —— 跨章专题：成本管控、安全与隐私，以及专题页的统一结构
+- [_outline/README.md](_outline/README.md) —— 总纲：三层结构、跨章判据归属，以及章节、形态、专题索引
+- [_outline/术语.md](_outline/术语.md) —— 术语基线：全系列公用的命名约定，大纲各章与各项目文档共用
+- [_outline/章节/](_outline/章节/) —— 14 章问题框架，一章一文件，从「整体概况」到「可观测性」
+- [_outline/形态/](_outline/形态/) —— 形态层：终端、桌面应用、编辑器插件、派生的浏览器界面、被外部拉起的独立进程
+- [_outline/专题/](_outline/专题/) —— 专题层：成本管控、安全与隐私
 
 ## 已收录
 
@@ -36,7 +38,7 @@ Moonshot AI 的编码 agent 产品。官方分发形态覆盖桌面端、终端�
 
 - [本目录索引](kimi-code/README.md) —— 覆盖矩阵与目录约定
 - [研究基线](kimi-code/00-基线.md) —— 快照、闸门判定、不可得项（跨章引用前先读）
-- [第一章：整体概况](kimi-code/01-整体概况.md) —— 部分覆盖（2/6 节）
+- [第一章：整体概况](kimi-code/01-整体概况.md) —— 全覆盖（6/6 节）
 - [第二章：代码仓库分析](kimi-code/02-代码仓库分析.md) —— 全覆盖
 - [第三章：代码规模分析](kimi-code/03-代码规模分析.md) —— 全覆盖
 - [附件](kimi-code/attachment/) —— 脚本与官方文档镜像（非成果）
