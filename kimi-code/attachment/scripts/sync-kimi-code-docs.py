@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
-"""同步 Kimi Code 官方文档（https://www.kimi.com/code/docs/）到本地，按产品分区落盘。
+"""同步 Kimi Code 官方文档（https://www.kimi.com/code/docs/）到本地，按抓取日分目录落盘。
 
 用法：
-    python3 scripts/sync-kimi-code-docs.py            # 增量同步（只写内容有变化的页）
+    python3 scripts/sync-kimi-code-docs.py            # 抓今天，落 upstream-docs/<今天>/
+    python3 scripts/sync-kimi-code-docs.py --date 2026-12-11
     python3 scripts/sync-kimi-code-docs.py --dry      # 只报告会发生什么，不写盘
-    python3 scripts/sync-kimi-code-docs.py --force    # 跳过「页数骤降」保护
+    python3 scripts/sync-kimi-code-docs.py --force    # 覆盖同日目录 + 跳过「页数骤降」保护
     python3 scripts/sync-kimi-code-docs.py --lang=zh  # 只同步一个语言（zh / en，默认两个都同步）
 
-在 `attachment/`（`kimi-code/attachment/`）目录下运行，产物落到同级的 `upstream-docs/`，
-增量状态存 `upstream-docs/.sync-state.json`。只用 Python 标准库，无第三方依赖。
+在 `attachment/`（`kimi-code/attachment/`）目录下运行，产物落到同级的
+`upstream-docs/<YYYY-MM-DD>/`（`zh/`、`en/`、`README.md`、`.sync-state.json`、`meta.json`）。
+**截面目录不可变**：已存在的日期默认拒绝覆盖，换 `--date` 或确认后加 `--force`；
+旧截面永远不删。目录里只存日期截面，不建 `latest` / `zh` / `en` 之类的指针或兼容链接；
+引用文档时写显式日期路径，例如 `upstream-docs/2026-12-11/zh/...`。
+根目录 `README.md` 是截面索引，不是某一版文档的镜像。
 
 ## 数据来源（2026-12-08 实测）
 
@@ -47,6 +52,7 @@ import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 
 ORIGIN = 'https://www.kimi.com'
 DOCS_ROOT = '/code/docs'
@@ -57,8 +63,11 @@ UA = ('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 '
 CONCURRENCY = 6
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.normpath(os.path.join(HERE, '..', 'upstream-docs'))
+OUT_ROOT = os.path.normpath(os.path.join(HERE, '..', 'upstream-docs'))
+TODAY = time.strftime('%Y-%m-%d')
+OUT = os.path.join(OUT_ROOT, TODAY)
 STATE_FILE = os.path.join(OUT, '.sync-state.json')
+DATE_RE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 
 DRY = False
 FORCE = False
@@ -136,6 +145,78 @@ def get(url, tries=3):
 def pool(items, n, fn):
     with ThreadPoolExecutor(max_workers=n) as ex:
         list(ex.map(fn, items))
+
+
+# ---------- 截面目录 ----------
+
+def snapshot_dates():
+    """已落盘的截面日期，升序。"""
+    if not os.path.isdir(OUT_ROOT):
+        return []
+    return sorted(
+        d for d in os.listdir(OUT_ROOT)
+        if DATE_RE.match(d) and os.path.isdir(os.path.join(OUT_ROOT, d))
+    )
+
+
+def load_state(path):
+    if not os.path.exists(path):
+        return {'pages': {}}
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def state_count(state, langs):
+    wanted = set(langs)
+    return sum(1 for k in state.get('pages', {}) if k.split('/', 1)[0] in wanted)
+
+
+def previous_state(langs):
+    """最近一个非本日截面的状态，只用于「页数骤降」保护。"""
+    for date in reversed(snapshot_dates()):
+        if date == TODAY:
+            continue
+        fp = os.path.join(OUT_ROOT, date, '.sync-state.json')
+        if os.path.exists(fp):
+            return date, load_state(fp)
+    legacy = os.path.join(OUT_ROOT, '.sync-state.json')
+    if os.path.exists(legacy):
+        return None, load_state(legacy)
+    return None, {'pages': {}}
+
+
+def render_snapshot_index():
+    dates = snapshot_dates()
+    lines = [
+        '---',
+        'status: mirror',
+        'era: timeless',
+        f'last_verified: {TODAY}',
+        '---',
+        '',
+        '# Kimi Code 官方文档（镜像截面）',
+        '',
+        f'> 来源 {ORIGIN}{DOCS_ROOT}/ ，由 `scripts/sync-kimi-code-docs.py` 生成，**不要手改**。',
+        '> 每个日期目录是一次完整抓取，抓完不再改写；旧截面保留。',
+        '> 引用文档时写显式日期路径，例如 `upstream-docs/2026-12-11/zh/...`。',
+        '',
+        '| 截面 | 页数 | 说明 |',
+        '| --- | --- | --- |',
+    ]
+    for date in reversed(dates):
+        meta_fp = os.path.join(OUT_ROOT, date, 'meta.json')
+        count = '?'
+        note = ''
+        if os.path.exists(meta_fp):
+            with open(meta_fp, encoding='utf-8') as f:
+                meta = json.load(f)
+            count = str(meta.get('pages', {}).get('total', '?'))
+            note = ', '.join(meta.get('languages', []))
+            failed = meta.get('collection', {}).get('failed', 0)
+            if failed:
+                note += f'; {failed} 页失败'
+        lines.append(f'| [{date}]({date}/README.md) | {count} | {note} |')
+    return '\n'.join(lines) + '\n'
 
 
 # ---------- 极简 HTML 解析（只覆盖 VitePress 的输出形态） ----------
@@ -678,22 +759,39 @@ def prune_empty_dirs(d):
 # ---------- 主流程 ----------
 
 def main():
-    global DRY, FORCE, TODAY, LANGS
-    ap = argparse.ArgumentParser(description='同步 Kimi Code 官方文档到 upstream-docs/')
+    global DRY, FORCE, TODAY, LANGS, OUT, STATE_FILE
+    ap = argparse.ArgumentParser(description='同步 Kimi Code 官方文档到 upstream-docs/<date>/')
     ap.add_argument('--dry', action='store_true', help='只报告会发生什么，不写盘')
-    ap.add_argument('--force', action='store_true', help='跳过「页数骤降」保护')
+    ap.add_argument('--force', action='store_true', help='覆盖同日截面 + 跳过「页数骤降」保护')
     ap.add_argument('--lang', default='', help='只同步指定语言，逗号分隔（zh / en）')
+    ap.add_argument('--date', default='', help='截面目录名 YYYY-MM-DD（默认今天）')
     args = ap.parse_args()
     DRY, FORCE = args.dry, args.force
-    TODAY = time.strftime('%Y-%m-%d')
+    TODAY = args.date or time.strftime('%Y-%m-%d')
+    if not DATE_RE.match(TODAY):
+        print(f'✗ --date 必须是 YYYY-MM-DD，收到 {TODAY!r}', file=sys.stderr)
+        return 1
     if args.lang:
         LANGS = [x for x in args.lang.split(',') if x in ALL_LANGS]
+    OUT = os.path.join(OUT_ROOT, TODAY)
+    STATE_FILE = os.path.join(OUT, '.sync-state.json')
+
+    existing = os.path.isdir(OUT) and bool(os.listdir(OUT))
+    if existing and not FORCE and not DRY:
+        print(f'✗ {os.path.relpath(OUT, os.path.dirname(HERE))} 已存在。截面不可覆盖——'
+              '换 --date，或确认要重抓时加 --force', file=sys.stderr)
+        return 1
 
     t0 = time.time()
-    prev = {'pages': {}}
-    if os.path.exists(STATE_FILE):
-        with open(STATE_FILE, encoding='utf-8') as f:
-            prev = json.load(f)
+    ref_date = None
+    ref_count = 0
+    if existing:
+        prev = load_state(STATE_FILE)
+    else:
+        ref_date, ref_state = previous_state(LANGS)
+        ref_count = state_count(ref_state, LANGS)
+        # 新截面完整重写，不复用上一截面的文件；上一截面只用于页数骤降保护。
+        prev = {'pages': {}}
     prev_pages = prev.get('pages', {})
 
     print(f'① 发现页面清单（{" + ".join(LANGS)}）...')
@@ -711,7 +809,9 @@ def main():
                           'menu': menu_of(slug, lang), 'path': out_path(lang, slug)})
         print(f'   {lang}: {len(slugs)} 页')
 
-    prev_count = len(prev_pages)
+    prev_count = state_count(prev, LANGS) if existing else ref_count
+    if ref_date:
+        print(f'   参照截面：{ref_date}（{prev_count} 页）')
     if not FORCE and prev_count > 0 and len(pages) < prev_count * 0.8:
         print(f'✗ 本次只拿到 {len(pages)} 页，上次 {prev_count} 页 —— 站点结构可能变了，'
               '已中止（确认无误用 --force）', file=sys.stderr)
@@ -811,6 +911,25 @@ def main():
     all_pages = [p for p in pages + extras if f'{p["lang"]}/{p["slug"]}' in next_pages]
     write(os.path.join(OUT, 'README.md'), render_index(all_pages))
     write(STATE_FILE, json.dumps({'pages': next_pages}, ensure_ascii=False, indent=1) + '\n')
+    lang_counts = {lang: sum(1 for k in next_pages if k.startswith(lang + '/')) for lang in LANGS}
+    write(os.path.join(OUT, 'meta.json'), json.dumps({
+        'snapshot_date': TODAY,
+        'fetched_at': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+        'source': ORIGIN + DOCS_ROOT + '/',
+        'script': 'scripts/sync-kimi-code-docs.py',
+        'languages': LANGS,
+        'pages': {'total': len(next_pages), **lang_counts},
+        'collection': {
+            'reference_date': ref_date,
+            'added': len(added),
+            'updated': len(updated),
+            'moved': len(moved),
+            'removed': len(removed),
+            'unchanged': changed['unchanged'],
+            'failed': len(failed),
+        },
+    }, ensure_ascii=False, indent=1) + '\n')
+    write(os.path.join(OUT_ROOT, 'README.md'), render_snapshot_index())
     if not DRY:
         prune_empty_dirs(OUT)
 
@@ -847,8 +966,8 @@ def render_index(pages):
         '',
         '# Kimi Code 官方文档（镜像）',
         '',
-        f'> 来源 {ORIGIN}{DOCS_ROOT}/ ，由 `python3 scripts/sync-kimi-code-docs.py` 生成，**不要手改**（下次同步会覆盖）。',
-        f'> 共 {len(pages)} 页，最后同步 {TODAY}。脚本：`../scripts/sync-kimi-code-docs.py`。',
+        f'> 来源 {ORIGIN}{DOCS_ROOT}/ ，由 `python3 scripts/sync-kimi-code-docs.py --date {TODAY}` 生成，**不要手改**。',
+        f'> 共 {len(pages)} 页，截面日期 {TODAY}。脚本：`../../scripts/sync-kimi-code-docs.py`。',
         '',
     ]
     for lang in LANGS:

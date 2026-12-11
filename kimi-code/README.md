@@ -4,7 +4,7 @@
 >
 > **先读 [`00-基线.md`](00-基线.md)**——全部章节的基线、规则、闸门进度与不可得项都登记在那里。跨章引用数字前必须核对其中的截面表。
 >
-> **当前代码基线：`173c0c05`（2026-12-08，本地 tag `research/2026-12-08`）**。01 / 02 / 03 三章及文档镜像均已于该日统一换代并重测 / 重抓；04 章基于同一快照，含 2026-12-09 的构建与启动实测；05–14 章均基于同一快照。
+> **当前代码基线：`173c0c05`（2026-12-08，本地 tag `research/2026-12-08`）**。01 / 02 / 03 三章已于该日统一换代并重测；文档镜像按抓取日单独保留截面（最新 `2026-12-11`）；04 章基于同一代码快照，含 2026-12-09 的构建与启动实测；05–14 章均基于同一代码快照。
 >
 > **生态截面另计：2026-12-09**（issue / PR / review / 评论），落盘在 `attachment/github-metrics/2026-12-09/`。它与代码 sha 不绑定，引用时各自标注日期。
 
@@ -92,7 +92,7 @@ kimi-code/
 
 均在 `attachment/scripts/` 下，供复现、校验与同步使用：
 
-- `sync-kimi-code-docs.py` —— 把官方文档站同步到 `upstream-docs/`，按产品分区落盘（增量）
+- `sync-kimi-code-docs.py` —— 把官方文档站按抓取日同步到 `upstream-docs/<date>/`，每次完整快照、旧截面保留
 - `loc-stats.py` —— 代码规模统计，L1 / L2 / 全仓三层口径，跨样本同一把尺子
 - `module-complexity.py` —— 模块复杂度分析（近似圈复杂度、单函数规模、坑点注释、测试比）
 - `reproduce-all.py` —— 一键复现 03 章的全部数字
@@ -116,6 +116,6 @@ python3 attachment/scripts/check-baseline.py
 
 ## 外部材料
 
-`attachment/upstream-docs/` 是官方文档站的镜像，共 112 页（中英两套），2026-12-08 同步。**只读，不手改**——由 `attachment/scripts/sync-kimi-code-docs.py` 生成，下次同步会覆盖。镜像的分区结构与来源见 [`attachment/upstream-docs/README.md`](attachment/upstream-docs/README.md)。
+`attachment/upstream-docs/` 是官方文档站的镜像，按抓取日分目录（当前 `2026-12-11/`、`2026-12-08/`），每份 112 页（中英两套）。**截面不可变，只读、不手改**——由 `attachment/scripts/sync-kimi-code-docs.py --date <YYYY-MM-DD>` 生成；目录里只有日期截面，引用写显式日期路径（如 `upstream-docs/2026-12-11/zh/...`）。截面索引见 [`attachment/upstream-docs/README.md`](attachment/upstream-docs/README.md)。
 
 `attachment/github-metrics/` 是 GitHub 生态数据的落盘截面，按查询日分目录（当前 `2026-12-09/`），含 `meta.json`、`issues.jsonl`、`pulls.jsonl`、`bodies.jsonl.gz`、`comments.jsonl.gz`、`reviews.jsonl.gz`、`metrics.json`。**只读，不手改**——由 `sync-github-metrics.py` 生成；数字一律从 `metrics.json` 取，口径见 [`02-代码仓库分析.md`](02-代码仓库分析.md) 的「统计口径：生态截面」。

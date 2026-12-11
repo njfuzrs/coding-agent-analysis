@@ -1,0 +1,21 @@
+{
+ "snapshot_date": "2026-12-08",
+ "fetched_at": null,
+ "source": "https://www.kimi.com/code/docs/",
+ "script": "scripts/sync-kimi-code-docs.py",
+ "languages": [
+  "zh",
+  "en"
+ ],
+ "pages": {
+  "total": 112,
+  "zh": 56,
+  "en": 56
+ },
+ "collection": {
+  "reference_date": null,
+  "removed": 0,
+  "failed": 0
+ },
+ "note": "migrated from the pre-2026-12-11 flat layout; fetched_at was not recorded"
+}

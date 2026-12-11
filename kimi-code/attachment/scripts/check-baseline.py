@@ -139,7 +139,12 @@ def main():
             print()
 
     # 5. 文档镜像不得落后于代码截面（换代必须同时重抓镜像）
-    mirror_dir = os.path.join(APPENDIX, 'upstream-docs')
+    mirror_root = os.path.join(APPENDIX, 'upstream-docs')
+    dates = sorted(
+        d for d in (os.listdir(mirror_root) if os.path.isdir(mirror_root) else [])
+        if re.fullmatch(r'\d{4}-\d{2}-\d{2}', d) and os.path.isdir(os.path.join(mirror_root, d))
+    )
+    mirror_dir = os.path.join(mirror_root, dates[-1]) if dates else mirror_root
     mirror_pages = 0
     if os.path.isdir(mirror_dir):
         date_m = re.search(r'\|\s*快照日期\s*\|\s*(\d{4}-\d{2}-\d{2})\s*\|', text)
