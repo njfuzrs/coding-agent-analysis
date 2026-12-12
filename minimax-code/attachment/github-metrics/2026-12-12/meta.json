@@ -1,0 +1,108 @@
+{
+  "repo": "MiniMax-AI/minimax-code",
+  "snapshot_date": "2026-12-12",
+  "fetched_at": "2026-12-12T08:57:10Z",
+  "fetched_by": "scripts/sync-github-metrics.py",
+  "endpoints": {
+    "issues": "GET /repos/MiniMax-AI/minimax-code/issues?state=all&sort=created&direction=asc",
+    "pulls": "GET /repos/MiniMax-AI/minimax-code/pulls?state=all&sort=created&direction=asc",
+    "comments": "GET /repos/MiniMax-AI/minimax-code/issues/:number/comments",
+    "graphql": "repository.pullRequest(number){reviewDecision reviews{totalCount} closingIssuesReferences}"
+  },
+  "collection": {
+    "issues": 466,
+    "pulls": 210,
+    "issues_with_comments": 359,
+    "comment_records": 795,
+    "review_records": 98,
+    "max_number": 686,
+    "missing_numbers_count": 10,
+    "missing_numbers": [
+      111,
+      156,
+      221,
+      229,
+      234,
+      291,
+      361,
+      489,
+      497,
+      663
+    ],
+    "missing_probe": [
+      {
+        "number": 111,
+        "status": "http_404"
+      },
+      {
+        "number": 156,
+        "status": "http_404"
+      },
+      {
+        "number": 221,
+        "status": "http_404"
+      },
+      {
+        "number": 229,
+        "status": "http_404"
+      },
+      {
+        "number": 234,
+        "status": "http_404"
+      },
+      {
+        "number": 291,
+        "status": "http_404"
+      },
+      {
+        "number": 361,
+        "status": "http_404"
+      },
+      {
+        "number": 489,
+        "status": "http_404"
+      },
+      {
+        "number": 497,
+        "status": "http_404"
+      },
+      {
+        "number": 663,
+        "status": "http_404"
+      }
+    ],
+    "failures": []
+  },
+  "caveats": [
+    "PR 与 issue 同号段，总数 = 两者之和；编号空洞不补、不当作对象。",
+    "合并以 merged_at 非空判定；不按 closed_at 推断。",
+    "bot 账号单列，不进人类贡献者与内外划分。",
+    "内外划分只看 author_association；CONTRIBUTOR 不等于外部人，外部占比只作上限。",
+    "label 覆盖率低，只报覆盖率，不按 label 归纳主题。",
+    "不使用 search 的 total_count 作最终数字（索引滞后、1000 条封顶）。",
+    "评论只取元数据与首响时间，不取正文（正文在 bodies.jsonl.gz）。",
+    "PR 列表端点不返回体积、提交数、评论数——pulls.jsonl 不含这些字段；需要时按 PR 详情另抓。"
+  ],
+  "rate_limit": {
+    "core": {
+      "limit": 5000,
+      "used": 0,
+      "remaining": 5000,
+      "reset": 1797069620
+    },
+    "search": {
+      "limit": 30,
+      "used": 0,
+      "remaining": 30,
+      "reset": 1797066080
+    },
+    "graphql": {
+      "limit": 5000,
+      "used": 5,
+      "remaining": 4995,
+      "reset": 1797069313
+    }
+  },
+  "metrics_recomputed_at": "2026-12-12T09:01:09Z",
+  "automation_rule": "(?i)(\\[bot\\]$|bot$|^copilot-|^codex-|^github-actions$|^github-advanced-security$|^dependabot|^renovate|-connector$|^changesets?)"
+}

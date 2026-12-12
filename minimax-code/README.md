@@ -4,7 +4,7 @@
 >
 > **先读 [`00-基线.md`](00-基线.md)**——全部章节的基线、边界、闸门进度与不可得项都登记在那里。跨章引用数字前必须核对其中的截面表。
 >
-> **当前代码基线：`bafeb382`（2026-12-08，release `v0.8.5`，本地 tag `research/2026-12-12`）**。文档镜像按抓取日单独保留截面（当前 `2026-12-12`，中英各 108 页）；生态截面尚未抓取。
+> **当前代码基线：`bafeb382`（2026-12-08，release `v0.8.5`，本地 tag `research/2026-12-12`）**。文档镜像按抓取日单独保留截面（当前 `2026-12-12`，中英各 108 页）；生态截面按查询日单独保留（当前 `2026-12-12`，466 issue / 210 PR / 795 评论 / 98 review）。
 >
 > **研究对象是仓库这份「源码投影」，不是桌面端产品全量**：Desktop 前端、internal generated IDL 与 cloud-executor-only 实现不在仓内，已在基线 §一「对象边界」登记。
 
@@ -65,9 +65,9 @@ minimax-code/
 | 章 | 状态 | 落点 |
 |---|---|---|
 | 01 整体概况 | 已覆盖 6/6 节（5/5 闸门） | [`01-整体概况.md`](01-整体概况.md) |
-| 02 代码仓库分析 | 未开始 | `02-代码仓库分析.md` |
-| 03 代码规模分析 | 未开始 | `03-代码规模分析.md` |
-| 04 本地开发与运行 | 未开始 | `04-本地开发与运行.md` |
+| 02 代码仓库分析 | 已覆盖 6/6 节（19/19 闸门） | [`02-代码仓库分析.md`](02-代码仓库分析.md) |
+| 03 代码规模分析 | 已覆盖 7/7 节（4/6 闸门） | [`03-代码规模分析.md`](03-代码规模分析.md) |
+| 04 本地开发与运行 | 已覆盖 7/7 节（4/5 闸门；借用 1 成立） | [`04-本地开发与运行.md`](04-本地开发与运行.md) |
 | 05 启动与引导 | 未开始 | `05-启动与引导.md` |
 | 06 多模型适配 | 未开始 | `06-多模型适配.md` |
 | 07 智能体循环和状态机 | 未开始 | `07-智能体循环和状态机.md` |
@@ -99,7 +99,9 @@ minimax-code/
 均在 `attachment/scripts/` 下，供复现、校验与同步使用（Python 3，仅标准库）：
 
 - `sync-minimax-code-docs.py` —— 把官方文档站按抓取日同步到 `upstream-docs/<date>/`（中英两套索引，各 108 页；旧截面保留）
+- `sync-github-metrics.py` —— 把 issue / PR / review / 评论元数据按查询日落盘到 `github-metrics/<date>/`（可 `--from-dump` 离线重算）
 - `loc-stats.py` —— 代码规模统计，L1 / L2 三层口径（从 kimi-code 复制，通用、未改口径）
+- `loc-composition.py` —— 规模构成：第一方 / vendored / 测试 / 生成 / 非 src 分类、包级明细、文件分档、完全重复、测试清单、非 TS 代码与四条自校验恒等式
 - `module-complexity.py` —— 模块复杂度分析（只扫 `packages/`；`third_party/` 不在覆盖内）
 - `check-baseline.py` —— 校验基线行、sha、覆盖声明、文档镜像截面与生态截面落盘（**新增章节后必须跑通再提交**）
 
@@ -107,9 +109,11 @@ minimax-code/
 
 ```bash
 python3 attachment/scripts/loc-stats.py <repo> ts packages third_party/pi-mono/packages
+python3 attachment/scripts/loc-composition.py <repo>
 python3 attachment/scripts/module-complexity.py <repo> --top 25
 python3 attachment/scripts/check-baseline.py
 (cd attachment && python3 scripts/sync-minimax-code-docs.py --date <YYYY-MM-DD>)
+(cd attachment && python3 scripts/sync-github-metrics.py --repo MiniMax-AI/minimax-code --date <YYYY-MM-DD>)
 ```
 
 ---
@@ -118,4 +122,4 @@ python3 attachment/scripts/check-baseline.py
 
 `attachment/upstream-docs/` 是官方文档站的镜像，按抓取日分目录（当前 `2026-12-12/`，中英各 108 页）。**截面不可变，只读、不手改**——由 `attachment/scripts/sync-minimax-code-docs.py --date <YYYY-MM-DD>` 生成；引用写显式日期与语言路径（如 `upstream-docs/2026-12-12/zh/cli/security.md`）。截面索引见 [`attachment/upstream-docs/README.md`](attachment/upstream-docs/README.md)。
 
-`attachment/github-metrics/` 尚未建立；抓取后按查询日分目录落盘，并在 [`00-基线.md`](00-基线.md) §二 登记。
+`attachment/github-metrics/` 按查询日落盘生态截面，并在 [`00-基线.md`](00-基线.md) §二 登记；当前 `2026-12-12/`（466 issue / 210 PR / 795 评论 / 98 review，`meta.json` 的 `failures` 为 0）。**截面不可变，只读、不手改**——由 `attachment/scripts/sync-github-metrics.py` 生成，代码快照与生态截面各自标注日期。

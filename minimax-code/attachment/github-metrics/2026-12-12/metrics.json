@@ -1,0 +1,195 @@
+{
+  "repo": "MiniMax-AI/minimax-code",
+  "fetched_at": "2026-12-12T08:57:10Z",
+  "counts": {
+    "issues": 466,
+    "issues_open": 213,
+    "issues_closed": 253,
+    "issues_with_labels": 310,
+    "issues_zero_comment": 107,
+    "issues_cjk_title": 132,
+    "issues_bot": 0,
+    "issues_non_author_replied": 320,
+    "issues_maintainer_replied": 282,
+    "issues_approved_by_maintainer": 0,
+    "issues_approved_by_anyone": 0,
+    "issue_state_reasons": {
+      "completed": 167,
+      "not_planned": 83,
+      "duplicate": 3
+    },
+    "issues_closed_by_merged_pr": 41,
+    "prs": 210,
+    "prs_open": 14,
+    "prs_merged": 181,
+    "prs_closed_unmerged": 15,
+    "prs_bot": 12,
+    "prs_bot_merged": 2,
+    "prs_with_closing_refs": 40,
+    "prs_merged_with_closing_refs": 35,
+    "prs_cjk_title": 0
+  },
+  "author_association": {
+    "issues": {
+      "NONE": 446,
+      "CONTRIBUTOR": 15,
+      "COLLABORATOR": 5
+    },
+    "issues_human": {
+      "NONE": 446,
+      "CONTRIBUTOR": 15,
+      "COLLABORATOR": 5
+    },
+    "issues_closed_by_merged_pr": {
+      "NONE": 39,
+      "CONTRIBUTOR": 2
+    },
+    "prs": {
+      "COLLABORATOR": 197,
+      "CONTRIBUTOR": 12,
+      "NONE": 1
+    },
+    "prs_merged": {
+      "COLLABORATOR": 179,
+      "CONTRIBUTOR": 2
+    },
+    "prs_merged_human": {
+      "COLLABORATOR": 179
+    },
+    "issue_comments": {
+      "COLLABORATOR": 428,
+      "NONE": 325,
+      "CONTRIBUTOR": 42
+    }
+  },
+  "external_merged_upper_bound": {
+    "count": 0,
+    "denominator": 179,
+    "note": "CONTRIBUTOR 含用个人账号提交的内部人，故此数是上限，不是外部贡献的确数"
+  },
+  "reviews": {
+    "human_prs": 198,
+    "human_prs_with_any_review": 56,
+    "human_prs_with_any_review_ratio": 0.2828,
+    "human_prs_without_any_review": 142,
+    "human_prs_with_human_review": 51,
+    "human_prs_with_human_review_ratio": 0.2576,
+    "human_prs_without_human_review": 147,
+    "human_prs_with_approved_review": 43,
+    "human_prs_with_human_approved": 43,
+    "human_prs_with_changes_requested": 2,
+    "human_prs_comment_only": 13,
+    "review_event_states": {
+      "APPROVED": 46,
+      "COMMENTED": 42,
+      "DISMISSED": 6,
+      "CHANGES_REQUESTED": 2
+    },
+    "human_review_event_states": {
+      "APPROVED": 46,
+      "COMMENTED": 34,
+      "DISMISSED": 6,
+      "CHANGES_REQUESTED": 2
+    },
+    "total_review_events_human_prs": 96,
+    "automation_review_events": 8,
+    "automation_reviewers": [
+      {
+        "login": "github-advanced-security",
+        "n": 8
+      }
+    ],
+    "top_human_reviewers": [
+      {
+        "login": "hetaoBackend",
+        "n": 53
+      },
+      {
+        "login": "yujiachen-y",
+        "n": 21
+      },
+      {
+        "login": "1anZhang",
+        "n": 6
+      },
+      {
+        "login": "SaladDay",
+        "n": 3
+      },
+      {
+        "login": "jzlikewei",
+        "n": 2
+      },
+      {
+        "login": "yujinpgz-png",
+        "n": 2
+      },
+      {
+        "login": "TrentChou",
+        "n": 1
+      }
+    ],
+    "decision_dist_all_human": {
+      "REVIEW_REQUIRED": 156,
+      "APPROVED": 42
+    },
+    "decision_dist_human_merged": {
+      "REVIEW_REQUIRED": 137,
+      "APPROVED": 42
+    },
+    "decision_note": "reviewDecision 是当前判定；APPROVED 才表示当前满足批准条件，REVIEW_REQUIRED 表示仍未满足（即使曾有人 approve）",
+    "truncation_note": "GraphQL 每 PR 取前 50 条，超过 50 条的 PR 已用 REST 补全；state 分布为全量，PR 级占比不受影响",
+    "automation_note": "automation_review_events 按登录名启发式判定（bot 后缀、copilot-/codex-、*-connector 等），不是 GitHub 官方字段；人工 review 统计已扣除这些账号"
+  },
+  "links": {
+    "issues_closed_by_merged_pr": 41,
+    "issues_closed_by_merged_pr_ratio": 0.088,
+    "prs_with_closing_refs": 40,
+    "merged_prs_with_closing_refs": 35,
+    "distinct_issues_referenced": 41
+  },
+  "timing_hours": {
+    "issue_time_to_close_median": 34.93,
+    "issue_time_to_close_p90": 2850.88,
+    "issue_first_response_median": 13.94,
+    "issue_first_response_p90": 1765.6,
+    "issue_first_non_author_response_median": 20.23,
+    "issue_first_non_author_response_p90": 1917.14,
+    "pr_time_to_merge_median": 0.47,
+    "pr_time_to_merge_p90": 17.23,
+    "basis": "仅统计有该时间戳的对象，不是全体；首响只统计有评论的 issue；issue 的关闭时间取 closed_at，与是否由 PR 关闭无关"
+  },
+  "monthly": {
+    "issues_created": {
+      "2026-06": 97,
+      "2026-07": 20,
+      "2026-08": 13,
+      "2026-09": 134,
+      "2026-10": 114,
+      "2026-11": 50,
+      "2026-12": 38
+    },
+    "issues_closed": {
+      "2026-06": 58,
+      "2026-08": 1,
+      "2026-09": 75,
+      "2026-10": 99,
+      "2026-11": 13,
+      "2026-12": 7
+    },
+    "prs_created": {
+      "2026-06": 5,
+      "2026-09": 137,
+      "2026-10": 45,
+      "2026-11": 12,
+      "2026-12": 11
+    },
+    "prs_merged": {
+      "2026-06": 4,
+      "2026-09": 122,
+      "2026-10": 38,
+      "2026-11": 10,
+      "2026-12": 7
+    }
+  }
+}

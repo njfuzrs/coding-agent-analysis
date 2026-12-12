@@ -4,7 +4,7 @@
 >
 > **先读 [`00-基线.md`](00-基线.md)**——全部章节的基线、规则、闸门进度与不可得项都登记在那里。跨章引用数字前必须核对其中的截面表。
 >
-> **当前代码基线：`v19.5.1` = `1260b674`（2026-12-11），本地 tag `research/2026-12-12`，快照日期 2026-12-12**。当前进度：**01 已交付；02 已交付 §1（1/6 节）**；文档源随快照冻结；线上文档只做 2026-12-12 抽样；生态截面尚未拉取。
+> **当前代码基线：`v19.5.1` = `1260b674`（2026-12-11），本地 tag `research/2026-12-12`，快照日期 2026-12-12**。当前进度：**01、03 已交付；02 已交付 §1（1/6 节）**；文档源随快照冻结；线上文档只做 2026-12-12 抽样；生态截面尚未拉取。
 >
 > 仓库历史含 Pi 上游提交（2025-08-09 起），自有提交从 2026-01-01 起；继承/自有历史的切分在 02 章判定，本目录不先下结论。
 
@@ -33,13 +33,13 @@ oh-my-pi/
 
 ## 章节状态
 
-大纲共 **14 章**，一章一文件；章号与 [大纲章节索引](../_outline/README.md#章节索引) 一一对应。当前全部未开始：
+大纲共 **14 章**，一章一文件；章号与 [大纲章节索引](../_outline/README.md#章节索引) 一一对应。当前 **01、03 已覆盖，02 部分覆盖**，其余未开始：
 
 | 章 | 状态 | 详见 |
 |---|---|---|
 | 01 整体概况 | 已覆盖 6/6 节 | [`01-整体概况.md`](01-整体概况.md) |
 | 02 代码仓库分析 | 部分 1/6 节（§1） | [`02-代码仓库分析.md`](02-代码仓库分析.md) |
-| 03 代码规模分析 | 未开始 | — |
+| 03 代码规模分析 | 已覆盖 7/7 节 | [`03-代码规模分析.md`](03-代码规模分析.md) |
 | 04 本地开发与运行 | 未开始 | — |
 | 05 启动与引导 | 未开始 | — |
 | 06 多模型适配 | 未开始 | — |
@@ -62,14 +62,20 @@ oh-my-pi/
 
 - `check-baseline.py` —— 校验章文件基线行、sha 允许集合、快照日期、可选线上文档镜像日期、生态截面落盘与根 README 登记（**新增章节后必须跑通再提交**）
 - `loc-stats.py` —— 代码规模三层口径，支持 `ts` / `rs`；Rust 内联测试给上界估算
+- `reproduce-all.py` —— 03 章一键复现：TS/Rust 总量、包/crate 明细、测试、重复文件、变更窗口与恒等式校验
+- `module-complexity.py` —— 03 章模块/文件/函数榜与测试比；支持 TS + Rust，omp 专用模块发现
 
 ```bash
 python3 attachment/scripts/check-baseline.py
 python3 attachment/scripts/loc-stats.py ~/Code/person/github/oh-my-pi-v19.5.1 ts packages
 python3 attachment/scripts/loc-stats.py ~/Code/person/github/oh-my-pi-v19.5.1 rs crates
+
+# 03 章全量复现
+python3 attachment/scripts/reproduce-all.py ~/Code/person/github/oh-my-pi-v19.5.1 --commits
+python3 attachment/scripts/module-complexity.py ~/Code/person/github/oh-my-pi-v19.5.1 --top 25 --min-lines 1500 --commits
 ```
 
-`module-complexity.py` 尚未引入：kimi-code 版本是 TS 口径且测试归属写死了 kimi 包名，需 03 章改造后再登记。
+`module-complexity.py` 已按 omp 的 TS/Rust 双栈改造并随 03 章登记：模块发现覆盖 `packages/*/src`、`packages/browser-relay/extension`、`crates/*/src`；Rust 内嵌（bash / builtins / vendor）单列，测试归属按目录镜像 / 同名 / import 三路取唯一并报未归属。
 
 ---
 
