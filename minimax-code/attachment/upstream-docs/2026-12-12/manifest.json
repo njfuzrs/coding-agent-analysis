@@ -1,0 +1,18 @@
+{
+  "snapshot_date": "2026-12-12",
+  "indexes": {
+    "zh": {
+      "url": "https://agent.minimaxi.com/docs/llms.txt",
+      "sha256": "d7ffa77d8d75682e1536f532aa3bb2a6005aa7d8b370258af20dc7800a560d9d"
+    },
+    "en": {
+      "url": "https://agent.minimax.io/docs/llms.txt",
+      "sha256": "79c7c6149a9a5966b5053b2df0e31dce9485815b1e2ec5318ce2873eebfd55a4"
+    }
+  },
+  "pages": {
+    "zh": 108,
+    "en": 108
+  },
+  "failed": 0
+}

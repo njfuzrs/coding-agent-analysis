@@ -10,7 +10,10 @@ Coding Agent 源码解析系列——聚焦 **Harness Engineering**：围绕 LLM
 |---|---|---|
 | `_outline/` | 研究框架与术语基线，不含任何对象结论 | [`_outline/README.md`](_outline/README.md) |
 | `kimi-code/` | 研究对象与成果：Kimi Code（公开仓库，持续演进） | [`kimi-code/README.md`](kimi-code/README.md) |
+| `minimax-code/` | 研究对象与成果：MiniMax Code（公开仓库，源码投影） | [`minimax-code/README.md`](minimax-code/README.md) |
 | `claude-code/` | 研究对象与成果：Claude Code（已定型的泄漏源码） | [`claude-code/README.md`](claude-code/README.md) |
+| `oh-my-pi/` | 研究对象与成果：omp / oh-my-pi（公开仓库，持续演进） | [`oh-my-pi/README.md`](oh-my-pi/README.md) |
+| `open-code/` | 研究对象与成果：OpenCode（公开仓库，持续演进） | [`open-code/README.md`](open-code/README.md) |
 
 ## 研究大纲
 
@@ -25,4 +28,7 @@ Coding Agent 源码解析系列——聚焦 **Harness Engineering**：围绕 LLM
 | 对象 | 组织方式 | 规模 | 入口 |
 |---|---|---|---|
 | Kimi Code | 按大纲章节，一章一文件 | 14 / 14 章 | [索引](kimi-code/README.md)、[研究基线](kimi-code/00-基线.md) |
+| MiniMax Code | 按大纲章节，一章一文件 | 0 / 14 章（未开始） | [索引](minimax-code/README.md)、[研究基线](minimax-code/00-基线.md) |
 | Claude Code | 自建教程体，按实现模块分章 | 20 章 | [索引与全书大纲](claude-code/README.md) |
+| omp（oh-my-pi） | 按大纲章节，一章一文件 | 01 已交付；02 §1 已交付 | [索引](oh-my-pi/README.md)、[研究基线](oh-my-pi/00-基线.md) |
+| OpenCode | 按大纲章节，一章一文件 | 1 / 14 章 | [索引](open-code/README.md)、[研究基线](open-code/00-基线.md) |

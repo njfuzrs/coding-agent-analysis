@@ -1,0 +1,983 @@
+{
+  "snapshot_date": "2026-12-12",
+  "lang": "en",
+  "index_url": "https://agent.minimax.io/docs/llms.txt",
+  "index_sha256": "79c7c6149a9a5966b5053b2df0e31dce9485815b1e2ec5318ce2873eebfd55a4",
+  "entry_count": 108,
+  "failed": 0,
+  "fetched_at": "2026-12-12T13:38:16+08:00",
+  "pages": [
+    {
+      "title": "Welcome to MiniMax Code",
+      "url": "https://agent.minimax.io/docs/code/welcome.md",
+      "path": "code/welcome.md",
+      "description": "MiniMax Code is a desktop AI Agent app for software development, everyday workflows, automation, and remote collaboration.",
+      "status": 200,
+      "bytes": 3652,
+      "sha256": "b0e5c4ae9bc2c6783f3b7683ff92276e18ffa15d9f859401fd972bc74ae184b3"
+    },
+    {
+      "title": "Download and Install",
+      "url": "https://agent.minimax.io/docs/code/get-started/download.md",
+      "path": "code/get-started/download.md",
+      "description": "Download MiniMax Code and install it on macOS or Windows.",
+      "status": 200,
+      "bytes": 10972,
+      "sha256": "60e993e6621ba8f2a438e8bb350c023ef5009b22615e98c0f16300b015f69838"
+    },
+    {
+      "title": "Create Your First Task",
+      "url": "https://agent.minimax.io/docs/code/get-started/first-task.md",
+      "path": "code/get-started/first-task.md",
+      "description": "Start from the composer, attach context, and let MiniMax Code begin working.",
+      "status": 200,
+      "bytes": 3455,
+      "sha256": "95838ddef8ad5a758ec77b0f32cd5a141e4c8c1a8f4c709b8a12f4f7a2f5cb18"
+    },
+    {
+      "title": "Tips",
+      "url": "https://agent.minimax.io/docs/code/get-started/tips.md",
+      "path": "code/get-started/tips.md",
+      "description": "10 MiniMax Code desktop tips: @ mentions, Plan, Rewind, Steer, Side Chat, Goal, Compact, Fork session, memory, and schedules. Each takes about 10 seconds to learn.",
+      "status": 200,
+      "bytes": 3392,
+      "sha256": "d07f7add1d04eb8c69357708e0dcf2174f37520ed7235a321e53067f6977f94e"
+    },
+    {
+      "title": "Model Pairing",
+      "url": "https://agent.minimax.io/docs/code/get-started/model-pairing.md",
+      "path": "code/get-started/model-pairing.md",
+      "description": "Five visual cards on pairing M4 and M3.1 Flash in MiniMax Code: role split, quick matrix, escalation ladder, Advisor mode, and cache-friendly credit savings.",
+      "status": 200,
+      "bytes": 4147,
+      "sha256": "78bcdd4d2c0bb273195cbbb86066beb4dc3a56b3e875c3eb78b74af5a8f79cc6"
+    },
+    {
+      "title": "Context & Compaction",
+      "url": "https://agent.minimax.io/docs/code/get-started/context-and-compaction.md",
+      "path": "code/get-started/context-and-compaction.md",
+      "description": "How MiniMax Code's two-stage loss-aware compaction works, why the 400K window saves 60%–75% quota over 1M, and when to switch to 1M.",
+      "status": 200,
+      "bytes": 13439,
+      "sha256": "0474c08e398e2862b994b8a25cfe4c448a5c84af4e1f6b2ea4d024798bb31396"
+    },
+    {
+      "title": "Thinking & Reasoning Levels",
+      "url": "https://agent.minimax.io/docs/code/get-started/thinking-and-effort.md",
+      "path": "code/get-started/thinking-and-effort.md",
+      "description": "Calibrate M4 Reasoning Levels (medium/high daily, max for 3D and games), nudge single turns with per-message prompts, and protect your prefix cache.",
+      "status": 200,
+      "bytes": 13961,
+      "sha256": "3ad416c698e8549539e31ac8c50e58bf06c1d8c3e045585a77f7d3b12b19154b"
+    },
+    {
+      "title": "Coding and Work Modes",
+      "url": "https://agent.minimax.io/docs/code/workflows/modes.md",
+      "path": "code/workflows/modes.md",
+      "description": "Understand when to use Coding mode or Work mode in MiniMax Code.",
+      "status": 200,
+      "bytes": 1763,
+      "sha256": "1532e59be8cee215945a90af29dadeb305656e0f84b6e09c8a7225a5a7b20d00"
+    },
+    {
+      "title": "Workspace and Project Context",
+      "url": "https://agent.minimax.io/docs/code/workflows/workspace.md",
+      "path": "code/workflows/workspace.md",
+      "description": "Attach a local project so the Agent can understand your files, scripts, and conventions.",
+      "status": 200,
+      "bytes": 1546,
+      "sha256": "6b86e13697007bc05345c019d88558b967d5d39569017a6fce01f5c849b3a5e9"
+    },
+    {
+      "title": "Tasks and History",
+      "url": "https://agent.minimax.io/docs/code/workflows/tasks.md",
+      "path": "code/workflows/tasks.md",
+      "description": "Manage tasks, history, pinned items, and archived conversations in MiniMax Code.",
+      "status": 200,
+      "bytes": 5356,
+      "sha256": "1b48a366bb7a8d86f18937ae9a57291e4b171cb4f8ca8c55a6009b21a6d96b0c"
+    },
+    {
+      "title": "Conversation Collaboration",
+      "url": "https://agent.minimax.io/docs/code/workflows/conversation-collaboration.md",
+      "path": "code/workflows/conversation-collaboration.md",
+      "description": "Quote, comment on, and rate Agent replies directly in a conversation.",
+      "status": 200,
+      "bytes": 1478,
+      "sha256": "01c98940f875f73d914b08436a9c10d59176381f1ffe7e54522f8e9153ab3f80"
+    },
+    {
+      "title": "Code Review",
+      "url": "https://agent.minimax.io/docs/code/workflows/code-review.md",
+      "path": "code/workflows/code-review.md",
+      "description": "Use the built-in Review command to inspect local code changes.",
+      "status": 200,
+      "bytes": 2314,
+      "sha256": "8a3d19ae835c887d1f0ce78f1fb53ea97e2264ae5c1187a332c967ba95eb514a"
+    },
+    {
+      "title": "Permissions and Safety",
+      "url": "https://agent.minimax.io/docs/code/workflows/permissions.md",
+      "path": "code/workflows/permissions.md",
+      "description": "Understand how MiniMax Code handles permission prompts for local files, commands, and external actions.",
+      "status": 200,
+      "bytes": 1621,
+      "sha256": "b4650853dcf435539ff729cf007118e81acc717ff373ee14984948dad3ac74b3"
+    },
+    {
+      "title": "Infinite Canvas",
+      "url": "https://agent.minimax.io/docs/code/desktop/infinite-canvas.md",
+      "path": "code/desktop/infinite-canvas.md",
+      "description": "Bring your assets, ideas, and generated results onto one canvas, and create alongside your Agent.",
+      "status": 200,
+      "bytes": 3156,
+      "sha256": "869956c494f9417c2da7dda3341ed4846f3ba09dfe2334c4e9b5dead13348bce"
+    },
+    {
+      "title": "Goal",
+      "url": "https://agent.minimax.io/docs/code/desktop/goal.md",
+      "path": "code/desktop/goal.md",
+      "description": "Set a verifiable outcome for MiniMax Code and let it keep working until the goal is achieved or progress is blocked.",
+      "status": 200,
+      "bytes": 8473,
+      "sha256": "232f6249fdd1ee9db65f3726233aada35663041961737d89e55ac346ee12c964"
+    },
+    {
+      "title": "Built-in Browser",
+      "url": "https://agent.minimax.io/docs/code/desktop/browser.md",
+      "path": "code/desktop/browser.md",
+      "description": "Open pages, preview generated HTML, and debug web work inside the MiniMax Code task view.",
+      "status": 200,
+      "bytes": 2203,
+      "sha256": "eabdb6639e2ec074b3dc2b44cb902b8455f4441c9555c052d8338b50f3dfd0a1"
+    },
+    {
+      "title": "Chrome Browser Extension",
+      "url": "https://agent.minimax.io/docs/code/desktop/chrome-extension.md",
+      "path": "code/desktop/chrome-extension.md",
+      "description": "Let MiniMax Code open pages, read content, click, and fill in forms in the Google Chrome you are signed in to.",
+      "status": 200,
+      "bytes": 9523,
+      "sha256": "51f1a7c05dfd44abacadfd0e2d96d5d1f8a862845350a2c702ae8943a9436148"
+    },
+    {
+      "title": "Computer Use",
+      "url": "https://agent.minimax.io/docs/code/desktop/computer-use.md",
+      "path": "code/desktop/computer-use.md",
+      "description": "Let MiniMax Code operate apps on your computer directly for tasks that need a graphical interface.",
+      "status": 200,
+      "bytes": 11411,
+      "sha256": "f53e5cc66f39e91eb96617c2749998f707ad30037f0cdc050c74cac4a91d3ecb"
+    },
+    {
+      "title": "Files / Changes / Terminal Panels",
+      "url": "https://agent.minimax.io/docs/code/desktop/panels.md",
+      "path": "code/desktop/panels.md",
+      "description": "Use MiniMax Code panels to inspect files, code changes, and command output.",
+      "status": 200,
+      "bytes": 2167,
+      "sha256": "c8b874b4fa593ec5707d1dd457cad04841e489ddf6183a0e9cfeb0a2da56776c"
+    },
+    {
+      "title": "Appearance",
+      "url": "https://agent.minimax.io/docs/code/desktop/appearance.md",
+      "path": "code/desktop/appearance.md",
+      "description": "Adjust the display mode, theme, density, fonts, and colors of MiniMax Code.",
+      "status": 200,
+      "bytes": 2784,
+      "sha256": "2bf3f2723137b81f8fe8ba09d6d3247d34c8806ad448d4402562f73e9f766a65"
+    },
+    {
+      "title": "Shortcuts and Mini Window",
+      "url": "https://agent.minimax.io/docs/code/desktop/shortcuts.md",
+      "path": "code/desktop/shortcuts.md",
+      "description": "Use global shortcuts, command palette, and the mini window to work faster.",
+      "status": 200,
+      "bytes": 1440,
+      "sha256": "06ac24922cb51a2cc6bb138b2967ef9dee419c4ee82eb34776eb236a7b5db200"
+    },
+    {
+      "title": "Updates and Feedback",
+      "url": "https://agent.minimax.io/docs/code/desktop/updates-feedback.md",
+      "path": "code/desktop/updates-feedback.md",
+      "description": "Check for MiniMax Code updates and submit feedback tickets from the desktop app.",
+      "status": 200,
+      "bytes": 2660,
+      "sha256": "1203a400cef9522b589f1ce9ffef2d20d0dc26e361d78e72d494fbaf294725fd"
+    },
+    {
+      "title": "Agent Team",
+      "url": "https://agent.minimax.io/docs/code/agents/team.md",
+      "path": "code/agents/team.md",
+      "description": "Use Agent Team for complex tasks that benefit from decomposition, collaboration, and verification.",
+      "status": 200,
+      "bytes": 1370,
+      "sha256": "dae56d4be0b3065d5220d042512f20c09ae91505875dbf47f98ae5b1526fa73d"
+    },
+    {
+      "title": "Advisor",
+      "url": "https://agent.minimax.io/docs/code/agents/advisor.md",
+      "path": "code/agents/advisor.md",
+      "description": "With the advisor on, the main model hands the whole conversation to a second model at key moments and continues with its advice, catching misreadings and gaps early.",
+      "status": 200,
+      "bytes": 10942,
+      "sha256": "fd9a343ff5f1e82b104e24a56c6390b7ef29507a82f4c6dcfc749929568c94df"
+    },
+    {
+      "title": "Custom Agents",
+      "url": "https://agent.minimax.io/docs/code/agents/custom-agents.md",
+      "path": "code/agents/custom-agents.md",
+      "description": "Create dedicated Agents with their own role, instructions, skills, workspace, and channels.",
+      "status": 200,
+      "bytes": 1807,
+      "sha256": "2121a667ef8acecbfaf6359334de90b74d00a6336b8bbc83237502f8682548c4"
+    },
+    {
+      "title": "Mini Apps",
+      "url": "https://agent.minimax.io/docs/code/agents/mini-apps.md",
+      "path": "code/agents/mini-apps.md",
+      "description": "Bring information, tools, and everyday tasks together in one interface.",
+      "status": 200,
+      "bytes": 3421,
+      "sha256": "724851f2435d49e729a76fe394cc2791461f00c2c0e840ddaf3f989fa1aa86b0"
+    },
+    {
+      "title": "H3 Max Video Generation",
+      "url": "https://agent.minimax.io/docs/code/agents/h3-max.md",
+      "path": "code/agents/h3-max.md",
+      "description": "Create videos with sound from text prompts and reference media in MiniMax Code.",
+      "status": 200,
+      "bytes": 3949,
+      "sha256": "884c2198715ab3fdb33f9eef03e90e046cc31f27891fb58a93cad86e884f15b4"
+    },
+    {
+      "title": "Plugin Marketplace",
+      "url": "https://agent.minimax.io/docs/code/agents/plugins.md",
+      "path": "code/agents/plugins.md",
+      "description": "Install and use domain plugins in MiniMax Code.",
+      "status": 200,
+      "bytes": 6335,
+      "sha256": "16554797de5867a0703b52b7a4fe185c124d34dc2966a760a82457c4ab8b507a"
+    },
+    {
+      "title": "Plugin Extensions",
+      "url": "https://agent.minimax.io/docs/code/agents/extensions.md",
+      "path": "code/agents/extensions.md",
+      "description": "Have the Agent build an extension that adds a status band above the message box or a panel beside the conversation.",
+      "status": 200,
+      "bytes": 8684,
+      "sha256": "eefc3e3876de1dc297e4b6284bd74f67d79b59d77b5e0748ff145f88d97d33c5"
+    },
+    {
+      "title": "Plugin Development and Submission Guide",
+      "url": "https://agent.minimax.io/docs/code/agents/plugin-submission.md",
+      "path": "code/agents/plugin-submission.md",
+      "description": "Capability choices, package layout, manifest fields, Skills and MCP servers, size limits, and the submission process for MiniMax Plugins.",
+      "status": 200,
+      "bytes": 18635,
+      "sha256": "d1b2d228453b50a0fb04b039de32dd96f97e95512b1e54b886c6e7c7cd7fd07b"
+    },
+    {
+      "title": "MCP Servers",
+      "url": "https://agent.minimax.io/docs/code/agents/mcp.md",
+      "path": "code/agents/mcp.md",
+      "description": "Connect external tools and data sources to MiniMax Code.",
+      "status": 200,
+      "bytes": 7779,
+      "sha256": "099b7b0bcbb18b170967569256dc148e2fe2f338366c6383a0c7810a2931e862"
+    },
+    {
+      "title": "Memory",
+      "url": "https://agent.minimax.io/docs/code/agents/memory.md",
+      "path": "code/agents/memory.md",
+      "description": "Let MiniMax Code retain useful preferences, project conventions, and long-term working patterns.",
+      "status": 200,
+      "bytes": 3700,
+      "sha256": "de87e84b181b4a145b0aac0ed3802ba3a23c2ed941e090e42c560ee0e6858be0"
+    },
+    {
+      "title": "Extensions overview",
+      "url": "https://agent.minimax.io/docs/extension/overview.md",
+      "path": "extension/overview.md",
+      "description": "What an extension is, what it can do, how it works, where it runs, and what it can reach.",
+      "status": 200,
+      "bytes": 15025,
+      "sha256": "94e5594d4933fb4dbb09fdacecedbb63429dcad48391f377682dad27edc3f68c"
+    },
+    {
+      "title": "Capabilities and progress",
+      "url": "https://agent.minimax.io/docs/extension/progress.md",
+      "path": "extension/progress.md",
+      "description": "See the status of each plugin extension capability by area: released or coming soon.",
+      "status": 200,
+      "bytes": 5629,
+      "sha256": "1acf1170b215b3e09592f7c53b1c588db6e8d224977f2816ca702ec8d69b1062"
+    },
+    {
+      "title": "Write your first extension",
+      "url": "https://agent.minimax.io/docs/extension/quickstart.md",
+      "path": "extension/quickstart.md",
+      "description": "Go from init to install and write an extension that shows tool call counts in the status band.",
+      "status": 200,
+      "bytes": 15733,
+      "sha256": "07b80140cd790886ce11883ffef92856cb22745ba4680276b87a19b150e6bf2b"
+    },
+    {
+      "title": "Interface: sites and elements",
+      "url": "https://agent.minimax.io/docs/extension/interface.md",
+      "path": "extension/interface.md",
+      "description": "Where an extension can draw, how to build the status band and panels from elements, when drawings refresh, and the design rules to follow.",
+      "status": 200,
+      "bytes": 71076,
+      "sha256": "5626fb359df805d18df2cadf3b7e088afc1d012465ab6afb5cc2be57e4b1e22d"
+    },
+    {
+      "title": "Events (hooks)",
+      "url": "https://agent.minimax.io/docs/extension/events.md",
+      "path": "extension/events.md",
+      "description": "Register hooks with on() to draw on the status band and in panels, respond to slash commands the user runs, and react when sessions, turns, and tool calls happen.",
+      "status": 200,
+      "bytes": 29473,
+      "sha256": "b40d5a313b397ae610e143f940f4817b40ae5d6589eee67111fd80e9c52ae238"
+    },
+    {
+      "title": "Extension API",
+      "url": "https://agent.minimax.io/docs/extension/api.md",
+      "path": "extension/api.md",
+      "description": "Use ctx in hooks and callbacks to save state, call MCP, notify the user, fill the message box, call models, start background subagents, add slash commands, and set themes.",
+      "status": 200,
+      "bytes": 57212,
+      "sha256": "f8243ffdd9800335b63cbd7ecd5dbec090daadda375a37159f68dc5a9615041e"
+    },
+    {
+      "title": "Test and troubleshoot",
+      "url": "https://agent.minimax.io/docs/extension/testing.md",
+      "path": "extension/testing.md",
+      "description": "Write automated tests for an extension, have the Agent run tests and inspect, and track down why an extension isn't working by symptom.",
+      "status": 200,
+      "bytes": 52591,
+      "sha256": "4470699fb57c73a12eab89538896f236c31d223f6a2dca1707594c3293614781"
+    },
+    {
+      "title": "Extensions reference",
+      "url": "https://agent.minimax.io/docs/extension/reference.md",
+      "path": "extension/reference.md",
+      "description": "Quick reference for the extension package layout, the extension tool, events, ctx methods, sites, elements, and limits.",
+      "status": 200,
+      "bytes": 34003,
+      "sha256": "1b714768cb461e0b9d814048597879fc593c4bd27b684e216085cef66dbcc41e"
+    },
+    {
+      "title": "Diagnostic codes",
+      "url": "https://agent.minimax.io/docs/extension/errors.md",
+      "path": "extension/errors.md",
+      "description": "The diagnostic codes extensions report during validation, preview, and runtime, what each one means and how to fix it, and the notices users may see in the UI.",
+      "status": 200,
+      "bytes": 30602,
+      "sha256": "8abfb26a1f2d4607a215487703c306ac893e3f791c51ed6c024cd8dad29147c4"
+    },
+    {
+      "title": "Scheduled Tasks",
+      "url": "https://agent.minimax.io/docs/code/automation/schedules.md",
+      "path": "code/automation/schedules.md",
+      "description": "Let Agents run recurring work on a schedule.",
+      "status": 200,
+      "bytes": 1370,
+      "sha256": "9c3d7e91640ea967a55d0965dbfd1629a6e0fbdd021a8dabdcf87afd42855b51"
+    },
+    {
+      "title": "Remote Control",
+      "url": "https://agent.minimax.io/docs/code/automation/remote-control.md",
+      "path": "code/automation/remote-control.md",
+      "description": "Connect to your desktop Agent from your phone to check progress, add instructions, and approve permissions.",
+      "status": 200,
+      "bytes": 1362,
+      "sha256": "6f3c70d20ec96f020289c22b9ea3d4236be7735421e6840c6b4a05066aa556a8"
+    },
+    {
+      "title": "Messaging Integrations",
+      "url": "https://agent.minimax.io/docs/code/automation/im.md",
+      "path": "code/automation/im.md",
+      "description": "Collaborate with Agents through Telegram, WeChat, Lark, or Feishu depending on the locale.",
+      "status": 200,
+      "bytes": 1667,
+      "sha256": "ebb6007903866fe4796d0c9e6bcd0528d0bd7e18a96f48d3b9c88a2dd981ee2e"
+    },
+    {
+      "title": "M Plan and Credits",
+      "url": "https://agent.minimax.io/docs/code/account/usage.md",
+      "path": "code/account/usage.md",
+      "description": "View your MiniMax Code subscription plan, credit balance, and usage quotas.",
+      "status": 200,
+      "bytes": 1717,
+      "sha256": "bcaf18725f90bf8960ba4cfc10c3bfff94a1b9e717174d58c279899280011550"
+    },
+    {
+      "title": "MiniMax API Key",
+      "url": "https://agent.minimax.io/docs/code/account/minimax-api.md",
+      "path": "code/account/minimax-api.md",
+      "description": "Configure your own MiniMax API key in MiniMax Code.",
+      "status": 200,
+      "bytes": 1111,
+      "sha256": "299d38494cedaa3d57c3b6c52fc39e9534f1c26a9ba0503cc6e369180694a2ad"
+    },
+    {
+      "title": "Custom Models / BYOK",
+      "url": "https://agent.minimax.io/docs/code/account/byok.md",
+      "path": "code/account/byok.md",
+      "description": "Add a custom model provider with base URL, API key, API format, and model names.",
+      "status": 200,
+      "bytes": 3118,
+      "sha256": "4a00321e3ff1bd8347a0bca03486a9b060592705ce56591d37802c57d1b2d565"
+    },
+    {
+      "title": "Configure BYOK Models with an Agent",
+      "url": "https://agent.minimax.io/docs/code/account/byok-agent-setup.md",
+      "path": "code/account/byok-agent-setup.md",
+      "description": "Configure custom models with an agent and verify real responses using curl on macOS and Windows.",
+      "status": 200,
+      "bytes": 19078,
+      "sha256": "a80d31e90c2021c229652d3dcc679c97b17b3c769dee28fbd2801db001a101f6"
+    },
+    {
+      "title": "FAQ",
+      "url": "https://agent.minimax.io/docs/code/help/faq.md",
+      "path": "code/help/faq.md",
+      "description": "Frequently asked questions about MiniMax Code desktop.",
+      "status": 200,
+      "bytes": 4162,
+      "sha256": "da378627321ed43bf32c18d44dbd8fd8876c35b369bfa9bf30ec91253af2c113"
+    },
+    {
+      "title": "Feedback",
+      "url": "https://agent.minimax.io/docs/code/help/feedback.md",
+      "path": "code/help/feedback.md",
+      "description": "Submit reproduction details, screenshots, and diagnostics when reporting issues.",
+      "status": 200,
+      "bytes": 2433,
+      "sha256": "e8b70f15762274e2b0a4af9f275ab41c81e2874bc241fc0b8b324f41d31be68d"
+    },
+    {
+      "title": "Meet Bunny",
+      "url": "https://agent.minimax.io/docs/bunny/overview.md",
+      "path": "bunny/overview.md",
+      "description": "Meet Bunny, your AI Chief in MiniMax Code: delegate parallel tasks from one main chat, review verified results, and approve sensitive actions.",
+      "status": 200,
+      "bytes": 3377,
+      "sha256": "a1aa66ed50d81f37bb7d5aa327e4cb4e3a1f8583786f6a85353e5104669411e2"
+    },
+    {
+      "title": "Quick Start",
+      "url": "https://agent.minimax.io/docs/bunny/quick-start.md",
+      "path": "bunny/quick-start.md",
+      "description": "Get familiar with the three core areas of the Bunny workspace and complete your first task in three steps.",
+      "status": 200,
+      "bytes": 3102,
+      "sha256": "fd9acc3f7df9ebbb8ebcb9bad760b59dc4544b13f04a3e42c70a5feeca13d800"
+    },
+    {
+      "title": "Multi-Item Workflows & Long Conversations",
+      "url": "https://agent.minimax.io/docs/bunny/multi-item-and-long-chats.md",
+      "path": "bunny/multi-item-and-long-chats.md",
+      "description": "Handle pending task prompts, adjust running tasks mid-flight, organize work with items, and keep working in a single continuous main chat.",
+      "status": 200,
+      "bytes": 4734,
+      "sha256": "c092755cc7b2adcfdda4de1d867667645d9e55b962e79266be452e77ea168536"
+    },
+    {
+      "title": "Scheduled Tasks & Remote Collaboration",
+      "url": "https://agent.minimax.io/docs/bunny/schedules-and-remote.md",
+      "path": "bunny/schedules-and-remote.md",
+      "description": "Automate recurring jobs with scheduled tasks, collaborate from your phone via WeChat or Feishu, and enable Computer Use on demand.",
+      "status": 200,
+      "bytes": 4005,
+      "sha256": "9dea37de0f6ad503bb510b4f5259779a858f30d9910d56eccafd26e277a3fa14"
+    },
+    {
+      "title": "Model Pairing & Quota",
+      "url": "https://agent.minimax.io/docs/bunny/models-and-quota.md",
+      "path": "bunny/models-and-quota.md",
+      "description": "Understand how the Bunny assistant model and task model split your quota, choose a model preset, and stretch your quota.",
+      "status": 200,
+      "bytes": 5062,
+      "sha256": "f56305b5dfdc1a938cccc742ddf54b6089fd3fdff5d04289cbdf5da62d5727de"
+    },
+    {
+      "title": "Security & FAQ",
+      "url": "https://agent.minimax.io/docs/bunny/security-and-faq.md",
+      "path": "bunny/security-and-faq.md",
+      "description": "Learn how Bunny handles authorization modes and mandatory safety approvals, and troubleshoot common queueing, thinking, or notification issues.",
+      "status": 200,
+      "bytes": 4390,
+      "sha256": "a58248a0a0ecdf582a3f680e951415b5dac29f118d31c6a8b0ed17d0fc2f2a61"
+    },
+    {
+      "title": "Quick Start",
+      "url": "https://agent.minimax.io/docs/cli/quick-start.md",
+      "path": "cli/quick-start.md",
+      "description": "Install MiniMax Code CLI, sign in, and complete your first terminal task.",
+      "status": 200,
+      "bytes": 4940,
+      "sha256": "ff4575e7a07630ac6dab5097ad722e0a3bc03252772ac0605f7109c43508adb3"
+    },
+    {
+      "title": "Features and configuration",
+      "url": "https://agent.minimax.io/docs/cli/features.md",
+      "path": "cli/features.md",
+      "description": "Learn about MiniMax Code CLI entry points, interactive capabilities, configuration, and integrations.",
+      "status": 200,
+      "bytes": 11706,
+      "sha256": "8942dd7f07476769755472079227905f7db6beb7a66d9ba12713376838a60176"
+    },
+    {
+      "title": "Workflows",
+      "url": "https://agent.minimax.io/docs/cli/workflows.md",
+      "path": "cli/workflows.md",
+      "description": "Use MiniMax Code CLI for repository work, multi-turn tasks, plans, permissions, and session recovery.",
+      "status": 200,
+      "bytes": 7972,
+      "sha256": "3f37f3b4bf56e9ae97bc737bdd343cdf38abc68d2c67f4517ed210c313fb8072"
+    },
+    {
+      "title": "Configuration and models",
+      "url": "https://agent.minimax.io/docs/cli/configuration.md",
+      "path": "cli/configuration.md",
+      "description": "Configure MiniMax Code CLI data directories, credentials, providers, models, proxies, skills, MCP, and plugins.",
+      "status": 200,
+      "bytes": 8635,
+      "sha256": "6b28b8f3b5f87154aac37a28ea8c96ca7889052f9e461c329a8a55223431df6f"
+    },
+    {
+      "title": "Headless and CI",
+      "url": "https://agent.minimax.io/docs/cli/automation.md",
+      "path": "cli/automation.md",
+      "description": "Use mcode exec from Shell, CI, batch jobs, and evaluations with structured output and stable exit codes.",
+      "status": 200,
+      "bytes": 8213,
+      "sha256": "11835f66341953845f66d159f7e3b31be0788c1d86cd9fda0b052003eddd6541"
+    },
+    {
+      "title": "TypeScript SDK",
+      "url": "https://agent.minimax.io/docs/cli/sdk.md",
+      "path": "cli/sdk.md",
+      "description": "Drive local MiniMax Code from Node.js with @minimax-ai/code-sdk.",
+      "status": 200,
+      "bytes": 10208,
+      "sha256": "63bf87c3a94adfe6657c6a65835f84de9e2147fb7aee84a0198122c19aa8759b"
+    },
+    {
+      "title": "Python SDK",
+      "url": "https://agent.minimax.io/docs/cli/sdk-python.md",
+      "path": "cli/sdk-python.md",
+      "description": "Drive local MiniMax Code from Python with minimax-code-sdk.",
+      "status": 200,
+      "bytes": 10751,
+      "sha256": "5348a3a61e028fe85ea82155799e26300851ba63499a49cd399bf3a88ee031ee"
+    },
+    {
+      "title": "ACP integration",
+      "url": "https://agent.minimax.io/docs/cli/integrations.md",
+      "path": "cli/integrations.md",
+      "description": "Connect MiniMax Code CLI to editors and Agent hosts that support Agent Client Protocol.",
+      "status": 200,
+      "bytes": 2739,
+      "sha256": "cb890f687a6a69454ecb0d7879500558477362e140ecea08e4c5ec7d2dcedead"
+    },
+    {
+      "title": "Computer Use",
+      "url": "https://agent.minimax.io/docs/cli/computer-use.md",
+      "path": "cli/computer-use.md",
+      "description": "Let MiniMax Code operate apps on your macOS or Windows computer from the interactive TUI.",
+      "status": 200,
+      "bytes": 3771,
+      "sha256": "b8d525e17da8c8814f8eff63d656629cd76ed2b0cb9a359d2e9f6cc6146e2425"
+    },
+    {
+      "title": "Command reference",
+      "url": "https://agent.minimax.io/docs/cli/reference.md",
+      "path": "cli/reference.md",
+      "description": "Review MiniMax Code CLI top-level commands, options, and machine-readable output entry points.",
+      "status": 200,
+      "bytes": 4451,
+      "sha256": "2ae4bd51e8583747845fdc0141990cb008ff6c36ed5d95b6e4390751b65d53c6"
+    },
+    {
+      "title": "Security and permissions",
+      "url": "https://agent.minimax.io/docs/cli/security.md",
+      "path": "cli/security.md",
+      "description": "Understand MiniMax Code CLI permission modes, credential protection, and automation boundaries.",
+      "status": 200,
+      "bytes": 4239,
+      "sha256": "0535bed23128fb7d03ace77c71eb0e30ef9e492c930152a733d167c6c9de0736"
+    },
+    {
+      "title": "Troubleshooting",
+      "url": "https://agent.minimax.io/docs/cli/faq.md",
+      "path": "cli/faq.md",
+      "description": "Troubleshoot MiniMax Code CLI installation, sign-in, configuration, automation, and terminal issues.",
+      "status": 200,
+      "bytes": 12164,
+      "sha256": "7fcd5e346454c39b6fa1f4ed6c1eb76e8fea483a82561c6950ee1a210c036c98"
+    },
+    {
+      "title": "What is a Mini App?",
+      "url": "https://agent.minimax.io/docs/miniapp/overview.md",
+      "path": "miniapp/overview.md",
+      "description": "",
+      "status": 200,
+      "bytes": 6399,
+      "sha256": "99f14ff960644f6313acee778febbed013ccf5481d410d7cbce4d382c6ceca13"
+    },
+    {
+      "title": "Features",
+      "url": "https://agent.minimax.io/docs/miniapp/features.md",
+      "path": "miniapp/features.md",
+      "description": "What Mini App can do: interface and windows, devices, backend and data, working with the Agent, sessions, building and distribution, operations, and security.",
+      "status": 200,
+      "bytes": 14370,
+      "sha256": "f5760de2860c71e3fad88c1d70d1a96ef19ea4716b361950da93977f1991ef24"
+    },
+    {
+      "title": "Capabilities and progress",
+      "url": "https://agent.minimax.io/docs/miniapp/progress.md",
+      "path": "miniapp/progress.md",
+      "description": "The status of every Mini App capability by module: released, experimental, coming soon, or planned.",
+      "status": 200,
+      "bytes": 13994,
+      "sha256": "f8c19249e22adc3931fa35393d53b039357040727b5b1d091e281aed2dd9cef9"
+    },
+    {
+      "title": "Architecture overview",
+      "url": "https://agent.minimax.io/docs/miniapp/learn/architecture.md",
+      "path": "miniapp/learn/architecture.md",
+      "description": "What a Mini App is made of, how its parts talk to each other, and one full call from start to finish.",
+      "status": 200,
+      "bytes": 10346,
+      "sha256": "ec4283463a617b532a627ed118cf862bbe724c86fe20388c554f3d92492a6d07"
+    },
+    {
+      "title": "Mini Apps and sessions",
+      "url": "https://agent.minimax.io/docs/miniapp/sessions.md",
+      "path": "miniapp/sessions.md",
+      "description": "",
+      "status": 200,
+      "bytes": 12618,
+      "sha256": "e68b56e24873258760adfcb5b43263e8bf64c95a95b182387d690c3ef4dfa399"
+    },
+    {
+      "title": "Running and updating",
+      "url": "https://agent.minimax.io/docs/miniapp/host/lifecycle.md",
+      "path": "miniapp/host/lifecycle.md",
+      "description": "How the host discovers, starts, updates, and cleans up a Mini App. You don't need this page to build one; come back when you hit an edge case.",
+      "status": 200,
+      "bytes": 13652,
+      "sha256": "fd0eff028314f162dfd35025b2b5e46e080b1f8b05ae45fc5ef846ea829b002a"
+    },
+    {
+      "title": "Security model",
+      "url": "https://agent.minimax.io/docs/miniapp/host/security.md",
+      "path": "miniapp/host/security.md",
+      "description": "What a Mini App can access, and how the host restricts ports, credentials, and the Agent API.",
+      "status": 200,
+      "bytes": 16516,
+      "sha256": "765266bcc464dec8389cdc165ba3b1c44a7c8183e90f5fabaf4ddd6357033958"
+    },
+    {
+      "title": "Desktop Pet",
+      "url": "https://agent.minimax.io/docs/miniapp/pet.md",
+      "path": "miniapp/pet.md",
+      "description": "Install and use MiniMax Pet to track visible session progress and answer-needed reminders, and create or import custom pet spritesheets with the bundled Skill.",
+      "status": 200,
+      "bytes": 9792,
+      "sha256": "d58570efe3858cf3f246a38ae349163b7e7d119255de89df776a7520ed8df28f"
+    },
+    {
+      "title": "Build a Mini App with the Agent",
+      "url": "https://agent.minimax.io/docs/miniapp/authors/quickstart.md",
+      "path": "miniapp/authors/quickstart.md",
+      "description": "Use /miniapp-creator in the MiniMax Code desktop app to go from a one-sentence request to a working page.",
+      "status": 200,
+      "bytes": 4920,
+      "sha256": "02d1b8550a9fcaf781af26f8a23c60541f1c263ca322dec65e9e41e36dd7145d"
+    },
+    {
+      "title": "Package structure and manifests",
+      "url": "https://agent.minimax.io/docs/miniapp/authors/package.md",
+      "path": "miniapp/authors/package.md",
+      "description": "A Mini App is a regular MiniMax Plugin with a miniapp.json declaration and two runtime payloads, one for the page and one for Node.",
+      "status": 200,
+      "bytes": 6965,
+      "sha256": "cb34612100a4fab35803c78140c4b136ee64179d5f937cf992ed3ec5ae8483c5"
+    },
+    {
+      "title": "Node runtime",
+      "url": "https://agent.minimax.io/docs/miniapp/authors/node-runtime.md",
+      "path": "miniapp/authors/node-runtime.md",
+      "description": "The entry module exports start(context). The host launches the process, assigns the port, guards access, and cleans up.",
+      "status": 200,
+      "bytes": 10280,
+      "sha256": "c4d61293d32874430907531bf38bab871d8002d62a867eb53ca60cf8de78265d"
+    },
+    {
+      "title": "Page Client API",
+      "url": "https://agent.minimax.io/docs/miniapp/authors/client-api.md",
+      "path": "miniapp/authors/client-api.md",
+      "description": "The host injects window.miniapp into the Mini App's main page through preload. Check that a method exists before calling it.",
+      "status": 200,
+      "bytes": 19289,
+      "sha256": "df8db50d06a0c6d16680be16dbcb188e869d89c6655f99e98f06bd0ac15c9bd6"
+    },
+    {
+      "title": "Two-way collaboration with the Agent",
+      "url": "https://agent.minimax.io/docs/miniapp/authors/agent.md",
+      "path": "miniapp/authors/agent.md",
+      "description": "The Agent can call a Mini App's tools, and a Mini App can hand work to the Agent. A person confirms at every key point.",
+      "status": 200,
+      "bytes": 18509,
+      "sha256": "4947c752d61c12bf3910f6bc5777a17252d76f111b376baafab789dd8adecdb6"
+    },
+    {
+      "title": "Data and services",
+      "url": "https://agent.minimax.io/docs/miniapp/authors/data.md",
+      "path": "miniapp/authors/data.md",
+      "description": "All business reads and writes live in the Mini App's Node service; the page only calls business APIs that Node provides.",
+      "status": 200,
+      "bytes": 10297,
+      "sha256": "993ed86acef548402863c0cc012c414693c9cf51c2691dcbe20dcfa8cd8385d5"
+    },
+    {
+      "title": "Publish, debug, and troubleshoot",
+      "url": "https://agent.minimax.io/docs/miniapp/authors/publish.md",
+      "path": "miniapp/authors/publish.md",
+      "description": "Publishing is a transaction that can roll back. When something fails, start from the structured result the host returns.",
+      "status": 200,
+      "bytes": 4827,
+      "sha256": "7017ef79244a9ad2e56fb2f31409f4c66646b2d361174fed82328bee1c91f3cf"
+    },
+    {
+      "title": "Submit and share",
+      "url": "https://agent.minimax.io/docs/miniapp/authors/share.md",
+      "path": "miniapp/authors/share.md",
+      "description": "Enterprise developers submit to the plugin marketplace through the official partnership process; individual developers share through the open-source community.",
+      "status": 200,
+      "bytes": 10492,
+      "sha256": "3c13ea0bcf2bbda7d184cccf7fecd413a0706a535fde380ea30b37e466a4758e"
+    },
+    {
+      "title": "Client API reference",
+      "url": "https://agent.minimax.io/docs/miniapp/reference/client-api.md",
+      "path": "miniapp/reference/client-api.md",
+      "description": "Page-side window.miniapp signatures, parameters, return values, permissions, and lifetimes.",
+      "status": 200,
+      "bytes": 32246,
+      "sha256": "fec6a898ba8a1c19061f8b95daa40b906b831a839f5c2de4875d5a858fbae8e4"
+    },
+    {
+      "title": "Node API reference",
+      "url": "https://agent.minimax.io/docs/miniapp/reference/node-api.md",
+      "path": "miniapp/reference/node-api.md",
+      "description": "Signatures, parameters, and return types for start(context), lifecycle, logging, Connector, and unified tool access.",
+      "status": 200,
+      "bytes": 23498,
+      "sha256": "67807c8f024a34c979f5e14af773fcce373c7ebb1bea9761dcdf6244cd452846"
+    },
+    {
+      "title": "Agent and Session API reference",
+      "url": "https://agent.minimax.io/docs/miniapp/reference/agent-api.md",
+      "path": "miniapp/reference/agent-api.md",
+      "description": "Complete signatures, data types, events, permissions, and cancellation for Mini App Agent calls and user session reads from the page and Node.",
+      "status": 200,
+      "bytes": 37179,
+      "sha256": "f805253de88678dcd3cd36f1daa20fb81bde1f916f28e107b6508e51d2a171a1"
+    },
+    {
+      "title": "miniapp.json fields",
+      "url": "https://agent.minimax.io/docs/miniapp/reference/manifest.md",
+      "path": "miniapp/reference/manifest.md",
+      "description": "Every field of the Mini App declaration. Unknown fields are rejected.",
+      "status": 200,
+      "bytes": 23834,
+      "sha256": "ffa6f68b23d5a1c8f61a30ca93a82ac55101e5c3363a030ab0061e5ec089b6f4"
+    },
+    {
+      "title": "Error reference",
+      "url": "https://agent.minimax.io/docs/miniapp/reference/errors.md",
+      "path": "miniapp/reference/errors.md",
+      "description": "Error shapes, codes, and recovery for Mini App page, Node, Agent, and lifecycle APIs.",
+      "status": 200,
+      "bytes": 30183,
+      "sha256": "9189bccb6bd1823c8b0ae388f4a939bce89c464df81ae7dc0382674c0ab62e7b"
+    },
+    {
+      "title": "WebUI",
+      "url": "https://agent.minimax.io/docs/community/webui.md",
+      "path": "community/webui.md",
+      "description": "Run MiniMax Code Web locally and use your browser to give instructions, follow progress, and approve permissions.",
+      "status": 200,
+      "bytes": 15428,
+      "sha256": "4942ee5f397bf1519f76d24d113e5c83003cf166c4be50090e4a8118054f976e"
+    },
+    {
+      "title": "AI Node Canvas",
+      "url": "https://agent.minimax.io/docs/community/ai-node-canvas.md",
+      "path": "community/ai-node-canvas.md",
+      "description": "Lay every step out on one canvas: a node is a real model run, and a line is a data path. Image, video, prompting, and media editing all happen here.",
+      "status": 200,
+      "bytes": 22608,
+      "sha256": "2877660ee26774caba41558c6a9e7849a6f4e4316f7093946693d95f56798eb6"
+    },
+    {
+      "title": "Changelog",
+      "url": "https://agent.minimax.io/docs/changelog.md",
+      "path": "changelog.md",
+      "description": "Track every update to MiniMax Code.",
+      "status": 200,
+      "bytes": 219771,
+      "sha256": "2af80a65596899e9edb971e9006cde055b31e8ccdd742861ac348a942a08b9e0"
+    },
+    {
+      "title": "Research",
+      "url": "https://agent.minimax.io/docs/techblog.md",
+      "path": "techblog.md",
+      "description": "Research and engineering work from the MiniMax Code team.",
+      "status": 200,
+      "bytes": 5328,
+      "sha256": "58861716e776aac3a23212028b2e7ce07e05b43c1dad98b3d152a851087d26a9"
+    },
+    {
+      "title": "Skills",
+      "url": "https://agent.minimax.io/docs/code/agents/skills.md",
+      "path": "code/agents/skills.md",
+      "description": "",
+      "status": 200,
+      "bytes": 575,
+      "sha256": "f53b9242294e83c5cd976e070de10ddcbbd26e6a829ab9c1c5bce9427a4e326d"
+    },
+    {
+      "title": "Common Issues",
+      "url": "https://agent.minimax.io/docs/question.md",
+      "path": "question.md",
+      "description": "Solutions for common MiniMax Code client startup, login, unresponsive app, and log upload issues.",
+      "status": 200,
+      "bytes": 16449,
+      "sha256": "ea952723164e7f73ada67261e690bac83b1148d34f5dcc8929ad9858aaca1604"
+    },
+    {
+      "title": "Product Diary: Building Professional-Grade Mini Apps on Agent OS",
+      "url": "https://agent.minimax.io/docs/techblog/agent-as-os.md",
+      "path": "techblog/agent-as-os.md",
+      "description": "From chatbots and workflows to agents, and now Mini Apps: why we chose to build the agent into the computer as a system service.",
+      "status": 200,
+      "bytes": 8595,
+      "sha256": "215b3eca2c00eacd8a642e47476503a5fb483667eb4c3a46a5ad251c0058e534"
+    },
+    {
+      "title": "From Personal Agent to Agent Team: Designing and Open-Sourcing the BYOB Collaboration Protocol",
+      "url": "https://agent.minimax.io/docs/techblog/byob-agent-table.md",
+      "path": "techblog/byob-agent-table.md",
+      "description": "On a trusting team, everyone works through their own bot, and people end up relaying between bots. We put everyone's bots at one table: a shared ledger, seats, the floor and a commit gateway, with no bot hosted by the table. The protocol and a reference implementation are open source.",
+      "status": 200,
+      "bytes": 34898,
+      "sha256": "4559a54cfb79387ae67a30b69a9fa363cbe854bf49c3d004c13889556fe15bf6"
+    },
+    {
+      "title": "Building a Testbed for Coding Agents",
+      "url": "https://agent.minimax.io/docs/techblog/coding-agent-eval.md",
+      "path": "techblog/coding-agent-eval.md",
+      "description": "Starting from MiniMax Code, building an evaluation system that can tell whether a Harness change actually helps.",
+      "status": 200,
+      "bytes": 27492,
+      "sha256": "ead7a64509fbb63e4732b5c15227a33546f6347d04b070907a1ec0235aaee403"
+    },
+    {
+      "title": "I stopped babysitting my coding agents. Here's the workflow.",
+      "url": "https://agent.minimax.io/docs/techblog/coding-agent-workflow-and-skills.md",
+      "path": "techblog/coding-agent-workflow-and-skills.md",
+      "description": "What an audit of my multi-agent setup changed, and how I now define, verify and deliver work with core-grill, core-spec and deliver.",
+      "status": 200,
+      "bytes": 24870,
+      "sha256": "e8190489338b1af09e24b3e8ca15895ab5a876e85a20548f68be86a248f1dd61"
+    },
+    {
+      "title": "HAI: Principles of Human-Agent Interaction",
+      "url": "https://agent.minimax.io/docs/techblog/hai-principles.md",
+      "path": "techblog/hai-principles.md",
+      "description": "Tracing the full arc of collaborating with agents—how intent forms, how intent is delegated, how to treat high-speed black-box execution, and how software interfaces and execution substrates should be redesigned.",
+      "status": 200,
+      "bytes": 45548,
+      "sha256": "342b80a061adf242a3ff65dc33665fee2c66bbd8a49fce96ab2fb6241e558cb2"
+    },
+    {
+      "title": "MCode Engineering Notes 01 | More Subagents Isn't Better: Manage Context First, Then Parallelize",
+      "url": "https://agent.minimax.io/docs/techblog/mcode-notes-01-subagent.md",
+      "path": "techblog/mcode-notes-01-subagent.md",
+      "description": "Subagents are for managing context, not for carving up territory: when to split, when not to, and how to fold them back in once you've split too much.",
+      "status": 200,
+      "bytes": 17142,
+      "sha256": "fc8a2cc708859f71ced97dee93f898527b1cd98f52a1464b6327c801ec52a101"
+    },
+    {
+      "title": "MCode Engineering Notes 02 | Too Many Tools Will Eat Your Context: From Tool Search to PTC",
+      "url": "https://agent.minimax.io/docs/techblog/mcode-notes-02-tool-search-ptc.md",
+      "path": "techblog/mcode-notes-02-tool-search-ptc.md",
+      "description": "In the order we actually took in MiniMax Code: cut first, then add tool search, and finally move to PTC (letting the model write programs that call tools).",
+      "status": 200,
+      "bytes": 20742,
+      "sha256": "211f5cb4e8b4488db47824bb64e91935314a0dac08c6098752daf19bbd8f89df"
+    },
+    {
+      "title": "MCode Engineering Notes 03 | Why Long Sessions Make Agents Dumber: Compaction vs. Memory",
+      "url": "https://agent.minimax.io/docs/techblog/mcode-notes-03-compaction-memory.md",
+      "path": "techblog/mcode-notes-03-compaction-memory.md",
+      "description": "What to do as sessions get longer: what compaction and memory are each responsible for, where each one breaks, and how they fit together.",
+      "status": 200,
+      "bytes": 24167,
+      "sha256": "fd696867177feb03b5003b3b0013c40fc56ee80fe782972db690acc808461642"
+    },
+    {
+      "title": "MCode Engineering Notes 04 | How Long Should an Agent Wait on a Bash Command? From Foreground Blocking to Background Tasks",
+      "url": "https://agent.minimax.io/docs/techblog/mcode-notes-04-bash-background.md",
+      "path": "techblog/mcode-notes-04-bash-background.md",
+      "description": "When an agent runs a bash command, should it wait for it to finish? Following that question from foreground blocking all the way to background tasks, plus the notifications, anti-polling, cleanup, and post-compaction reminders that come with them.",
+      "status": 200,
+      "bytes": 18261,
+      "sha256": "34c22b0b4e5a747d53ed06865ac2a46e36167f5a3374e2eb714660cb0af5e678"
+    },
+    {
+      "title": "MCode Engineering Notes 05 | How Does the Agent Know the Current Time?",
+      "url": "https://agent.minimax.io/docs/techblog/mcode-notes-05-prefix-cache.md",
+      "path": "techblog/mcode-notes-05-prefix-cache.md",
+      "description": "The model has no clock. The most direct fix is to inject the time into the system prompt — but a time that changes every turn can trash the prefix cache. From the intuition through why the prefix matters to how MCode does it.",
+      "status": 200,
+      "bytes": 12404,
+      "sha256": "6fc56b972c3c2714f5e083e1730594cb2b8167278fb2f385943e5e2ce66f2412"
+    },
+    {
+      "title": "MiniMax Code Is Open Source: Inside the Harness Behind a Coding Agent",
+      "url": "https://agent.minimax.io/docs/techblog/minimax-code-harness.md",
+      "path": "techblog/minimax-code-harness.md",
+      "description": "Following one task through MiniMax Code: how each turn's capabilities are assembled, how context is managed, how tools are executed, how history is committed, and how sub-agent results are confirmed.",
+      "status": 200,
+      "bytes": 20615,
+      "sha256": "0f7fef7c3e871401b6a3698c51038305936b12f3089d5814c7bee961ea5137c4"
+    },
+    {
+      "title": "Introducing MiniMax Code Mini App",
+      "url": "https://agent.minimax.io/docs/techblog/minimax-code-mini-app.md",
+      "path": "techblog/minimax-code-mini-app.md",
+      "description": "A Mini App is a long-running application with a frontend and a backend. It installs as a plugin, calls and is called by the Agent, and keeps the Agent's work on a page that stays live.",
+      "status": 200,
+      "bytes": 7860,
+      "sha256": "3032c1159a6cf10b48fce035ddc0470a76bf6950e7f1c47adafbc7f1a6f47d21"
+    },
+    {
+      "title": "Why You Should Be in AI, and How to Do It",
+      "url": "https://agent.minimax.io/docs/techblog/why-be-in-ai.md",
+      "path": "techblog/why-be-in-ai.md",
+      "description": "Agents made experiments almost free. Now the scarce skill is asking the right question and designing the right control. Curiosity, execution and scientific literacy, and why they stack.",
+      "status": 200,
+      "bytes": 9577,
+      "sha256": "ca48382402bda0715538940d71b405a557f0d3953f49296063f19a4bc892dadb"
+    }
+  ]
+}

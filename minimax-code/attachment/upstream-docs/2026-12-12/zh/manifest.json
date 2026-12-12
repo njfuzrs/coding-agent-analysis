@@ -1,0 +1,983 @@
+{
+  "snapshot_date": "2026-12-12",
+  "lang": "zh",
+  "index_url": "https://agent.minimaxi.com/docs/llms.txt",
+  "index_sha256": "d7ffa77d8d75682e1536f532aa3bb2a6005aa7d8b370258af20dc7800a560d9d",
+  "entry_count": 108,
+  "failed": 0,
+  "fetched_at": "2026-12-12T13:33:00+08:00",
+  "pages": [
+    {
+      "title": "欢迎使用 MiniMax Code",
+      "url": "https://agent.minimaxi.com/docs/code/welcome.md",
+      "path": "code/welcome.md",
+      "description": "MiniMax Code 是面向桌面端的 AI Agent 应用，支持代码开发、日常工作流、自动化任务和远程控制。",
+      "status": 200,
+      "bytes": 3697,
+      "sha256": "78ca7b6fc123f98091dca7b647bed4f7e79ed4fa6a745affbd580e1d453a6fef"
+    },
+    {
+      "title": "下载与安装",
+      "url": "https://agent.minimaxi.com/docs/code/get-started/download.md",
+      "path": "code/get-started/download.md",
+      "description": "下载 MiniMax Code 桌面端，并在 macOS 或 Windows 上完成安装。",
+      "status": 200,
+      "bytes": 10112,
+      "sha256": "921a682b4bbaec33233ff66bbae109252bcc4dff304c4d5c255830cf2cbf97ca"
+    },
+    {
+      "title": "创建第一个任务",
+      "url": "https://agent.minimaxi.com/docs/code/get-started/first-task.md",
+      "path": "code/get-started/first-task.md",
+      "description": "从首页输入目标、选择工作区并发送任务，让 MiniMax Code 开始工作。",
+      "status": 200,
+      "bytes": 3372,
+      "sha256": "6ab8b74557477067c9006a29018160ff3b0e146b4ceb002a6ebd69a1dd3df190"
+    },
+    {
+      "title": "使用技巧",
+      "url": "https://agent.minimaxi.com/docs/code/get-started/tips.md",
+      "path": "code/get-started/tips.md",
+      "description": "10 个 MiniMax Code 桌面端使用技巧：@ 引用、计划、回退、立即发送、侧边对话、目标、压缩、复制会话、记忆和定时任务，每个 10 秒学会。",
+      "status": 200,
+      "bytes": 3363,
+      "sha256": "2971ca53004b4126a9b5f7af5745882c92b282af86f02acb1cd15a4284e83d36"
+    },
+    {
+      "title": "模型搭配指南",
+      "url": "https://agent.minimaxi.com/docs/code/get-started/model-pairing.md",
+      "path": "code/get-started/model-pairing.md",
+      "description": "5 张卡片看懂 M4 与 M3.1 Flash 的分工原则、场景选型、升级阶梯、顾问把关与省额度方法。",
+      "status": 200,
+      "bytes": 4073,
+      "sha256": "86fbd7abce8d9f5b40aad250353fc4f916ebecd85c101791ad31379ce6f231a7"
+    },
+    {
+      "title": "上下文与压缩指南",
+      "url": "https://agent.minimaxi.com/docs/code/get-started/context-and-compaction.md",
+      "path": "code/get-started/context-and-compaction.md",
+      "description": "读懂 MiniMax Code 的两级无损上下文压缩机制，算清 400K 对比 1M 能省多少额度，以及什么时候应该切到 1M。",
+      "status": 200,
+      "bytes": 14340,
+      "sha256": "a86f45a923f0b976b51f2302a96b6b6d1a2c62f3cd60c0e86b9c4d2cfe8234d7"
+    },
+    {
+      "title": "思考强度管理指南",
+      "url": "https://agent.minimaxi.com/docs/code/get-started/thinking-and-effort.md",
+      "path": "code/get-started/thinking-and-effort.md",
+      "description": "掌握 M4 五档推理等级选型（日常开发选 medium/high，3D 与游戏上 max）、单条消息随手控温与前缀缓存省额度方法。",
+      "status": 200,
+      "bytes": 15481,
+      "sha256": "6d5a8c212ff5bdea0a8ffffce0df6b909ed97e3396ca65072b88c359a199dae2"
+    },
+    {
+      "title": "Coding 与 Work 模式",
+      "url": "https://agent.minimaxi.com/docs/code/workflows/modes.md",
+      "path": "code/workflows/modes.md",
+      "description": "了解 MiniMax Code 的两种桌面端工作模式，以及何时使用 Coding 或 Work。",
+      "status": 200,
+      "bytes": 1785,
+      "sha256": "be225fe1774cc58af2c73884813c25af341beef1632aaf66bab0eaca7cf54918"
+    },
+    {
+      "title": "工作区与项目上下文",
+      "url": "https://agent.minimaxi.com/docs/code/workflows/workspace.md",
+      "path": "code/workflows/workspace.md",
+      "description": "为任务选择本地项目目录，让 Agent 理解文件结构、代码约定和运行环境。",
+      "status": 200,
+      "bytes": 1703,
+      "sha256": "69981db7dee90ca6cd9d7d738504e8f777ec122109f3522e36f13e1b1c2bce92"
+    },
+    {
+      "title": "对话、任务与历史管理",
+      "url": "https://agent.minimaxi.com/docs/code/workflows/tasks.md",
+      "path": "code/workflows/tasks.md",
+      "description": "管理 MiniMax Code 中的任务、会话历史、置顶和归档。",
+      "status": 200,
+      "bytes": 5088,
+      "sha256": "e2249544924052ea76f5780d92430a4912b3554a5c8cc51cb960fb5aabdaa4a7"
+    },
+    {
+      "title": "对话协作",
+      "url": "https://agent.minimaxi.com/docs/code/workflows/conversation-collaboration.md",
+      "path": "code/workflows/conversation-collaboration.md",
+      "description": "在对话中直接引用、评论和评价 Agent 回复。",
+      "status": 200,
+      "bytes": 1333,
+      "sha256": "2c605ab0db82e2b0826208a2315acb463f6b55766e40daa8548693d61fed4590"
+    },
+    {
+      "title": "代码审查",
+      "url": "https://agent.minimaxi.com/docs/code/workflows/code-review.md",
+      "path": "code/workflows/code-review.md",
+      "description": "使用内置代码审查指令审查本地代码变更。",
+      "status": 200,
+      "bytes": 2222,
+      "sha256": "78781915f48a73b337f79eed872afc1415dd749dc01b77b62bad5aef340655e0"
+    },
+    {
+      "title": "权限与安全确认",
+      "url": "https://agent.minimaxi.com/docs/code/workflows/permissions.md",
+      "path": "code/workflows/permissions.md",
+      "description": "了解 Agent 执行文件、命令和外部操作时的权限确认机制。",
+      "status": 200,
+      "bytes": 1539,
+      "sha256": "98429814a6fd00ff7a204ea0e6d2edf5ad78d3ad1035f9322f524d0a8c0c31d3"
+    },
+    {
+      "title": "无限画布",
+      "url": "https://agent.minimaxi.com/docs/code/desktop/infinite-canvas.md",
+      "path": "code/desktop/infinite-canvas.md",
+      "description": "把素材、灵感和生成结果铺在同一张画布上，和 Agent 一起完成多媒体创作。",
+      "status": 200,
+      "bytes": 2949,
+      "sha256": "632c20139ec9ddc67fdc968044772739c0320f65787574d06e65706636b48b4f"
+    },
+    {
+      "title": "内置浏览器",
+      "url": "https://agent.minimaxi.com/docs/code/desktop/browser.md",
+      "path": "code/desktop/browser.md",
+      "description": "在 MiniMax Code 右侧面板打开网页、预览 HTML 产物并辅助调试。",
+      "status": 200,
+      "bytes": 2361,
+      "sha256": "e411ef2ac6bfc08163396123a64ba0827c5a167b665871ee5f15e50de86ddbb2"
+    },
+    {
+      "title": "Chrome 浏览器扩展",
+      "url": "https://agent.minimaxi.com/docs/code/desktop/chrome-extension.md",
+      "path": "code/desktop/chrome-extension.md",
+      "description": "让 MiniMax Code 在你已登录的 Google Chrome 里打开网页、读取内容、点击和填表。",
+      "status": 200,
+      "bytes": 8935,
+      "sha256": "290285baea7c0eb4459ab650b32e96e14c96f066d9010659ae199bf7a91edfff"
+    },
+    {
+      "title": "电脑操控",
+      "url": "https://agent.minimaxi.com/docs/code/desktop/computer-use.md",
+      "path": "code/desktop/computer-use.md",
+      "description": "让 MiniMax Code 直接操作电脑上的应用，完成需要图形界面交互的任务。",
+      "status": 200,
+      "bytes": 10160,
+      "sha256": "678b594b8e441a0c3f58db6485cde8f42f76a62f6e968e9d0b766a06dfee70f3"
+    },
+    {
+      "title": "文件、变更与终端面板",
+      "url": "https://agent.minimaxi.com/docs/code/desktop/panels.md",
+      "path": "code/desktop/panels.md",
+      "description": "使用 MiniMax Code 的文件、变更和终端面板查看任务执行过程。",
+      "status": 200,
+      "bytes": 2266,
+      "sha256": "253e86428f87585e9b1801707716e2f5ec32e972397267bd6c5d0c1e58d30ff9"
+    },
+    {
+      "title": "界面外观",
+      "url": "https://agent.minimaxi.com/docs/code/desktop/appearance.md",
+      "path": "code/desktop/appearance.md",
+      "description": "调整 MiniMax Code 的明暗模式、主题风格、界面密度、字体和页面配色。",
+      "status": 200,
+      "bytes": 2618,
+      "sha256": "6f55a8cb308c6c98cf7cc0013e7239eab536aa5c663f5686ec086dcc8c07ea44"
+    },
+    {
+      "title": "快捷键与快捷小窗",
+      "url": "https://agent.minimaxi.com/docs/code/desktop/shortcuts.md",
+      "path": "code/desktop/shortcuts.md",
+      "description": "使用全局快捷键、命令面板和快捷小窗更快发起任务。",
+      "status": 200,
+      "bytes": 1449,
+      "sha256": "a5463c15842f4fa0b3e88be92edad4721ae8eb9154b18ad46ba7562ff8c384a3"
+    },
+    {
+      "title": "应用更新与问题反馈",
+      "url": "https://agent.minimaxi.com/docs/code/desktop/updates-feedback.md",
+      "path": "code/desktop/updates-feedback.md",
+      "description": "检查 MiniMax Code 更新，并通过统一的问题反馈流程提交工单。",
+      "status": 200,
+      "bytes": 2495,
+      "sha256": "fba23bad4b95d8a3585798167f55ac126faf8f075fab9b0759c50712bc419d00"
+    },
+    {
+      "title": "目标功能",
+      "url": "https://agent.minimaxi.com/docs/code/desktop/goal.md",
+      "path": "code/desktop/goal.md",
+      "description": "使用 Goal 为 MiniMax Code 设定可验证的最终目标，让任务持续推进直到达标或遇到阻塞。",
+      "status": 200,
+      "bytes": 7567,
+      "sha256": "27695ecd89183dedfd8024f4842783a85e1c67b7a66efeb46c727bd50d5a7cc0"
+    },
+    {
+      "title": "Agent Team",
+      "url": "https://agent.minimaxi.com/docs/code/agents/team.md",
+      "path": "code/agents/team.md",
+      "description": "使用 Agent Team 处理需要拆解、协作和校验的复杂任务。",
+      "status": 200,
+      "bytes": 1407,
+      "sha256": "ab4ddbfccd2f321d93632d1353fa0ad7e8bd2cf1be00f014daa0c0450638e231"
+    },
+    {
+      "title": "顾问",
+      "url": "https://agent.minimaxi.com/docs/code/agents/advisor.md",
+      "path": "code/agents/advisor.md",
+      "description": "开启顾问后，主模型会在关键节点把完整对话交给另一个模型审阅，拿到建议再继续，减少理解偏差和遗漏。",
+      "status": 200,
+      "bytes": 10103,
+      "sha256": "715a4f28cbd6c331e20a89660f055c7da059165679693ede6a8ce389ab595ccc"
+    },
+    {
+      "title": "自定义 Agent",
+      "url": "https://agent.minimaxi.com/docs/code/agents/custom-agents.md",
+      "path": "code/agents/custom-agents.md",
+      "description": "创建具有固定角色、指令、技能和工作区的专属 Agent。",
+      "status": 200,
+      "bytes": 1704,
+      "sha256": "7353d07b0e053c2ad26f8ee6dc284fa1e118afdf1ff5328200b6436ad37b1386"
+    },
+    {
+      "title": "Mini App",
+      "url": "https://agent.minimaxi.com/docs/code/agents/mini-apps.md",
+      "path": "code/agents/mini-apps.md",
+      "description": "把信息、工具和操作集中到一个页面中，并通过对话持续调整。",
+      "status": 200,
+      "bytes": 3477,
+      "sha256": "a3b222c18fcdf706fa5e22e26a75d2494e41e5378dd27b64bd5c16be0b5001e9"
+    },
+    {
+      "title": "H3 Max 视频生成",
+      "url": "https://agent.minimaxi.com/docs/code/agents/h3-max.md",
+      "path": "code/agents/h3-max.md",
+      "description": "在 MiniMax Code 中，用文字和参考素材创作带声音的视频。",
+      "status": 200,
+      "bytes": 3719,
+      "sha256": "1371f8a585ed10b263b841933fa96ca5deb7ede28c378f0b4c46f44c58e9f6b5"
+    },
+    {
+      "title": "插件市场",
+      "url": "https://agent.minimaxi.com/docs/code/agents/plugins.md",
+      "path": "code/agents/plugins.md",
+      "description": "在 MiniMax Code 中安装和使用领域插件。",
+      "status": 200,
+      "bytes": 5668,
+      "sha256": "d3ad7c9f147c34b4fc1491135679d920d1338d0ce9f16644a2742740c844cda5"
+    },
+    {
+      "title": "插件扩展",
+      "url": "https://agent.minimaxi.com/docs/code/agents/extensions.md",
+      "path": "code/agents/extensions.md",
+      "description": "让 Agent 为你做一个扩展，在输入框上方加状态条、在侧边加面板。",
+      "status": 200,
+      "bytes": 7964,
+      "sha256": "ec3b6d4b4b1789f6447ec8131d9c2d4e3f7f4bf7e8fc72a22bcc4ad17d8269f1"
+    },
+    {
+      "title": "插件开发与上架指南",
+      "url": "https://agent.minimaxi.com/docs/code/agents/plugin-submission.md",
+      "path": "code/agents/plugin-submission.md",
+      "description": "MiniMax Plugin 的能力选择、目录结构、Manifest 字段、Skill 与 MCP 编写、包体限制和提交流程。",
+      "status": 200,
+      "bytes": 15614,
+      "sha256": "9729b14a9d0f236777bd43694edbf07da92bc5337dd407f7c940671718d757d6"
+    },
+    {
+      "title": "MCP 服务",
+      "url": "https://agent.minimaxi.com/docs/code/agents/mcp.md",
+      "path": "code/agents/mcp.md",
+      "description": "将外部工具和数据源连接到 MiniMax Code。",
+      "status": 200,
+      "bytes": 7138,
+      "sha256": "899da98c6a9d111b4d33b571c380c68c5023fc8855a81bbe9bafc53a23ed3cc2"
+    },
+    {
+      "title": "记忆机制",
+      "url": "https://agent.minimaxi.com/docs/code/agents/memory.md",
+      "path": "code/agents/memory.md",
+      "description": "MiniMax Code 通过记忆沉淀你的偏好、项目约定和长期经验。",
+      "status": 200,
+      "bytes": 3282,
+      "sha256": "ae943b521c86be9f43e83a2de530be29980e69d9f434d869d9ccbfd031baa005"
+    },
+    {
+      "title": "扩展概览",
+      "url": "https://agent.minimaxi.com/docs/extension/overview.md",
+      "path": "extension/overview.md",
+      "description": "扩展是什么、能做什么、怎么工作、在哪里运行，以及它能接触到哪些内容。",
+      "status": 200,
+      "bytes": 13669,
+      "sha256": "27d45d10a46591647902eea9f2262b5addf959bce08143a8f57d6e137e35a2bd"
+    },
+    {
+      "title": "能力与进展",
+      "url": "https://agent.minimaxi.com/docs/extension/progress.md",
+      "path": "extension/progress.md",
+      "description": "按模块查看插件扩展各项能力的状态：已发布、即将发布。",
+      "status": 200,
+      "bytes": 5140,
+      "sha256": "4e1d1d7c05aacb427df7704780bad581a26070ca49235ea957c80c5da2d829f1"
+    },
+    {
+      "title": "自己写一个扩展",
+      "url": "https://agent.minimaxi.com/docs/extension/quickstart.md",
+      "path": "extension/quickstart.md",
+      "description": "从 init 到安装，写一个在状态条上显示工具调用次数的扩展。",
+      "status": 200,
+      "bytes": 14438,
+      "sha256": "b5cadd93e9818488300ef38c8644b0b4b390cf65753acfff562cf73d992086dd"
+    },
+    {
+      "title": "界面：Site 与元素",
+      "url": "https://agent.minimaxi.com/docs/extension/interface.md",
+      "path": "extension/interface.md",
+      "description": "扩展能在哪里显示、怎么用元素画出状态条和面板、什么时候重绘，以及要遵守的设计规则。",
+      "status": 200,
+      "bytes": 67044,
+      "sha256": "46cf27770efd2aeab5777be9455ec4a4e3373fed0f316caf413217eb29a253d7"
+    },
+    {
+      "title": "事件（Hook）",
+      "url": "https://agent.minimaxi.com/docs/extension/events.md",
+      "path": "extension/events.md",
+      "description": "用 on() 注册 Hook，在状态条和面板上绘制内容，响应用户运行的 / 命令，并在会话、对话轮次和工具调用发生时做出反应。",
+      "status": 200,
+      "bytes": 27489,
+      "sha256": "f4cf44129992e5aaf9be0a71418bb569cd9efae4c5b7b39e89b19875f84f7ea0"
+    },
+    {
+      "title": "扩展 API",
+      "url": "https://agent.minimaxi.com/docs/extension/api.md",
+      "path": "extension/api.md",
+      "description": "在 Hook 和回调里用 ctx 保存状态、调用 MCP、提示用户、填写输入框、调用模型、启动后台子 Agent、添加 / 命令和设置主题。",
+      "status": 200,
+      "bytes": 53620,
+      "sha256": "ac7fcb168bdbf474e343c0e86d8ac2a96dab826ca4f8ffb5df13f1ffb46c9dd0"
+    },
+    {
+      "title": "测试与排错",
+      "url": "https://agent.minimaxi.com/docs/extension/testing.md",
+      "path": "extension/testing.md",
+      "description": "为扩展写自动化测试，让 Agent 运行测试和 inspect，并按症状查出扩展不工作的原因。",
+      "status": 200,
+      "bytes": 48857,
+      "sha256": "e897e3e3e8e9faa86efbb3f860feefd9badc7a7c3c037578aa779c43ddaf9cc6"
+    },
+    {
+      "title": "扩展参考",
+      "url": "https://agent.minimaxi.com/docs/extension/reference.md",
+      "path": "extension/reference.md",
+      "description": "扩展的包结构、extension 工具、事件、ctx 方法、Site、元素和限制速查表。",
+      "status": 200,
+      "bytes": 32367,
+      "sha256": "0e321555a2223382fbce0e1e96066bd947fdaf10f9f9b1266595dd11d690c199"
+    },
+    {
+      "title": "诊断码",
+      "url": "https://agent.minimaxi.com/docs/extension/errors.md",
+      "path": "extension/errors.md",
+      "description": "扩展在校验、预览和运行时报出的诊断码，每个码的含义和修法，以及界面上可能出现的提示文案。",
+      "status": 200,
+      "bytes": 27771,
+      "sha256": "aea0c33d667d784f53f2599e9bd7f628ce4f73692fbf8dbb17f64f105136db48"
+    },
+    {
+      "title": "定时任务",
+      "url": "https://agent.minimaxi.com/docs/code/automation/schedules.md",
+      "path": "code/automation/schedules.md",
+      "description": "让 Agent 按计划自动执行重复任务。",
+      "status": 200,
+      "bytes": 1400,
+      "sha256": "9d7b6fa5b8151e55528a7ef31eba83b76f0b70daf9c050583d39607c9b3663eb"
+    },
+    {
+      "title": "远程控制",
+      "url": "https://agent.minimaxi.com/docs/code/automation/remote-control.md",
+      "path": "code/automation/remote-control.md",
+      "description": "在手机上连接桌面端 Agent，查看进度、补充指令和处理权限确认。",
+      "status": 200,
+      "bytes": 1411,
+      "sha256": "01cf4be3a605eb7bbce0c89f71b8cbec86b16ba22a796eb8b3cbbb95ff1bffe0"
+    },
+    {
+      "title": "IM 连接",
+      "url": "https://agent.minimaxi.com/docs/code/automation/im.md",
+      "path": "code/automation/im.md",
+      "description": "通过微信、飞书、Telegram 或 Lark 与 Agent 协作。",
+      "status": 200,
+      "bytes": 1588,
+      "sha256": "c8b99c92a66fab35fdf23595935e3e004f78f387d47d51137913ed02fbe672f5"
+    },
+    {
+      "title": "M Plan 与积分",
+      "url": "https://agent.minimaxi.com/docs/code/account/usage.md",
+      "path": "code/account/usage.md",
+      "description": "查看 MiniMax Code 的订阅套餐、积分余额和用量额度。",
+      "status": 200,
+      "bytes": 1640,
+      "sha256": "e70a227aac41de6ed8b6c20d172cb8eb2117634534093432c411e9dffa43de4e"
+    },
+    {
+      "title": "MiniMax API 密钥",
+      "url": "https://agent.minimaxi.com/docs/code/account/minimax-api.md",
+      "path": "code/account/minimax-api.md",
+      "description": "在 MiniMax Code 中配置自己的 MiniMax API Key。",
+      "status": 200,
+      "bytes": 1149,
+      "sha256": "787fed3f6f161af107b69f1d5aa1251de534af67a1d2b69ab387138c541481e2"
+    },
+    {
+      "title": "自定义模型 / BYOK",
+      "url": "https://agent.minimaxi.com/docs/code/account/byok.md",
+      "path": "code/account/byok.md",
+      "description": "通过 Base URL、API Key 和模型名添加自定义模型供应商。",
+      "status": 200,
+      "bytes": 2826,
+      "sha256": "efeaefbe259e3add6946b3d7ddb33f7ab6592cd9f33f113b6fe6dee4c7d7e811"
+    },
+    {
+      "title": "Agent 的 BYOK 模型配置指南",
+      "url": "https://agent.minimaxi.com/docs/code/account/byok-agent-setup.md",
+      "path": "code/account/byok-agent-setup.md",
+      "description": "指导 Agent 配置自定义模型，并在 macOS 和 Windows 上通过 curl 验证真实回复。",
+      "status": 200,
+      "bytes": 19429,
+      "sha256": "d43f3ee2c3b2dc6a7da1ad67b84693ab32f80731c3372960b8a6ac481c369bb9"
+    },
+    {
+      "title": "常见问题",
+      "url": "https://agent.minimaxi.com/docs/code/help/faq.md",
+      "path": "code/help/faq.md",
+      "description": "MiniMax Code 桌面端常见问题。",
+      "status": 200,
+      "bytes": 3907,
+      "sha256": "4446017013e6a307cede18760ba77dec9676f9b1e4d7862698628b05d2bd4c1e"
+    },
+    {
+      "title": "问题反馈",
+      "url": "https://agent.minimaxi.com/docs/code/help/feedback.md",
+      "path": "code/help/feedback.md",
+      "description": "遇到问题时，通过问题反馈提交复现信息、截图和诊断信息。",
+      "status": 200,
+      "bytes": 2373,
+      "sha256": "08cf22510195e7cbb8a98bef74817aa3b78949bde91ad6b71abab00a11264cdc"
+    },
+    {
+      "title": "认识 Bunny",
+      "url": "https://agent.minimaxi.com/docs/bunny/overview.md",
+      "path": "bunny/overview.md",
+      "description": "认识 MiniMax Code 里的 AI 管家 Bunny：在同一个主对话里同时推进多项工作，先检查结果再汇报，关键操作等你拍板。",
+      "status": 200,
+      "bytes": 3077,
+      "sha256": "1de731532522e6099c5be6fb0d0b49c89f8ca3ea7bcb97d9f31f20ec4cd4badb"
+    },
+    {
+      "title": "快速开始",
+      "url": "https://agent.minimaxi.com/docs/bunny/quick-start.md",
+      "path": "bunny/quick-start.md",
+      "description": "打开 Bunny 后认识主界面三大区域，三步完成第一件事并查看汇报与交付文件。",
+      "status": 200,
+      "bytes": 2822,
+      "sha256": "81ecaef2e38921db36f2fe7feb88aaabba9ec3c7850a263e51f4b1eddeff17d9"
+    },
+    {
+      "title": "多事项推进与长对话",
+      "url": "https://agent.minimaxi.com/docs/bunny/multi-item-and-long-chats.md",
+      "path": "bunny/multi-item-and-long-chats.md",
+      "description": "在主对话集中处理待办提醒、中途调整任务、用事项管理工作，并长期延续同一条主对话。",
+      "status": 200,
+      "bytes": 4254,
+      "sha256": "fb3eede4e8a70b268d64acc289c09667ac2186bbf5a0d6ae63d56bfcf30cd884"
+    },
+    {
+      "title": "定时任务与远程协作",
+      "url": "https://agent.minimaxi.com/docs/bunny/schedules-and-remote.md",
+      "path": "bunny/schedules-and-remote.md",
+      "description": "将重复工作交给定时任务自动执行，连接微信或飞书在手机上随时协作，并按需开启电脑操控。",
+      "status": 200,
+      "bytes": 3568,
+      "sha256": "cad4100507d214a2785a56ed18a8780026651a9d067155921340841fb5c04e5c"
+    },
+    {
+      "title": "模型搭配与额度",
+      "url": "https://agent.minimaxi.com/docs/bunny/models-and-quota.md",
+      "path": "bunny/models-and-quota.md",
+      "description": "了解 Bunny 助手模型与任务模型的消耗结构，选择合适的模型预设档位并高效节省额度。",
+      "status": 200,
+      "bytes": 4457,
+      "sha256": "e3b54037adc95c06288423b33b115fbbf45288e70344640ea46e80e8e33f3a86"
+    },
+    {
+      "title": "安全确认与常见问题",
+      "url": "https://agent.minimaxi.com/docs/bunny/security-and-faq.md",
+      "path": "bunny/security-and-faq.md",
+      "description": "了解 Bunny 四档授权模式与三类必确认安全底线，快速排查排队、思考耗时与远程通知等常见问题。",
+      "status": 200,
+      "bytes": 3680,
+      "sha256": "88559d8f010ba49dc73ad56c58c1877239179a2eac96aa718a33f4752a6ad584"
+    },
+    {
+      "title": "快速开始",
+      "url": "https://agent.minimaxi.com/docs/cli/quick-start.md",
+      "path": "cli/quick-start.md",
+      "description": "安装 MiniMax Code CLI，登录账号并完成第一个终端任务。",
+      "status": 200,
+      "bytes": 4527,
+      "sha256": "c5ed6e640996f137a1ed91620c739fa5ccf8c8a2f1604f450e2a01852c6e8f20"
+    },
+    {
+      "title": "能力总览",
+      "url": "https://agent.minimaxi.com/docs/cli/features.md",
+      "path": "cli/features.md",
+      "description": "了解 MiniMax Code CLI 的入口、核心能力和文档导航。",
+      "status": 200,
+      "bytes": 6763,
+      "sha256": "41e8036590539a6679891cc80d129887c0d41cd47907586eb5baf22d8d509f5d"
+    },
+    {
+      "title": "工作流",
+      "url": "https://agent.minimaxi.com/docs/cli/workflows.md",
+      "path": "cli/workflows.md",
+      "description": "使用 MiniMax Code CLI 完成仓库协作、多轮任务、计划、权限和 Session 恢复。",
+      "status": 200,
+      "bytes": 7722,
+      "sha256": "c0789aff86be619c645439de375fc1f083cbbd248d14451dde0d2539897cdbb9"
+    },
+    {
+      "title": "配置与模型",
+      "url": "https://agent.minimaxi.com/docs/cli/configuration.md",
+      "path": "cli/configuration.md",
+      "description": "配置 MiniMax Code CLI 的数据目录、账号来源、Provider、模型、代理、Skills、MCP 和 Plugin。",
+      "status": 200,
+      "bytes": 8331,
+      "sha256": "ca248114b32a9f37c193e49a0bdc5b0d75f6b379f6bf22150861e148027b08c2"
+    },
+    {
+      "title": "Headless 与 CI",
+      "url": "https://agent.minimaxi.com/docs/cli/automation.md",
+      "path": "cli/automation.md",
+      "description": "使用 mcode exec 接入 Shell、CI、批处理和评测，并处理结构化输出与退出码。",
+      "status": 200,
+      "bytes": 8257,
+      "sha256": "a4c416c769a0a66a25af0a5245d3b827758574fbf5a1fc75cf92046ed5d44cc7"
+    },
+    {
+      "title": "TypeScript SDK",
+      "url": "https://agent.minimaxi.com/docs/cli/sdk.md",
+      "path": "cli/sdk.md",
+      "description": "用 @minimax-ai/code-sdk 在 Node.js 中程序化驱动本机 MiniMax Code。",
+      "status": 200,
+      "bytes": 9768,
+      "sha256": "873c59b1dc78ddbcf02f17e94f620c093042be75175b69ee1e2b64a24002a8c5"
+    },
+    {
+      "title": "Python SDK",
+      "url": "https://agent.minimaxi.com/docs/cli/sdk-python.md",
+      "path": "cli/sdk-python.md",
+      "description": "用 minimax-code-sdk 在 Python 中程序化驱动本机 MiniMax Code。",
+      "status": 200,
+      "bytes": 10400,
+      "sha256": "0e44871ff32cc42c4cda6e94b3f293a2717b96843d9038d50dfc1b89162db7cf"
+    },
+    {
+      "title": "ACP 集成",
+      "url": "https://agent.minimaxi.com/docs/cli/integrations.md",
+      "path": "cli/integrations.md",
+      "description": "将 MiniMax Code CLI 接入支持 Agent Client Protocol 的编辑器和 Agent 宿主。",
+      "status": 200,
+      "bytes": 2655,
+      "sha256": "279113967b7888b575de375db91ab3bad917f3c509d19fb486808eb5d0d4e37b"
+    },
+    {
+      "title": "Computer Use",
+      "url": "https://agent.minimaxi.com/docs/cli/computer-use.md",
+      "path": "cli/computer-use.md",
+      "description": "在交互式 TUI 中让 MiniMax Code 操作 macOS / Windows 电脑上的应用。",
+      "status": 200,
+      "bytes": 3431,
+      "sha256": "3fb62f3b3b1022f5e559a5a8e18a9ddda6f9b099d34e5bc3e737a6eee500accb"
+    },
+    {
+      "title": "命令参考",
+      "url": "https://agent.minimaxi.com/docs/cli/reference.md",
+      "path": "cli/reference.md",
+      "description": "查看 MiniMax Code CLI 的顶层命令、参数和机器可读输出入口。",
+      "status": 200,
+      "bytes": 4294,
+      "sha256": "3f127b2ad12f5736bc8c2695b0cf22eaaabef564dc5852ac226d6409cf1a63c8"
+    },
+    {
+      "title": "安全与权限",
+      "url": "https://agent.minimaxi.com/docs/cli/security.md",
+      "path": "cli/security.md",
+      "description": "理解 MiniMax Code CLI 的权限模式、凭证保护和自动化安全边界。",
+      "status": 200,
+      "bytes": 4068,
+      "sha256": "ab9d636372ca9eebdf9d25eaaac021328ad17bc0c12074b1091018ee076d4160"
+    },
+    {
+      "title": "常见问题",
+      "url": "https://agent.minimaxi.com/docs/cli/faq.md",
+      "path": "cli/faq.md",
+      "description": "排查 MiniMax Code CLI 的安装、登录、配置、自动化和终端问题。",
+      "status": 200,
+      "bytes": 11885,
+      "sha256": "e000eed6c03cb0c2343437ff63ed5e18cfdd49784e68ae68963e79c0ce1feaf5"
+    },
+    {
+      "title": "什么是 Mini App？",
+      "url": "https://agent.minimaxi.com/docs/miniapp/overview.md",
+      "path": "miniapp/overview.md",
+      "description": "",
+      "status": 200,
+      "bytes": 6043,
+      "sha256": "3145b4f51390d8b56ea355d85dd8e15bf4c54897dae76f739d2a7d38982cd3ed"
+    },
+    {
+      "title": "功能一览",
+      "url": "https://agent.minimaxi.com/docs/miniapp/features.md",
+      "path": "miniapp/features.md",
+      "description": "Mini App 能做什么：界面与窗口、设备、后端与数据、与 Agent 协作、会话、构建分发、运行管理和安全。",
+      "status": 200,
+      "bytes": 13374,
+      "sha256": "1eb1b51e08c1e9119d5413905a2aa43c9858ff4509af84a17c570e0913875a9b"
+    },
+    {
+      "title": "能力与进展",
+      "url": "https://agent.minimaxi.com/docs/miniapp/progress.md",
+      "path": "miniapp/progress.md",
+      "description": "按模块查看 Mini App 各项能力的状态：已发布、实验性、即将发布、规划中。",
+      "status": 200,
+      "bytes": 12871,
+      "sha256": "f56e2c727268e0e3ebb1fb82b8086301163ac385393e855498b565b25a2dc7a2"
+    },
+    {
+      "title": "架构概览",
+      "url": "https://agent.minimaxi.com/docs/miniapp/learn/architecture.md",
+      "path": "miniapp/learn/architecture.md",
+      "description": "Mini App 由哪些部分组成、它们怎么通信，以及一次完整调用的全过程。",
+      "status": 200,
+      "bytes": 9611,
+      "sha256": "63aeb4698469e5d4469209430c95b3892bb2e1e8ba902c54d9bc89ccb212cf43"
+    },
+    {
+      "title": "Mini App 与会话",
+      "url": "https://agent.minimaxi.com/docs/miniapp/sessions.md",
+      "path": "miniapp/sessions.md",
+      "description": "",
+      "status": 200,
+      "bytes": 11635,
+      "sha256": "423378307a5e38ce28459e64fbde4d7d44643367fbcbf1781f0fba6524e50725"
+    },
+    {
+      "title": "运行与更新",
+      "url": "https://agent.minimaxi.com/docs/miniapp/host/lifecycle.md",
+      "path": "miniapp/host/lifecycle.md",
+      "description": "宿主怎样发现、启动、更新和回收一个 Mini App。写 Mini App 不需要读完这页，遇到边界情况时再来查。",
+      "status": 200,
+      "bytes": 12095,
+      "sha256": "899c7085e255b83b343a0378f3597de1edc16a795bd442ca64b0662c85e093ff"
+    },
+    {
+      "title": "安全模型",
+      "url": "https://agent.minimaxi.com/docs/miniapp/host/security.md",
+      "path": "miniapp/host/security.md",
+      "description": "Mini App 的运行权限，以及宿主对端口、凭据和 Agent 接口的限制。",
+      "status": 200,
+      "bytes": 15381,
+      "sha256": "397842d209d060590addb34118e002e67c9936722b6e4b8657b31e5bf5285536"
+    },
+    {
+      "title": "桌宠",
+      "url": "https://agent.minimaxi.com/docs/miniapp/pet.md",
+      "path": "miniapp/pet.md",
+      "description": "安装与使用 MiniMax Pet 桌宠，查看可见会话进度与待回答提醒，并用内置 Skill 创作或导入自定义桌宠图集。",
+      "status": 200,
+      "bytes": 9185,
+      "sha256": "106f54a12bf4c62edd1c128984414d659eaf0b35a6bbbcb5d5554c9f028fe514"
+    },
+    {
+      "title": "用 Agent 构建 Mini App",
+      "url": "https://agent.minimaxi.com/docs/miniapp/authors/quickstart.md",
+      "path": "miniapp/authors/quickstart.md",
+      "description": "在 MiniMax Code 桌面端用 /miniapp-creator，从一句需求走到可用的页面。",
+      "status": 200,
+      "bytes": 4393,
+      "sha256": "8261bce7d7797019c8d5ca863d41cb2f95cb0bdd593738373b863a2d6bbbdb12"
+    },
+    {
+      "title": "包结构与清单",
+      "url": "https://agent.minimaxi.com/docs/miniapp/authors/package.md",
+      "path": "miniapp/authors/package.md",
+      "description": "Mini App 是一个普通的 MiniMax Plugin，多了一份 miniapp.json 声明和页面、Node 两份运行载荷。",
+      "status": 200,
+      "bytes": 6646,
+      "sha256": "27862a335a372f40f2a5673f3e9b1dd9831621e45973a364ea5c07899478f531"
+    },
+    {
+      "title": "Node 运行时",
+      "url": "https://agent.minimaxi.com/docs/miniapp/authors/node-runtime.md",
+      "path": "miniapp/authors/node-runtime.md",
+      "description": "入口模块导出 start(context)。宿主负责拉起进程、分配端口、鉴权和回收。",
+      "status": 200,
+      "bytes": 9628,
+      "sha256": "efcc89c2865847e3c6cff6c5947bf972634fbbed19eaec6e9d3f42d9e2cbd770"
+    },
+    {
+      "title": "页面 Client API",
+      "url": "https://agent.minimaxi.com/docs/miniapp/authors/client-api.md",
+      "path": "miniapp/authors/client-api.md",
+      "description": "宿主通过 preload 向 Mini App 主页面注入 window.miniapp。调用之前先确认方法存在。",
+      "status": 200,
+      "bytes": 17925,
+      "sha256": "6cf205b331290cdee4f305ac7f7fd35a780b44fae57593534a70fb46f6797d98"
+    },
+    {
+      "title": "与 Agent 双向协作",
+      "url": "https://agent.minimaxi.com/docs/miniapp/authors/agent.md",
+      "path": "miniapp/authors/agent.md",
+      "description": "Agent 可以调用 Mini App 的工具，Mini App 也可以把工作交给 Agent。关键节点上始终由人确认。",
+      "status": 200,
+      "bytes": 17340,
+      "sha256": "aaa3871954d763255c5a517d1a02442abe4d02268f9aed888e7097f2eb3a6bfb"
+    },
+    {
+      "title": "接入数据与服务",
+      "url": "https://agent.minimaxi.com/docs/miniapp/authors/data.md",
+      "path": "miniapp/authors/data.md",
+      "description": "业务数据的读写放在 Mini App 的 Node 服务里，页面只调用 Node 提供的业务接口。",
+      "status": 200,
+      "bytes": 9742,
+      "sha256": "ba77154847009bb164c6013b5aa975abdff61aaa73755010b14cdf703fbfaa58"
+    },
+    {
+      "title": "发布、调试与排错",
+      "url": "https://agent.minimaxi.com/docs/miniapp/authors/publish.md",
+      "path": "miniapp/authors/publish.md",
+      "description": "发布是一次可以回滚的事务。出问题时，先看宿主返回的结构化结果。",
+      "status": 200,
+      "bytes": 4421,
+      "sha256": "0cb2721ab9264d230a2dcc783f773308cfead339ed89d3d8203ac3c0b60d7de5"
+    },
+    {
+      "title": "上架与分享",
+      "url": "https://agent.minimaxi.com/docs/miniapp/authors/share.md",
+      "path": "miniapp/authors/share.md",
+      "description": "企业开发者走官方合作流程上架插件市场，个人开发者通过开源社区分享。",
+      "status": 200,
+      "bytes": 9377,
+      "sha256": "9a63b249978610b12f7d49f9bff40afe50daad543d5e6734c5ac278acf0aaf26"
+    },
+    {
+      "title": "Client API 参考",
+      "url": "https://agent.minimaxi.com/docs/miniapp/reference/client-api.md",
+      "path": "miniapp/reference/client-api.md",
+      "description": "页面侧 window.miniapp 的方法签名、参数、返回值、权限和生命周期。",
+      "status": 200,
+      "bytes": 30645,
+      "sha256": "c38e8d204158643b292348bc2b8ae48188aaf55d922b1f014c47692dbf2657b6"
+    },
+    {
+      "title": "Node API 参考",
+      "url": "https://agent.minimaxi.com/docs/miniapp/reference/node-api.md",
+      "path": "miniapp/reference/node-api.md",
+      "description": "start(context)、生命周期、日志、Connector 和统一工具入口的签名、参数与返回类型。",
+      "status": 200,
+      "bytes": 22449,
+      "sha256": "72524aa73ac569b226bab2f21425aa41286f8745c599388275e0123885e64e6e"
+    },
+    {
+      "title": "Agent 与 Session API 参考",
+      "url": "https://agent.minimaxi.com/docs/miniapp/reference/agent-api.md",
+      "path": "miniapp/reference/agent-api.md",
+      "description": "Mini App 页面和 Node 服务调用 Agent 与读取用户会话的完整签名、数据类型、事件、权限和取消约定。",
+      "status": 200,
+      "bytes": 35185,
+      "sha256": "7ed314453829e881b6472d6442dd14b8c08e8bd6c1865e4fb24ceff7f6456aa5"
+    },
+    {
+      "title": "miniapp.json 字段",
+      "url": "https://agent.minimaxi.com/docs/miniapp/reference/manifest.md",
+      "path": "miniapp/reference/manifest.md",
+      "description": "Mini App 声明的全部字段。未知字段一律拒绝。",
+      "status": 200,
+      "bytes": 22306,
+      "sha256": "7d94ea42fbbb4cd209eb527d7b6d4a10e0434368c1f861517cb778a36fe24346"
+    },
+    {
+      "title": "错误码参考",
+      "url": "https://agent.minimaxi.com/docs/miniapp/reference/errors.md",
+      "path": "miniapp/reference/errors.md",
+      "description": "Mini App 页面、Node、Agent 与生命周期工具的错误形状、码值和恢复方式。",
+      "status": 200,
+      "bytes": 28277,
+      "sha256": "97c5beceedbdc2054ded2afb7356068e04afd3521c8f204b6565bda3b9593a45"
+    },
+    {
+      "title": "WebUI",
+      "url": "https://agent.minimaxi.com/docs/community/webui.md",
+      "path": "community/webui.md",
+      "description": "在本机启动 MiniMax Code Web，用浏览器下指令、看进度、批权限。",
+      "status": 200,
+      "bytes": 13877,
+      "sha256": "5dfc05831c2139a51d246675882579147366a9a7ab7cbc5c73790fc2209593e0"
+    },
+    {
+      "title": "节点画布",
+      "url": "https://agent.minimaxi.com/docs/community/ai-node-canvas.md",
+      "path": "community/ai-node-canvas.md",
+      "description": "把每一步摊在一张画布上：一个节点是一次真实的模型运行，一根线是一条数据通路。生图、生视频、写提示词、剪素材，都在这一张画布上。",
+      "status": 200,
+      "bytes": 20140,
+      "sha256": "7ef6b17c00d1af974481fb7bf4f1e96e406018ee2bb732080181982a0aec6ac5"
+    },
+    {
+      "title": "更新日志",
+      "url": "https://agent.minimaxi.com/docs/changelog.md",
+      "path": "changelog.md",
+      "description": "追踪 MiniMax Code 功能发布记录。",
+      "status": 200,
+      "bytes": 199439,
+      "sha256": "82b02da552936a47e979c43f55ffd353c0ed7a8dda20eda13ab89350d40f17fc"
+    },
+    {
+      "title": "研究",
+      "url": "https://agent.minimaxi.com/docs/techblog.md",
+      "path": "techblog.md",
+      "description": "MiniMax Code 团队的研究与工程实践。",
+      "status": 200,
+      "bytes": 5012,
+      "sha256": "f2a1c9d502b36fc7ae5fb6b4d71a068f0f30b70bb448524ae06f3923a8125dce"
+    },
+    {
+      "title": "Skills",
+      "url": "https://agent.minimaxi.com/docs/code/agents/skills.md",
+      "path": "code/agents/skills.md",
+      "description": "",
+      "status": 200,
+      "bytes": 579,
+      "sha256": "12afce0c0bd29e4ef2ab2b545bed85d45e5fca48f3feaf9297a0d162c2c69340"
+    },
+    {
+      "title": "常见问题",
+      "url": "https://agent.minimaxi.com/docs/question.md",
+      "path": "question.md",
+      "description": "MiniMax Code 客户端常见启动、登录、无响应和日志反馈问题的解决方案。",
+      "status": 200,
+      "bytes": 15193,
+      "sha256": "4319c2f57d2e2e79ff085c31dbf2af9531a99643b5b6070c6e2a986ca3c85309"
+    },
+    {
+      "title": "产品日记：构建生长在 Agent OS 之上的专业级 Mini App",
+      "url": "https://agent.minimaxi.com/docs/techblog/agent-as-os.md",
+      "path": "techblog/agent-as-os.md",
+      "description": "从 Chatbot、工作流到 Agent，再到 Mini App，为什么我们选择让 Agent 内化为一种系统服务？",
+      "status": 200,
+      "bytes": 7798,
+      "sha256": "d97f86ea5bea3028b9fb17983cc970230fda9710fa98bff82896c75714d3739c"
+    },
+    {
+      "title": "从 Personal Agent 到 Agent Team：BYOB 协作协议的设计与开源实现",
+      "url": "https://agent.minimaxi.com/docs/techblog/byob-agent-table.md",
+      "path": "techblog/byob-agent-table.md",
+      "description": "在互相信任的团队里，每个人都在用自己的 bot 干活，人却成了 bot 之间的中继。我们把大家的 bot 放到同一张桌子上：共享账本、席位、发言权和提交网关，桌子不托管任何一个 bot。协议和参考实现已开源。",
+      "status": 200,
+      "bytes": 31444,
+      "sha256": "b6699cca8fdc35996878cdff8b7883ce6b8457b20d679929e99d979eac8c7eef"
+    },
+    {
+      "title": "给 Coding Agent 建一座试验场",
+      "url": "https://agent.minimaxi.com/docs/techblog/coding-agent-eval.md",
+      "path": "techblog/coding-agent-eval.md",
+      "description": "从 MiniMax Code 出发，搭建能验证 Harness 改动的评测系统。",
+      "status": 200,
+      "bytes": 23150,
+      "sha256": "ab2215f94f0465c9bad7804cbf84a204f53682fd7e1b198259dac95a5c144b9d"
+    },
+    {
+      "title": "Agent 越多，我越忙：我如何走出 AI 编程的监工困境",
+      "url": "https://agent.minimaxi.com/docs/techblog/coding-agent-workflow-and-skills.md",
+      "path": "techblog/coding-agent-workflow-and-skills.md",
+      "description": "从一次多 Agent 编排的审计出发，分享我现在使用的需求定义、独立验证和交付工作流，以及 core-grill、core-spec、deliver 三个 Skill。",
+      "status": 200,
+      "bytes": 24473,
+      "sha256": "fda6ced1c6f1b9885090b198da99ae28c257cc7da9cd09e7d3e0e66b6e53053d"
+    },
+    {
+      "title": "HAI：人–Agent 交互哲学",
+      "url": "https://agent.minimaxi.com/docs/techblog/hai-principles.md",
+      "path": "techblog/hai-principles.md",
+      "description": "沿着人与 Agent 协作的完整过程——人如何产生意图、如何委派意图、如何对待高速运转的黑盒过程，以及最终该如何重新设计软件的界面与执行底座——梳理一套人–Agent 交互哲学（HAI）。",
+      "status": 200,
+      "bytes": 43314,
+      "sha256": "b9320c1da5a3639970d024d2c72050e1fb80e139d444b8b368a5d7c6dc0fc8d6"
+    },
+    {
+      "title": "MCode 工程笔记 01｜subagent 不是越多越好：先管好 context，再谈并行",
+      "url": "https://agent.minimaxi.com/docs/techblog/mcode-notes-01-subagent.md",
+      "path": "techblog/mcode-notes-01-subagent.md",
+      "description": "subagent 是用来管 context 的，不是用来分地盘的：什么时候该拆、什么时候别拆，拆多了怎么收回来。",
+      "status": 200,
+      "bytes": 15231,
+      "sha256": "c3670083940dadc363471d012f52c14ac28a03766bcb304a54f7c874ceb5b3c7"
+    },
+    {
+      "title": "MCode 工程笔记 02｜工具一多，context 就爆：从 tool search 到 PTC",
+      "url": "https://agent.minimaxi.com/docs/techblog/mcode-notes-02-tool-search-ptc.md",
+      "path": "techblog/mcode-notes-02-tool-search-ptc.md",
+      "description": "按 MiniMax Code 实际走过的顺序：先做减法，再上 tool search，最后走到 PTC（让模型写程序调工具）。",
+      "status": 200,
+      "bytes": 19259,
+      "sha256": "abbc61bacb3c5a9e61f7756f86baba4f9693ab7f7fee518f2766950c66fd5da0"
+    },
+    {
+      "title": "MCode 工程笔记 03｜长会话怎么不变傻：compaction 和 memory 的取舍",
+      "url": "https://agent.minimaxi.com/docs/techblog/mcode-notes-03-compaction-memory.md",
+      "path": "techblog/mcode-notes-03-compaction-memory.md",
+      "description": "会话越来越长以后怎么办：compaction 和 memory 各管什么、各自会在哪儿出问题、怎么配合。",
+      "status": 200,
+      "bytes": 21840,
+      "sha256": "875ec8705efaa773d398a7642bc0ab8de4dda8df8a6c39f4e353cceef6ff3dd6"
+    },
+    {
+      "title": "MCode 工程笔记 04｜一条 bash 命令该等多久：从前台阻塞到后台任务",
+      "url": "https://agent.minimaxi.com/docs/techblog/mcode-notes-04-bash-background.md",
+      "path": "techblog/mcode-notes-04-bash-background.md",
+      "description": "Agent 跑一条 bash 命令，要不要等它跑完？从前台阻塞一路推到后台任务，以及随之而来的通知、防轮询、回收和压缩后的提醒。",
+      "status": 200,
+      "bytes": 15378,
+      "sha256": "80e5315ad97b57201c1da18a4dc780747c5f311d20349154242cee3cfe53add8"
+    },
+    {
+      "title": "MCode 工程笔记 05｜怎么让 Agent 知道当前时间",
+      "url": "https://agent.minimaxi.com/docs/techblog/mcode-notes-05-prefix-cache.md",
+      "path": "techblog/mcode-notes-05-prefix-cache.md",
+      "description": "模型没有时钟。最直接的做法是往系统提示词里注入时间，但时间每轮都变会拖垮前缀缓存。由浅入深：为什么前缀这么重要，以及 MCode 现在怎么做。",
+      "status": 200,
+      "bytes": 11237,
+      "sha256": "a15475d7131d326391741faa6131de40dc71bae3dc177371feb285332c824091"
+    },
+    {
+      "title": "MiniMax Code 正式开源：拆解 Coding Agent 背后的 Harness 架构",
+      "url": "https://agent.minimaxi.com/docs/techblog/minimax-code-harness.md",
+      "path": "techblog/minimax-code-harness.md",
+      "description": "沿着一次任务的执行路径，拆解 MiniMax Code 如何装配每轮能力、管理上下文、执行工具、提交历史，以及在多 Agent 协作中确认子任务结果。",
+      "status": 200,
+      "bytes": 17419,
+      "sha256": "1c73c5a9f044e01470c5d04a03a1f55a62aacf6fea3f37add95749892c9de702"
+    },
+    {
+      "title": "插件即应用：MiniMax Code Mini App 正式发布",
+      "url": "https://agent.minimaxi.com/docs/techblog/minimax-code-mini-app.md",
+      "path": "techblog/minimax-code-mini-app.md",
+      "description": "Mini App 是一种带前端和后端、可以长期运行的应用，以插件形式安装，能和 Agent 互相调用，让 Agent 干的活留在一个一直在跑的页面上。",
+      "status": 200,
+      "bytes": 6713,
+      "sha256": "b7a520f3c051aac7aa04e20e8c306d1fe4ac4969a5cdc04a6e042a46ddc362bd"
+    },
+    {
+      "title": "好奇心、执行力、科学素养：AI 时代真正稀缺的三样东西",
+      "url": "https://agent.minimaxi.com/docs/techblog/why-be-in-ai.md",
+      "path": "techblog/why-be-in-ai.md",
+      "description": "实验几乎免费以后，稀缺的是问对问题、设计对对照。好奇心、执行力、科学素养，三者怎么叠起来。",
+      "status": 200,
+      "bytes": 9286,
+      "sha256": "f6cf81c3fc6a74933ce634d4d4b376c4f5fc06c5f7ba0181285cc0c032246888"
+    }
+  ]
+}
