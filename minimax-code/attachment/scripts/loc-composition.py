@@ -12,7 +12,9 @@
   - 第一方：仓库 packages/ 下；vendored：third_party/ 下（pi-mono 与 sandbox-runtime）。
   - src 内：路径含 /src/。其余为非 src（脚本、根 test/、配置等）。
   - 测试：文件名 *.test.* / *.spec.*，或路径段 test / tests / __tests__ / e2e。
-  - 生成：文件名含 generated，或路径含 /generated/ 或 /gen/。
+  - 生成：文件名形如 *.generated.ts(x)，或路径含 /generated/ 或 /gen/。
+    （不能用裸 gen/generated 片段：agent-tools 的 gen-videos.ts 与 harness 的
+    checkpoint-generated.ts 是手写实现，按片段匹配会被误判。）
   - 行数直接对字节流数换行符，不依赖 wc；逐文件累加，不受 xargs 分批影响。
 
 输出分八段：TS 分类、包级明细、文件规模分档、完全相同重复、测试清单、
@@ -35,7 +37,7 @@ SKIP_DIRS = {'node_modules', '.git', 'build', 'dist'}
 TS_EXT = ('.ts', '.tsx')
 TEST_NAME_RE = re.compile(r'\.(?:test|spec)\.[cm]?[jt]sx?$')
 TEST_DIR_RE = re.compile(r'/(?:test|tests|__tests__|e2e)/')
-GEN_RE = re.compile(r'(?:^|[/._-])gen(?:erated)?(?:[/._-]|$)', re.I)
+GEN_RE = re.compile(r'\.generated\.[cm]?[jt]sx?$', re.I)
 CASE_RE = re.compile(r'\b(?:it|test)(?:\.(?:only|skip|each|concurrent))?\s*\(')
 EXPECT_RE = re.compile(r'\bexpect(?:\.soft|\.poll)?\s*\(')
 
