@@ -95,7 +95,7 @@ def md_url(url):
     return url.rstrip('/') + '.md'
 
 
-def load_sitemap():
+def load_sitemap(force=False):
     status, ctype, raw = fetch(SITEMAP_URL)
     if status != 200:
         raise SystemExit(f'sitemap HTTP {status}: {SITEMAP_URL}')
@@ -108,7 +108,7 @@ def load_sitemap():
             continue
         seen.add(loc)
         locs.append(loc)
-    if len(locs) < MIN_LOCS:
+    if len(locs) < MIN_LOCS and not force:
         raise SystemExit(
             f'sitemap 只有 {len(locs)} 条（< {MIN_LOCS}）；疑似站点改版，中止。'
             ' 确认后用 --force 跳过保护'
@@ -142,8 +142,16 @@ def main():
     if os.path.isdir(outdir) and os.listdir(outdir) and not (args.resume or args.force):
         raise SystemExit(f'{outdir} 已存在；换 --date、或显式 --resume/--force')
     os.makedirs(outdir, exist_ok=True)
+    prev = {}
+    prev_manifest = os.path.join(outdir, 'manifest.json')
+    if args.resume and os.path.exists(prev_manifest):
+        try:
+            with open(prev_manifest, encoding='utf-8') as f:
+                prev = {p['url']: p for p in json.load(f).get('pages', [])}
+        except (OSError, json.JSONDecodeError, KeyError):
+            prev = {}
 
-    sitemap_raw, locs = load_sitemap()
+    sitemap_raw, locs = load_sitemap(args.force)
     want = None if args.lang.lower() == 'all' else {x.strip() for x in args.lang.split(',') if x.strip()}
     pages = []
     for url in locs:
@@ -184,7 +192,18 @@ def main():
         nonlocal done
         target = os.path.join(outdir, page['path'])
         if args.resume and os.path.exists(target):
-            return {**page, 'status': 200, 'cached': True}
+            old = prev.get(page['url'])
+            if old and old.get('status') == 200 and old.get('sha256') and old.get('file_sha256'):
+                return {**old, 'cached': True}
+            # 无旧 manifest 时从落盘文件恢复：front matter + 原样正文
+            with open(target, 'rb') as f:
+                stored = f.read()
+            body = stored.split(b'---\n', 2)[2] if stored.startswith(b'---\n') else stored
+            m = re.search(rb'^source_sha256: ([0-9a-f]{64})$', stored, re.M)
+            return {**page, 'status': 200, 'bytes': len(body),
+                    'sha256': m.group(1).decode() if m else None,
+                    'file_sha256': sha256_bytes(stored),
+                    'last_verified': args.date, 'cached': True}
         url = md_url(page['url'])
         try:
             st, ctype, data = fetch(url)
