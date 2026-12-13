@@ -1,0 +1,36 @@
+---
+url: https://opencode.ai/zh/docs/console/
+snapshot_date: 2026-12-14
+fetched_at: 2026-12-14T00:45:02+08:00
+last_verified: 2026-12-14
+source_sha256: fe88119535c7fc6defd5bded6651d4a5992c6999c13102f73f9a30111749cd77
+---
+# 控制台简介
+
+[OpenCode 控制台](https://opencode.ai/console) 是一项可选服务，无论你独自使用 OpenCode 还是与团队协作，它都能带来更多便利。
+
+- [工作区](/zh/docs/console/workspaces)：与你的[团队](/zh/docs/console/members)共享访问权限
+- [推理](/zh/docs/console/models)：同时提供专有模型和开源模型
+- [提供商](/zh/docs/console/providers)：通过控制台网关接入你自己的提供商账号
+- 用量跟踪和[预算](/zh/docs/console/budgets)控制
+- 部署团队范围的策略，控制 OpenCode 的行为
+- [网页搜索](/zh/docs/console/websearch)
+- [Harnesses](/zh/docs/console/harnesses)：在 Claude Code、Codex 和其他 agent 中使用控制台模型
+- [OpenCode Go、Go Plus 和 Go Teams](/zh/docs/console/go)：每月 $10、$40 和每位成员 $20 的订阅，用于访问开源模型
+
+## 快速开始
+
+使用控制台不需要组建团队。每个账号都自带一个 **Personal** 工作区，其中只有你一个成员。
+
+1. 登录 [控制台](https://opencode.ai/console)。
+2. 订阅 [Go](/zh/docs/console/go)、充值[额度](/zh/docs/console/billing#add-credits)，或接入一个[提供商](/zh/docs/console/providers)。
+3. 在 OpenCode 中运行 `/connect` 并选择该工作区。
+4. （可选）[邀请](/zh/docs/console/members#invite-members)你的团队成员。
+
+```text
+/connect
+```
+
+## 策略
+
+Policies 页面中的 Providers 和 Tools 规则会作用于连接到该工作区的所有 OpenCode 客户端。这些规则以[策略](/zh/docs/policies#console)语句下发，优先级高于成员的用户和项目配置，并在大约一分钟内生效。托管偏好设置和系统配置文件仍优先于工作区配置；请参阅[优先级](/zh/docs/policies#precedence)。

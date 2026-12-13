@@ -1,0 +1,546 @@
+{
+  "snapshot_date": "2026-12-14",
+  "source": "https://omp.sh/docs",
+  "index": {
+    "url": "https://omp.sh/llms.txt",
+    "status": 200,
+    "bytes": 5913,
+    "sha256": "389cec45e14b95a94bfa43dbdc47a95a4f1611054d76971098ee753407f0b877",
+    "pages": 59
+  },
+  "fetched_at": "2026-12-14T00:27:15+08:00",
+  "failed": 0,
+  "pages": [
+    {
+      "title": "Overview",
+      "url": "https://omp.sh/docs/index.md",
+      "path": "index.md",
+      "description": "What omp is and where to begin.",
+      "status": 200,
+      "bytes": 6671,
+      "sha256": "26e2ec2ef63b37477362db5c6f820d4292667806a0eb3a1dc2515c7becf1fcaf"
+    },
+    {
+      "title": "Install & update",
+      "url": "https://omp.sh/docs/install.md",
+      "path": "install.md",
+      "description": "Install, update, and uninstall omp.",
+      "status": 200,
+      "bytes": 8778,
+      "sha256": "688818971856cefb1ac733ffc29c1f1e2b0a5e8af32ac116b72c84b0cc5b5ee3"
+    },
+    {
+      "title": "Quickstart",
+      "url": "https://omp.sh/docs/quickstart.md",
+      "path": "quickstart.md",
+      "description": "Sign in, pick a model, and finish a first task.",
+      "status": 200,
+      "bytes": 5498,
+      "sha256": "f194b7045747066404722b2a02b95e2bb7bfcd802f2197b4e680d95b5f7f9ecc"
+    },
+    {
+      "title": "How omp works",
+      "url": "https://omp.sh/docs/how-it-works.md",
+      "path": "how-it-works.md",
+      "description": "Sessions, tools, models, and approvals in one picture.",
+      "status": 200,
+      "bytes": 8019,
+      "sha256": "9ce3917d4b919949b82eb1a7139db428f35338b73655c71a95dedeeb46f53c30"
+    },
+    {
+      "title": "Coming from other agents",
+      "url": "https://omp.sh/docs/coming-from.md",
+      "path": "coming-from.md",
+      "description": "Bring your setup from Claude Code, Codex, OpenCode, or pi.",
+      "status": 200,
+      "bytes": 7360,
+      "sha256": "d02bc2edc5312bd565f807d21d48fa719139cab1678a6a3c9128fe5a4ab24d79"
+    },
+    {
+      "title": "Best practices",
+      "url": "https://omp.sh/docs/best-practices.md",
+      "path": "best-practices.md",
+      "description": "Prompt well and keep omp on track.",
+      "status": 200,
+      "bytes": 6631,
+      "sha256": "8bb0fbcb8ea2bdab6c46e0be120180d0ebab09d8d211ec638e9141a66d2d051a"
+    },
+    {
+      "title": "Using omp",
+      "url": "https://omp.sh/docs/using.md",
+      "path": "using.md",
+      "description": "The prompt, the transcript, and steering a running turn.",
+      "status": 200,
+      "bytes": 14656,
+      "sha256": "69fc0364842db686dec0eda1ed15a6c63d5a52abb65459167f3beccf2d0143d5"
+    },
+    {
+      "title": "Plan mode",
+      "url": "https://omp.sh/docs/plan.md",
+      "path": "plan.md",
+      "description": "Agree on a plan before any code changes.",
+      "status": 200,
+      "bytes": 9909,
+      "sha256": "b1e430cf01a5455ad85b1843c3d2edf3f64b9c6f7790453168014852e002d4ef"
+    },
+    {
+      "title": "Goals & loops",
+      "url": "https://omp.sh/docs/goal.md",
+      "path": "goal.md",
+      "description": "Let omp work toward an objective on its own.",
+      "status": 200,
+      "bytes": 12522,
+      "sha256": "d52e27f1fa2bb14688686b1c7fa11a87b7a6029edbbe09d1a964e6abd1258b03"
+    },
+    {
+      "title": "Tern",
+      "url": "https://omp.sh/docs/tern.md",
+      "path": "tern.md",
+      "description": "A native terminal that gives omp live cards and panes.",
+      "status": 200,
+      "bytes": 7907,
+      "sha256": "8691073153c0be7bf31eeb28e9e27450f0e21253f256624344d7ab266f372302"
+    },
+    {
+      "title": "Voice",
+      "url": "https://omp.sh/docs/voice.md",
+      "path": "voice.md",
+      "description": "Talk to omp and hear it answer.",
+      "status": 200,
+      "bytes": 9117,
+      "sha256": "0628bc8d58fda2911d326c027776820962ad14aa56f66fa8a9c6ab2e100c7b25"
+    },
+    {
+      "title": "Sessions",
+      "url": "https://omp.sh/docs/sessions.md",
+      "path": "sessions.md",
+      "description": "Resume, name, pin, move, share, and clean up sessions.",
+      "status": 200,
+      "bytes": 12104,
+      "sha256": "7e4c312670a4aa9698028d6423191d31443f6bf0e5cee7beca13c82b0f5c3094"
+    },
+    {
+      "title": "Session tree",
+      "url": "https://omp.sh/docs/session-tree.md",
+      "path": "session-tree.md",
+      "description": "Rewind to an earlier turn or fork a new path.",
+      "status": 200,
+      "bytes": 8061,
+      "sha256": "a08c5e460351f318aca6eb8e149bac9ab6b25412bd5e9b27cc25f6f4b27aee1f"
+    },
+    {
+      "title": "Context & compaction",
+      "url": "https://omp.sh/docs/context.md",
+      "path": "context.md",
+      "description": "Keep long sessions sharp as the context fills.",
+      "status": 200,
+      "bytes": 12861,
+      "sha256": "4431d92a362a74209c1752225f159fb47a9c297caa61921d0c31916c54ab70f6"
+    },
+    {
+      "title": "Memory",
+      "url": "https://omp.sh/docs/memory.md",
+      "path": "memory.md",
+      "description": "Let omp remember across sessions.",
+      "status": 200,
+      "bytes": 10603,
+      "sha256": "9ca789b1ff7ffce48aac33ea6f750220a1eb4489e321a333f664fec3fae860a1"
+    },
+    {
+      "title": "Providers",
+      "url": "https://omp.sh/docs/providers.md",
+      "path": "providers.md",
+      "description": "Connect an account or API key.",
+      "status": 200,
+      "bytes": 27955,
+      "sha256": "b94218f210bba2fdae94deeccc0c3f16fc69bd4944f52d9a44b6b9c82010deb7"
+    },
+    {
+      "title": "Models & roles",
+      "url": "https://omp.sh/docs/roles.md",
+      "path": "roles.md",
+      "description": "Pick models, thinking levels, presets, and fallbacks.",
+      "status": 200,
+      "bytes": 13588,
+      "sha256": "5709eef0a6b6c00bc613ca72d8d3de47ed4b803144e61d1f95202fd97ca06b45"
+    },
+    {
+      "title": "Speed, usage & cost",
+      "url": "https://omp.sh/docs/usage.md",
+      "path": "usage.md",
+      "description": "Fast and slow modes, usage limits, and cost.",
+      "status": 200,
+      "bytes": 11840,
+      "sha256": "5b5212bdb7e5cae2f691351787f0475cc8421a0aa51db003c8827c335414c9c5"
+    },
+    {
+      "title": "Custom & local models",
+      "url": "https://omp.sh/docs/custom-models.md",
+      "path": "custom-models.md",
+      "description": "Run local models or any compatible endpoint.",
+      "status": 200,
+      "bytes": 12559,
+      "sha256": "38ab9bf78c00ffa47f1ab4525c1ddfb814171adf9e7af6e091b335676f3f9194"
+    },
+    {
+      "title": "Prewalk",
+      "url": "https://omp.sh/docs/prewalk.md",
+      "path": "prewalk.md",
+      "description": "Plan with a strong model, build with a fast one.",
+      "status": 200,
+      "bytes": 9298,
+      "sha256": "a356ba108d8babf0eea0ba2480bf5c7f83de911a563e165c16bdeb1d863cde42"
+    },
+    {
+      "title": "Files & shell",
+      "url": "https://omp.sh/docs/files.md",
+      "path": "files.md",
+      "description": "Read, search, and run commands in your project.",
+      "status": 200,
+      "bytes": 11218,
+      "sha256": "3aef91cebc9be1c5886e362e55138680b49a5fa6fad3cd5e3ce047366d111705"
+    },
+    {
+      "title": "Editing code",
+      "url": "https://omp.sh/docs/editing.md",
+      "path": "editing.md",
+      "description": "How omp changes files, and how to undo it.",
+      "status": 200,
+      "bytes": 9768,
+      "sha256": "983ccbc95d43d3628a8f98581ba6325f135a0ee6ecf2ba04d53c6ad8198d3e5f"
+    },
+    {
+      "title": "Code intelligence & debugging",
+      "url": "https://omp.sh/docs/code-intelligence.md",
+      "path": "code-intelligence.md",
+      "description": "Language servers and debuggers for safer changes.",
+      "status": 200,
+      "bytes": 11533,
+      "sha256": "ddf8f511dfddb024425cf3cd48cb54fb0de9960a5e8a6d41716af109492a8183"
+    },
+    {
+      "title": "Web & browser",
+      "url": "https://omp.sh/docs/web.md",
+      "path": "web.md",
+      "description": "Search the web, read pages, and drive a browser.",
+      "status": 200,
+      "bytes": 14198,
+      "sha256": "d913acbfc1035a67b9690ec370f93c47753a33d52a0c985f924ce9a07b8a9bb2"
+    },
+    {
+      "title": "Desktop control",
+      "url": "https://omp.sh/docs/computer.md",
+      "path": "computer.md",
+      "description": "Let omp operate apps on your desktop.",
+      "status": 200,
+      "bytes": 9838,
+      "sha256": "c406a0ff6f3026f70497d5961a7f0f8ff3d7ed5360ff92d86cb048f86ead833e"
+    },
+    {
+      "title": "Code review",
+      "url": "https://omp.sh/docs/review.md",
+      "path": "review.md",
+      "description": "Review changes, pull requests, and plans.",
+      "status": 200,
+      "bytes": 10175,
+      "sha256": "f3a46ffdf47eadbec1db6ef9a5685208e65baee78aa7ff7dda487a6bea75d4bc"
+    },
+    {
+      "title": "Commits & git",
+      "url": "https://omp.sh/docs/commit.md",
+      "path": "commit.md",
+      "description": "Clean commits, a git view, and worktrees.",
+      "status": 200,
+      "bytes": 10315,
+      "sha256": "a79dd56d22a6f9358d3a8a0f50d912fc1dc3be1422ab43142493beca0789e215"
+    },
+    {
+      "title": "GitHub & GitLab",
+      "url": "https://omp.sh/docs/github.md",
+      "path": "github.md",
+      "description": "Issues, pull requests, and CI from the session.",
+      "status": 200,
+      "bytes": 10964,
+      "sha256": "3e31a1bd28032ae7a5becb622148cdf041dad1e5313e0c3299c28a1dbf024368"
+    },
+    {
+      "title": "Subagents",
+      "url": "https://omp.sh/docs/subagents.md",
+      "path": "subagents.md",
+      "description": "Delegate work to parallel agents and background jobs.",
+      "status": 200,
+      "bytes": 14599,
+      "sha256": "0e215aa88a1e011533735ea5d03229e4c8b5ca64f43dc396deb98226137c1aa8"
+    },
+    {
+      "title": "Advisor",
+      "url": "https://omp.sh/docs/advisor.md",
+      "path": "advisor.md",
+      "description": "Add a second model that reviews as you go.",
+      "status": 200,
+      "bytes": 9702,
+      "sha256": "ed3c3f21074da87f360a058c4eb0849a5e7ce3e2dde61ed649c27ee87afaf66a"
+    },
+    {
+      "title": "Vibe mode",
+      "url": "https://omp.sh/docs/vibe.md",
+      "path": "vibe.md",
+      "description": "Direct a team of persistent workers.",
+      "status": 200,
+      "bytes": 7634,
+      "sha256": "f8f6aa29dc8fe810288a58857879e2deed88280e65a319770b34930ecc0278d6"
+    },
+    {
+      "title": "Collab & streaming",
+      "url": "https://omp.sh/docs/collab.md",
+      "path": "collab.md",
+      "description": "Share a live session with teammates or viewers.",
+      "status": 200,
+      "bytes": 10292,
+      "sha256": "fc376b38d1c79b49c6eb8997f1bd9b3f90457a2992db9ce3cf37bb4db2f36901"
+    },
+    {
+      "title": "Tool approvals",
+      "url": "https://omp.sh/docs/approvals.md",
+      "path": "approvals.md",
+      "description": "Choose what runs on its own and what asks first.",
+      "status": 200,
+      "bytes": 14168,
+      "sha256": "ef2602f29d576a1bb1d8c231b792b25d134f60a196b936ae2d89f35324641c36"
+    },
+    {
+      "title": "What leaves your machine",
+      "url": "https://omp.sh/docs/privacy.md",
+      "path": "privacy.md",
+      "description": "Where your code, prompts, and credentials go.",
+      "status": 200,
+      "bytes": 10291,
+      "sha256": "b7b2c560dc474ee37433efe740f366f687ad1e5bd2e106361c4709bfc35ab019"
+    },
+    {
+      "title": "Credentials & secrets",
+      "url": "https://omp.sh/docs/secrets.md",
+      "path": "secrets.md",
+      "description": "How sign-ins and keys are stored and shared.",
+      "status": 200,
+      "bytes": 12154,
+      "sha256": "e6d1649cf32c8b7bfed27ae9f241afcd296cea32ac31c3b7b9360016dee09620"
+    },
+    {
+      "title": "Security scans",
+      "url": "https://omp.sh/docs/security.md",
+      "path": "security.md",
+      "description": "Find vulnerabilities with a dedicated review.",
+      "status": 200,
+      "bytes": 9994,
+      "sha256": "ca592d9dbebef9e820bc214f115bf027da3504452ebed8f964c0eb522289cd5f"
+    },
+    {
+      "title": "Settings",
+      "url": "https://omp.sh/docs/settings.md",
+      "path": "settings.md",
+      "description": "Where settings live and how to change them.",
+      "status": 200,
+      "bytes": 12843,
+      "sha256": "610fb76f03866762c61250a63b1c4b664808436f1f98053ceff25903c655e41d"
+    },
+    {
+      "title": "Ways to extend omp",
+      "url": "https://omp.sh/docs/extend.md",
+      "path": "extend.md",
+      "description": "Pick the right customization for the job.",
+      "status": 200,
+      "bytes": 7775,
+      "sha256": "3243ea09d2d9fb72653eb8b550157798267584316c5f53adc138a5baa486215e"
+    },
+    {
+      "title": "Context files",
+      "url": "https://omp.sh/docs/context-files.md",
+      "path": "context-files.md",
+      "description": "Give omp standing project instructions.",
+      "status": 200,
+      "bytes": 9160,
+      "sha256": "b2f6ea524a854315ddbb2e385cc85865de9911c76d79fa672b9fa109db2ce12a"
+    },
+    {
+      "title": "Skills",
+      "url": "https://omp.sh/docs/skills.md",
+      "path": "skills.md",
+      "description": "Reusable playbooks omp loads when needed.",
+      "status": 200,
+      "bytes": 10066,
+      "sha256": "d0ff5c7ef0112d55c7dc6a23edbaa88fed1177c4854ba0a3a14b13aef7e151ac"
+    },
+    {
+      "title": "Prompt templates & keywords",
+      "url": "https://omp.sh/docs/prompt-templates.md",
+      "path": "prompt-templates.md",
+      "description": "Turn prompts into commands and one-word modes.",
+      "status": 200,
+      "bytes": 10465,
+      "sha256": "c9fcac9bf0c29230806d1af3a58a9f458f498ba198fae87fcdeaf705a63fa2cc"
+    },
+    {
+      "title": "Stream rules",
+      "url": "https://omp.sh/docs/ttsr.md",
+      "path": "ttsr.md",
+      "description": "Correct the model the moment it goes off track.",
+      "status": 200,
+      "bytes": 13296,
+      "sha256": "89209a8f29f536a3565d9aaead2dab8d7fec054c0da9905871ae6f0b1dd58418"
+    },
+    {
+      "title": "MCP servers",
+      "url": "https://omp.sh/docs/mcp.md",
+      "path": "mcp.md",
+      "description": "Connect external tools over MCP.",
+      "status": 200,
+      "bytes": 13426,
+      "sha256": "239beb5a4aa1029f906fb487949bce415ee5ca7e979c9589a6cf7e95b7a58747"
+    },
+    {
+      "title": "Plugins & marketplaces",
+      "url": "https://omp.sh/docs/plugins.md",
+      "path": "plugins.md",
+      "description": "Install and manage packaged extensions.",
+      "status": 200,
+      "bytes": 9210,
+      "sha256": "b0528289adbdaaf228d3ac7aaece28b7a9645e604ea03c965cd73f0125443ba9"
+    },
+    {
+      "title": "Themes & status line",
+      "url": "https://omp.sh/docs/themes.md",
+      "path": "themes.md",
+      "description": "Change colors, symbols, and the status line.",
+      "status": 200,
+      "bytes": 10622,
+      "sha256": "977902e8ef165a97d72bc1bf4c9127df5e53726fa5d548536719982d87770961"
+    },
+    {
+      "title": "Authoring extensions",
+      "url": "https://omp.sh/docs/extension-authoring.md",
+      "path": "extension-authoring.md",
+      "description": "Write hooks, tools, and commands in TypeScript.",
+      "status": 200,
+      "bytes": 22564,
+      "sha256": "46535b5d6f36a3dd089d63774e7d73db1b94fa57bc679304779d85bf07b84dd6"
+    },
+    {
+      "title": "Authoring subagents",
+      "url": "https://omp.sh/docs/subagent-authoring.md",
+      "path": "subagent-authoring.md",
+      "description": "Define reusable specialist agents.",
+      "status": 200,
+      "bytes": 9779,
+      "sha256": "15bab9d25c19e7e7cb3a191ee94abbfd833de9d9554dbe4af513704393c82070"
+    },
+    {
+      "title": "Authoring MCP servers",
+      "url": "https://omp.sh/docs/mcp-authoring.md",
+      "path": "mcp-authoring.md",
+      "description": "Build an MCP server for omp.",
+      "status": 200,
+      "bytes": 10599,
+      "sha256": "273c66abcd05945bc3cd5cd95184836f51d9bbf44a377b9d6f47157bd8c621ad"
+    },
+    {
+      "title": "Headless & CI",
+      "url": "https://omp.sh/docs/headless.md",
+      "path": "headless.md",
+      "description": "Run omp in scripts and pipelines.",
+      "status": 200,
+      "bytes": 17636,
+      "sha256": "e41ff83bcdfaf62d1249839311b111e8997674b8015b80a05687b45e3943a71f"
+    },
+    {
+      "title": "SDK",
+      "url": "https://omp.sh/docs/sdk.md",
+      "path": "sdk.md",
+      "description": "Embed omp in a Bun application.",
+      "status": 200,
+      "bytes": 15449,
+      "sha256": "0661bdcdddcc29c302878c6f17de9f03ae70ce495ed207521c9d3701e5c136d5"
+    },
+    {
+      "title": "RPC",
+      "url": "https://omp.sh/docs/rpc.md",
+      "path": "rpc.md",
+      "description": "Drive omp over JSON lines from any language.",
+      "status": 200,
+      "bytes": 29395,
+      "sha256": "b76fc556185910b02220b311eadd04bb90f4273cc8e773491fb496bcbf662501"
+    },
+    {
+      "title": "Editors (ACP)",
+      "url": "https://omp.sh/docs/acp.md",
+      "path": "acp.md",
+      "description": "Use omp from Zed and other ACP editors.",
+      "status": 200,
+      "bytes": 9260,
+      "sha256": "e241360c940d5d8ef8fd000ecf579f73049d68a19223dc9a62cb580a570c0aee"
+    },
+    {
+      "title": "CLI reference",
+      "url": "https://omp.sh/docs/cli.md",
+      "path": "cli.md",
+      "description": "Every command and flag.",
+      "status": 200,
+      "bytes": 20872,
+      "sha256": "a12bedf1e11f33c982aacc95f8c7535b1b262a9335039444288ff672ba9b979e"
+    },
+    {
+      "title": "Slash commands",
+      "url": "https://omp.sh/docs/slash.md",
+      "path": "slash.md",
+      "description": "Every in-session command.",
+      "status": 200,
+      "bytes": 17696,
+      "sha256": "2d8e4478b23810fa997285e1547548f87bbdbbbeedf7d42b04dde57c734926a9"
+    },
+    {
+      "title": "Keybindings",
+      "url": "https://omp.sh/docs/keybindings.md",
+      "path": "keybindings.md",
+      "description": "Default shortcuts and how to change them.",
+      "status": 200,
+      "bytes": 12665,
+      "sha256": "1e121cac0027b443e10b20cb5f52bc6c339cf12aedc115b64311fe2f4212052e"
+    },
+    {
+      "title": "Environment variables",
+      "url": "https://omp.sh/docs/env.md",
+      "path": "env.md",
+      "description": "Variables omp reads, by task.",
+      "status": 200,
+      "bytes": 9553,
+      "sha256": "3800f025d49aa9eeee047cd7780bea221e0e6fc61ddf678385c34fc6a79d01d7"
+    },
+    {
+      "title": "Built-in tools",
+      "url": "https://omp.sh/docs/tools.md",
+      "path": "tools.md",
+      "description": "What each tool does and how to turn it on or off.",
+      "status": 200,
+      "bytes": 9806,
+      "sha256": "545162b4d8095eb2c525f9068a56725e5a04140bf6e60d08ea3be66c04077921"
+    },
+    {
+      "title": "Session format",
+      "url": "https://omp.sh/docs/session-format.md",
+      "path": "session-format.md",
+      "description": "The session file format, for tooling.",
+      "status": 200,
+      "bytes": 20881,
+      "sha256": "9a44a8310ff31b45e95b9349a42307a70a314b3deeaf7589869904fad3f87dcc"
+    },
+    {
+      "title": "Troubleshooting",
+      "url": "https://omp.sh/docs/troubleshooting.md",
+      "path": "troubleshooting.md",
+      "description": "Fix common problems fast.",
+      "status": 200,
+      "bytes": 11954,
+      "sha256": "24ad55ec70a8c9c4b37bc062f821f4ca4f17017bacebf200f9b303331d76126a"
+    }
+  ]
+}

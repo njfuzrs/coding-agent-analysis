@@ -4,9 +4,9 @@
 >
 > **先读 [`00-基线.md`](00-基线.md)**——全部章节的基线、规则、闸门进度与不可得项都登记在那里。跨章引用数字前必须核对其中的截面表。
 >
-> **当前代码基线：`v2.5.1` = `d98c6c18`（2026-12-09 发布），本地 tag `research/2026-12-12`，快照日期 2026-12-12**。研究进度：**1 / 14 章交付（01）**；文档源随快照冻结；线上文档镜像与生态截面均未拉取。
+> **当前代码基线：`dev` = `3facc60187`（2026-12-13），本地 tag `research/2026-12-13`，快照日期 2026-12-13**。研究进度：**1 / 14 章交付（01，已按新快照重测）**；文档源随快照冻结；线上文档只做 2026-12-13 抽样，镜像与生态截面均未落盘。
 >
-> 仓库默认分支是 `dev`，不是 `main`；快照时 `dev` 已比 `v2.5.1` 多 343 个提交。历史含 V1 → V2 换代，切分与统计口径在 01 / 02 章判定，本目录不先下结论。
+> 仓库默认分支是 `dev`，不是 `main`；快照比最后的 release `v2.5.1` 多 **454** 个 first-parent 提交（原始区间 5,397，其中 4,943 个来自 `opencode-rune` 历史导入）。快照是未发布 `dev` 头：npm/GitHub release 仍是 `2.5.1`，桌面 release 仍是 Electron，Rune 桌面只有 dev 构建。历史含 V1 → V2 换代，且 V2 内部桌面从 Electron/SolidJS 重写为 Rust/Rune；切分与统计口径在 01 / 02 章判定，本目录不先下结论。
 
 ---
 
@@ -33,11 +33,11 @@ open-code/
 
 ## 章节状态
 
-大纲共 **14 章**，一章一文件；章号与 [大纲章节索引](../_outline/README.md#章节索引) 一一对应。当前全部未开始：
+大纲共 **14 章**，一章一文件；章号与 [大纲章节索引](../_outline/README.md#章节索引) 一一对应。当前 01 已交付，其余未开始：
 
 | 章 | 状态 | 详见 |
 |---|---|---|
-| 01 整体概况 | 已覆盖 6/6 节；闸门 5/5 | [01-整体概况.md](01-整体概况.md) |
+| 01 整体概况 | 已覆盖 6/6 节；闸门 5/5；按 `3facc60187` 重测 | [01-整体概况.md](01-整体概况.md) |
 | 02 代码仓库分析 | 未开始 | — |
 | 03 代码规模分析 | 未开始 | — |
 | 04 本地开发与运行 | 未开始 | — |
@@ -60,11 +60,11 @@ open-code/
 
 1. **01 整体概况**：先盘交付形态（终端 / 桌面 / Web / IDE / SDK / 移动端）与公开边界，确定 V1/V2 取证范围。
 2. **02 代码仓库分析**：默认分支 `dev`、按包发布的多套 tag、V1→V2 历史分层；**先定义生态截面口径，再拉取落盘**（issue + PR 约 7 万个编号，不能先抓后定）。
-3. **03 代码规模分析**：TS / Rust 双栈分别统计，`packages/app`、`packages/desktop`、`services/site` 与 `packages/*` 分层，避免把前端与 harness 混算。
-4. **04 本地开发与运行**：Bun 1.4.4、turbo、`postinstall` 原生 pty；构建 / 启动 / 测试抽样实测。
+3. **03 代码规模分析**：TS / Rust 双栈分别统计，`packages/desktop`（4,354 个文件、独立 Cargo workspace）、`packages/ai-rs`、`packages/cli-rs`、`services/site` 与 TS `packages/*` 分层，避免把 Rust 与前端/harness 混算。
+4. **04 本地开发与运行**：Bun 1.4.4、turbo、`postinstall` 原生 pty；desktop 需 `cd packages/desktop && cargo run -p opencode-desktop`，CLI 构建需预构建 Rune Web bundle；构建 / 启动 / 测试抽样实测。
 5. 上述四章落盘后再进 05–14（核心机制）。
 
-> 文档不必先抓：**V2 文档源就在仓内**（`services/site/src/docs/content/`），引用写 `路径@d98c6c18` 即可；线上镜像只服务 01 §6 的部署偏差抽样。
+> 文档不必先抓：**V2 文档源就在仓内**（`services/site/src/docs/content/`），引用写 `路径@3facc60187` 即可；线上镜像只服务 01 §6 的部署偏差抽样。
 
 ---
 
@@ -77,8 +77,8 @@ open-code/
 
 ```bash
 python3 attachment/scripts/check-baseline.py
-python3 attachment/scripts/loc-stats.py ~/Code/person/github/opencode-v2.5.1 ts packages
-python3 attachment/scripts/loc-stats.py ~/Code/person/github/opencode-v2.5.1 rs packages
+python3 attachment/scripts/loc-stats.py ~/Code/person/github/opencode-2026-12-13 ts packages
+python3 attachment/scripts/loc-stats.py ~/Code/person/github/opencode-2026-12-13 rs packages
 ```
 
 `module-complexity.py` 尚未引入：kimi-code 版本是 TS 口径且测试归属写死了 kimi 包名，需 03 章改造后再登记。
@@ -87,8 +87,8 @@ python3 attachment/scripts/loc-stats.py ~/Code/person/github/opencode-v2.5.1 rs 
 
 ## 外部材料
 
-- **文档源在仓内**：V2 当前文档 `services/site/src/docs/content/`（英文 75 页 + 17 语言 × 73 页），V1 历史文档 `services/site/src/docs/v1/content/`（594 页）；随代码快照冻结，引用写 `@d98c6c18`。
-- **线上文档镜像**：尚未抓取。首次抓取时落到 `attachment/upstream-docs/<YYYY-MM-DD>/`，按日期分目录、只读、不手改；只用于 01 §6 的部署滞后与偏差抽样。
+- **文档源在仓内**：V2 当前文档 `services/site/src/docs/content/`（英文 80 页 + 17 语言 × 76 页 = 1,372 个 mdx），V1 历史文档 `services/site/src/docs/v1/content/`（594 页）；随代码快照冻结，引用写 `@3facc60187`。
+- **线上文档抽样**：2026-12-13 sitemap 77 条 vs 快照 80 页；未落盘为镜像。首次抓取时落到 `attachment/upstream-docs/<YYYY-MM-DD>/`，按日期分目录、只读、不手改；只用于 01 §6 的部署滞后与偏差抽样。
 - **GitHub 生态截面**：尚未拉取。落到 `attachment/github-metrics/<YYYY-MM-DD>/`，口径在 02 章定义一次。
 
 ---

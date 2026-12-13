@@ -19,12 +19,15 @@
   - 行数：wc -l 语义，只数换行符；不区分代码/注释/空行。
   - TS L1：packages/*/src 下 .ts/.tsx；browser-relay 的 extension/ 为旁路，另计。
   - TS 生成代码：文件名含 .generated. 或文件头 256 字节含 @generated。
-  - Rust 自研：crates/*/src 去掉 shell/src/bash、builtins、vendor。
+  - Rust 源行：crates/*/src 去掉 shell/src/bash、builtins、vendor；含内联测试。
+  - Rust 实现净行：Rust 源行扣除 #[cfg(test)] 内联测试块。
   - Rust 内嵌：shell/src/bash、builtins。
   - Rust vendor：crates/vendor/**（含 bindings 与 src）。
   - 测试：TS 按 *.test.ts(x)/*.spec.ts(x)；Rust 集成测试在 crates/*/tests，内联测试
     按 #[cfg(test)] 后的 mod 块精确计（不是「到文件末尾」的上界）。
-  - 提交数：git rev-list --count --since=2026-09-12 --until=2026-12-12。
+  - 测试比：同时给源行毛比与扣除 Rust 内联测试后的实现净比。
+  - 提交数：git log --since=2026-09-12 --until=2026-12-12 --name-only，按文件变更计；
+    依赖执行时区。
 
 本脚本只服务 oh-my-pi 对象；跨对象调用会得到错误的通过/失败结论。
 """
@@ -215,6 +218,7 @@ def main():
     crates = []
     r_first = r_bash = r_builtins = r_vendor = r_tests = r_benches = r_examples = 0
     r_inline_first = r_inline_embedded = 0
+    r_tests_files = r_inline_files_first = r_inline_files_embedded = r_cfg_attr_files = 0
     for crate in sorted(os.listdir('crates')):
         base = os.path.join('crates', crate)
         if not os.path.isdir(base):
@@ -234,14 +238,21 @@ def main():
                     c['bash'] += n
                 else:
                     c['first'] += n
-                block = inline_test_block(open(p, encoding='utf-8', errors='ignore').read())
+                text = open(p, encoding='utf-8', errors='ignore').read()
+                if '#[cfg(test)]' in text:
+                    c['cfg_attr_files'] += 1
+                block = inline_test_block(text)
                 if block:
+                    c['inline_files'] += 1
                     if crate in ('builtins', 'vendor') or (crate == 'shell' and '/src/bash/' in p):
                         c['inline_embedded'] += block
+                        c['inline_files_embedded'] += 1
                     else:
                         c['inline_first'] += block
+                        c['inline_files_first'] += 1
             elif '/tests/' in p:
                 c['tests'] += n
+                c['tests_files'] += 1
             elif '/benches/' in p:
                 c['benches'] += n
             elif '/examples/' in p:
@@ -257,6 +268,10 @@ def main():
         r_examples += c['examples']
         r_inline_first += c['inline_first']
         r_inline_embedded += c['inline_embedded']
+        r_tests_files += c['tests_files']
+        r_inline_files_first += c['inline_files_first']
+        r_inline_files_embedded += c['inline_files_embedded']
+        r_cfg_attr_files += c['cfg_attr_files']
         if args.commits:
             c['commits90'] = pkg_commits.get(base, 0)
         crates.append({'crate': crate, **c})
@@ -284,16 +299,30 @@ def main():
             support_files += 1
     first_tests = r_tests + r_inline_first
     all_tests = named + support + ts_test_in_src + r_tests + r_benches + r_inline_first + r_inline_embedded
+    rust_impl = r_first - r_inline_first
+    self_src = ts_l2 + r_first
+    self_impl = ts_l2 + rust_impl
     out['tests'] = {
         'ts_named': named, 'ts_named_files': named_files,
         'ts_support': support, 'ts_support_files': support_files,
         'ts_in_src': ts_test_in_src,
         'rust_integration': r_tests, 'rust_inline_first': r_inline_first,
         'rust_inline_embedded': r_inline_embedded,
+        'rust_integration_files': r_tests_files,
+        'rust_inline_files_first': r_inline_files_first,
+        'rust_inline_files_embedded': r_inline_files_embedded,
+        'rust_inline_files_total': r_inline_files_first + r_inline_files_embedded,
+        'rust_cfg_attr_files': r_cfg_attr_files,
         'first_party': named + support + ts_test_in_src + first_tests,
         'all': all_tests,
-        # 分母是自有代码：TS L2 + Rust 自研（不含内嵌 bash/builtins/vendor）
-        'ratio_first_party': (named + support + ts_test_in_src + first_tests) / (ts_l2 + r_first),
+        # 分母是自有源行：TS L2 + Rust 源行（含内联测试；不含内嵌 bash/builtins/vendor）
+        'ratio_first_party': (named + support + ts_test_in_src + first_tests) / self_src,
+        # 口径修正：Rust 内联测试在源行档中计入，但在实现净行与测试比中扣除
+        'rust_impl': rust_impl,
+        'self_src': self_src,
+        'self_impl': self_impl,
+        'ratio_first_party_net': (named + support + ts_test_in_src + first_tests) / self_impl,
+        'ratio_rust_net': first_tests / rust_impl,
     }
 
     # ---------- F other languages ----------
@@ -339,7 +368,7 @@ def main():
                    ts_l2 == ts_l1 - ts_test_in_src - ts_gen))
     checks.append(('TS 包分项和 = L1',
                    sum(r.get('src', 0) + r.get('src_test', 0) + r.get('gen', 0) for r in pkgs) == ts_l1))
-    checks.append(('Rust src 总量 = 自研 + bash + builtins + vendor',
+    checks.append(('Rust src 总量 = 源行 + bash + builtins + vendor',
                    out['rust']['src_total'] == r_first + r_bash + r_builtins + r_vendor))
     checks.append(('Rust 全部 = src 总量 + 测试/基准/示例/build.rs',
                    out['rust']['all'] == out['rust']['src_total'] + r_tests + r_benches + r_examples + r_build))
@@ -371,10 +400,18 @@ def main():
     print()
     print('=== E 测试 ===')
     for k in ('ts_named', 'ts_named_files', 'ts_support', 'ts_support_files', 'ts_in_src',
-              'rust_integration', 'rust_inline_first', 'rust_inline_embedded',
+              'rust_integration', 'rust_integration_files',
+              'rust_inline_first', 'rust_inline_files_first',
+              'rust_inline_embedded', 'rust_inline_files_embedded',
+              'rust_inline_files_total', 'rust_cfg_attr_files',
               'first_party', 'all'):
         print(f"  {k:22} {out['tests'][k]:>10,}")
-    print(f"  自有代码测试比（测试行 /（TS L2 + Rust 自研））  {out['tests']['ratio_first_party']*100:.1f}%")
+    print(f"  自有源行测试比（毛；测试行 /（TS L2 + Rust 源行））  {out['tests']['ratio_first_party']*100:.1f}%")
+    print(f"  Rust 实现净行（first - inline_first）        {out['tests']['rust_impl']:>10,}")
+    print(f"  自有源行（TS L2 + Rust 源行）                {out['tests']['self_src']:>10,}")
+    print(f"  自有实现净行（TS L2 + Rust 实现净行）        {out['tests']['self_impl']:>10,}")
+    print(f"  自有实现净行测试比（净口径）                 {out['tests']['ratio_first_party_net']*100:.1f}%")
+    print(f"  Rust 实现净行测试比（净口径）                {out['tests']['ratio_rust_net']*100:.1f}%")
     print()
     print('=== F 其它语言（行）===')
     for k, v in sorted(out['other'].items(), key=lambda kv: -kv[1]):

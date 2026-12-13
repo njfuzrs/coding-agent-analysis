@@ -1,0 +1,104 @@
+---
+url: https://opencode.ai/da/docs/build/sdk/effect/
+snapshot_date: 2026-12-14
+fetched_at: 2026-12-14T00:45:02+08:00
+last_verified: 2026-12-14
+source_sha256: 166c09f0b1bdd7acd183fa2adb724e8d073113fb22dab68c4bc880907d9a04c6
+---
+# Effect SDK
+
+`@opencode/sdk/effect` er det indlejrede SDK skrevet til Effect. Operationerne returnerer typede Effects og Streams. Når det Scope, de hører til, lukkes, frigives routeren, Location-tjenesterne, fibers og pluginregistreringerne.
+
+```sh
+bun add @opencode/sdk effect@4.0.1
+```
+
+## Opret en vært
+
+Opret værten i `Effect.scoped`, og brug derefter de genererede API-grupper eller aliaset `sessions`.
+
+```ts
+import { AbsolutePath, Location, OpenCode } from "@opencode/sdk/effect"
+import { Effect } from "effect"
+
+const program = Effect.scoped(
+  Effect.gen(function* () {
+    const opencode = yield* OpenCode.create()
+    const session = yield* opencode.sessions.create({
+      location: Location.Ref.make({ directory: AbsolutePath.make("/workspace") }),
+    })
+    yield* opencode.sessions.prompt({
+      sessionID: session.id,
+      text: "Review the current changes",
+    })
+    return session
+  }),
+)
+
+const session = await Effect.runPromise(program)
+```
+
+Den indlejrede vært bruger samme skemaværdier, erklærede fejl, indstillinger for anmodningen og Streams som
+`@opencode/client/effect`.
+
+```ts
+const info = yield* opencode.server.info()
+const sessions = yield* opencode.sessions.list()
+```
+
+## Stream hændelser
+
+Streaming-endpoints returnerer Effect-`Stream`-værdier. Start de læsere, der skal køre i baggrunden, som separate fibers i værtens Scope.
+
+```ts
+import { Effect, Stream } from "effect"
+
+yield* opencode.events.subscribe().pipe(
+  Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })),
+  Effect.forkScoped,
+)
+```
+
+## Tilpas
+
+Tilpas din OpenCode-instans ved at registrere Effect-plugins. Brug den indlejrede
+host til at tilpasse agenter, modeller, værktøjer og anden adfærd:
+
+```ts
+import { Plugin } from "@opencode/plugin/effect"
+import { Effect } from "effect"
+
+const plugin = Plugin.define({
+  id: "customize-agent",
+  effect: (ctx) =>
+    Effect.gen(function* () {
+      const agent = ctx.agent
+      yield* agent.transform((agents) => {
+        agents.update("build", (agent) => {
+          agent.description = "Builds features and fixes bugs for our team"
+        })
+      })
+    }),
+})
+
+yield* opencode.plugin(plugin)
+```
+
+Se den [fulde Effect-plugindokumentation](/da/docs/build/plugins/effect) for plugin-
+hooks, transforms, værktøjer og den komplette plugin-kontekst.
+
+## Layer
+
+Brug `OpenCode.layer()`, når den indlejrede vært skal være en applikationstjeneste.
+
+```ts
+import { OpenCode } from "@opencode/sdk/effect"
+import { Effect } from "effect"
+
+const program = Effect.gen(function* () {
+  const opencode = yield* OpenCode.Service
+  return yield* opencode.server.info()
+})
+
+const health = await Effect.runPromise(program.pipe(Effect.provide(OpenCode.layer())))
+```

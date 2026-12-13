@@ -1,0 +1,103 @@
+---
+url: https://opencode.ai/da/docs/build/sdk/cloudflare/
+snapshot_date: 2026-12-14
+fetched_at: 2026-12-14T00:45:02+08:00
+last_verified: 2026-12-14
+source_sha256: 475b9fe530d24f534f9eee63cee32450d474dd08a9a1dc0409b46984428e8f56
+---
+# Cloudflare
+
+Brug `@opencode/sdk/workerd` i et Cloudflare Durable Object. Profilen bruger objektets SQLite-lager, gemmer hændelser til gendannelse, hvis instansen fjernes fra hukommelsen, og erstatter de lokale filsystem- og procestjenester, der ikke er tilgængelige.
+
+```sh
+bun add @opencode/sdk
+```
+
+Genbrug én vært i hele Durable Object-instansens levetid i stedet for at oprette en ny ved hver anmodning.
+
+```ts
+import { OpenCodeWorkerd } from "@opencode/sdk/workerd"
+import myPlugin from "./my-plugin"
+
+export class OpenCodeDO {
+  private readonly opencode: Promise<OpenCodeWorkerd.Interface>
+
+  constructor(state: DurableObjectState) {
+    this.opencode = state.blockConcurrencyWhile(() =>
+      OpenCodeWorkerd.create({
+        storage: state.storage,
+        config: { default_agent: "build" },
+        plugins: [myPlugin],
+      }),
+    )
+  }
+
+  async fetch() {
+    const opencode = await this.opencode
+    return Response.json(await opencode.server.info())
+  }
+}
+```
+
+`blockConcurrencyWhile` blokerer alle Durable Object-hændelser, indtil værten er klar, og nulstiller objektet, hvis initialiseringen mislykkes. Ved at beholde det samme Promise har de funktioner, der håndterer anmodninger, direkte adgang til samme vært efter start.
+
+```ts
+constructor(state: DurableObjectState) {
+  this.opencode = state.blockConcurrencyWhile(() =>
+    OpenCodeWorkerd.create({ storage: state.storage }),
+  )
+}
+```
+
+Wrangler bruger pakkebetingelsen `workerd` til at vælge de OpenCode-implementeringer, der fungerer i Workerd. Cloudflare kan fjerne et Durable Object fra hukommelsen uden at køre oprydningen, så det skal fungere, selv hvis `close()` ikke kaldes.
+
+```jsonc title="wrangler.jsonc"
+{
+  "compatibility_flags": ["nodejs_compat"]
+}
+```
+
+## Videresend udgående anmodninger
+
+Send `fetch` for at lede OpenCodes udgående HTTP-anmodninger (OpenCode Console-konfiguration, modelanmodninger, webhentning og websøgning, well-known-konfiguration og eksterne MCP-servere) gennem din egen handler, f.eks. en Service Binding. Agentkode i Code Mode bruger fortsat `globalThis.fetch`.
+
+```ts
+OpenCodeWorkerd.create({
+  storage: state.storage,
+  fetch: (input, init) => {
+    const request = new Request(input, init)
+    return new URL(request.url).hostname === "console.example.com" ? env.CONSOLE.fetch(request) : fetch(request)
+  },
+})
+```
+
+## Tilpas
+
+Tilpas din OpenCode-instans ved at registrere plugins, der er bundlet med din
+Worker. Send plugins til `OpenCodeWorkerd.create()` for at tilpasse agenter, modeller,
+værktøjer og anden adfærd:
+
+```ts
+import { Plugin } from "@opencode/plugin"
+import { OpenCodeWorkerd } from "@opencode/sdk/workerd"
+
+const plugin = Plugin.define({
+  id: "customize-agent",
+  async setup(ctx) {
+    await ctx.agent.transform((agents) => {
+      agents.update("build", (agent) => {
+        agent.description = "Builds features and fixes bugs for our team"
+      })
+    })
+  },
+})
+
+await OpenCodeWorkerd.create({
+  storage: state.storage,
+  config: { default_agent: "build" },
+  plugins: [plugin],
+})
+```
+
+Se den [fulde plugindokumentation](/da/docs/build/plugins/server) for plugin-hooks,
+transforms, værktøjer og den komplette plugin-kontekst.

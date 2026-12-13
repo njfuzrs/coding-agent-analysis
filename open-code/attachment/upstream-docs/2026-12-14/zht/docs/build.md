@@ -1,0 +1,28 @@
+---
+url: https://opencode.ai/zht/docs/build/
+snapshot_date: 2026-12-14
+fetched_at: 2026-12-14T00:45:02+08:00
+last_verified: 2026-12-14
+source_sha256: 8ea7f5539079e54b0befcceaa6d8be58c9651d84ad7a489834459944f48766c3
+---
+# 在 OpenCode 上建置
+
+每天都有數百萬人使用 OpenCode。以 OpenCode 為基礎，你不必從頭開始，
+就能開發自己的應用程式、整合功能與 agent 體驗。
+
+我們也為[外掛](/zht/docs/build/plugins/effect)、
+[用戶端](/zht/docs/build/client/effect)與[嵌入式應用程式](/zht/docs/build/sdk/effect)提供 Effect API。
+
+<CardGroup cols={1}>
+  <Card title="Extend OpenCode" href="/build/plugins">
+    建置可新增工具、整合、指令、agent 與自訂行為的外掛，同時保持 OpenCode 其餘部分
+    不變。
+  </Card>
+  <Card title="Run it as a server" href="/build/client">
+    使用 TUI 與桌面應用程式所用的同一套用戶端連接 OpenCode，再以此為基礎打造任何介面、工作流程或
+    agent 體驗。
+  </Card>
+  <Card title="Embed it" href="/build/sdk">
+    將 OpenCode 直接嵌入你的應用程式，打造完全自訂的 agent、介面或開發者產品。
+  </Card>
+</CardGroup>
