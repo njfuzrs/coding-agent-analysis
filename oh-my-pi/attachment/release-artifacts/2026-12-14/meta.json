@@ -1,0 +1,48 @@
+{
+  "snapshot_date": "2026-12-14",
+  "fetched_at": "2026-12-14T12:30:00+08:00",
+  "source": "https://build.stencil.so/web/omp/19.5.1/",
+  "product": "omp",
+  "version": "19.5.1",
+  "channel": "stable",
+  "files": {
+    "omp-19.5.1-build-manifest.txt": {
+      "url": "https://build.stencil.so/web/omp/19.5.1/omp-build-manifest.txt",
+      "bytes": 1175,
+      "sha256": "0f4fc98ea2c8a7128dc2f710eb59d3009b5538d6fdd7dfc6ef538511676cffd8"
+    },
+    "omp-19.5.1-build-manifest.txt.sig": {
+      "url": "https://build.stencil.so/web/omp/19.5.1/omp-build-manifest.txt.sig",
+      "bytes": 384,
+      "sha256": "fb9aaa221a3d8fa430e6337cb8f5bc058520aa195da6f634f9a8fb397bf7aa82"
+    },
+    "stencil-release-key.pem": {
+      "origin": "scripts/install.sh STENCIL_RELEASE_KEY（与 packages/coding-agent/src/cli/build-manifest.ts 的 STENCIL_RELEASE_KEYS 逐字节相同）",
+      "bytes": 685,
+      "sha256": "22101b9d95c4db468e444084f9aac09f3ad65f14af5d674bd573301c75e7ad6b"
+    }
+  },
+  "unsigned_viewer_asset": {
+    "url": "https://build.stencil.so/web/omp/19.5.1/export-viewer-5dd848f5e5a34aa97d28123ac310a543ecaf412b2adae5decb34d703f49ad438.js",
+    "bytes": 835758,
+    "sha256": "5dd848f5e5a34aa97d28123ac310a543ecaf412b2adae5decb34d703f49ad438",
+    "matches_manifest": true,
+    "landed": false
+  },
+  "manifest": {
+    "product": "omp",
+    "version": "19.5.1",
+    "channel": "stable",
+    "source": "can1357/oh-my-pi@1260b67459232c47a4bfacc979d95c929f6e3525",
+    "files": 9,
+    "binaries": 8
+  },
+  "verification": {
+    "signature": "openssl dgst -sha256 -verify stencil-release-key.pem -signature omp-19.5.1-build-manifest.txt.sig <context+manifest> => Verified OK",
+    "source_matches_snapshot": true,
+    "viewer_hash_matches_manifest": true,
+    "binaries_downloaded": false,
+    "binary_hash_checked": false,
+    "rebuilt_from_source": false
+  }
+}

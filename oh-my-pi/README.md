@@ -82,7 +82,7 @@ python3 attachment/scripts/module-complexity.py ~/Code/person/github/oh-my-pi-v1
 ## 外部材料
 
 - **文档源在仓内**：`site/src/routes/docs/pages/*.mdx`（59 个 mdx）+ `docs/**/*.md`（136 篇），随代码快照冻结；引用写 `@1260b674`。
-- **线上文档镜像**：2026-12-14 已抓取 59 个路径（index + 58 页），落在 `attachment/upstream-docs/2026-12-14/`；每页为站点 Markdown 原文，抓取脚本 `attachment/scripts/sync-oh-my-pi-docs.py`；按日期分目录、只读、不手改；只用于 01 §6 的部署滞后与偏差抽样。
+- **线上文档镜像**：2026-12-14 已抓取 59 个路径（index + 58 页），落在 `attachment/upstream-docs/2026-12-14/`；每页为站点 Markdown 原文，抓取脚本 `attachment/scripts/sync-oh-my-pi-docs.py`；按日期分目录、只读、不手改；只用于部署滞后与偏差抽样（01 §6、02 §1.5）。
 - **GitHub 生态截面**：尚未拉取。落到 `attachment/github-metrics/<YYYY-MM-DD>/`，口径在 02 章定义一次。
 
 ---

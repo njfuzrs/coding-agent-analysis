@@ -1,0 +1,41 @@
+omp v19.5.1 发布产物核验（查询日 2026-12-14）
+
+1. 取 manifest 与签名
+   URL: https://build.stencil.so/web/omp/19.5.1/omp-build-manifest.txt
+        https://build.stencil.so/web/omp/19.5.1/omp-build-manifest.txt.sig
+   manifest 1175 B, sig 384 B（文件与签名已落盘本目录）
+
+2. 验签（用仓内固定公钥；上下文前缀 stencil.build-manifest.v1\n）
+   printf 'stencil.build-manifest.v1\n' > msg; cat omp-19.5.1-build-manifest.txt >> msg
+   openssl dgst -sha256 -verify stencil-release-key.pem \
+     -signature omp-19.5.1-build-manifest.txt.sig msg
+   => Verified OK
+
+   公钥来源：scripts/install.sh 的 STENCIL_RELEASE_KEY；
+   与 packages/coding-agent/src/cli/build-manifest.ts 的 STENCIL_RELEASE_KEYS 逐字节相同（diff 无输出）。
+
+3. manifest 内容（关键行）
+   product omp
+   version 19.5.1
+   channel stable
+   source can1357/oh-my-pi@1260b67459232c47a4bfacc979d95c929f6e3525
+   8 个 file 行（macos-arm64 / macos-x86_64 / linux-arm64 / linux-musl-arm64 /
+   linux-musl-x86_64 / linux-x86_64 / windows-arm64 / windows-x86_64）
+   + 1 个 web-wasm32（export-viewer）
+
+   source 的 40 位提交与主快照 1260b67459232c47a4bfacc979d95c929f6e3525 相同。
+
+4. 资产抽样（非二进制）
+   URL: https://build.stencil.so/web/omp/19.5.1/export-viewer-5dd848f5e5a34aa97d28123ac310a543ecaf412b2adae5decb34d703f49ad438.js
+   下载 835758 B，shasum -a 256 = 5dd848f5e5a34aa97d28123ac310a543ecaf412b2adae5decb34d703f49ad438
+   与 manifest 的 file 行一致。资产本身未落盘（不可变版本 URL + 记录哈希）。
+
+5. 未做
+   - 未下载 8 个二进制（每个 300 MB 量级），未比对二进制哈希。
+   - 未从源码重建，未比对构建产物。
+   - 安装器只校验 manifest 的 product/version/channel/file sha256，不独立核对 source 与 tag 的指向；
+     source 是 CI 写入并受签名保护的声明，不是客户端验证结果。
+
+结论边界：
+   “v19.5.1 的发布产物由该提交构建”有签名声明支持；
+   “可复现构建”仍未验证。
