@@ -6,10 +6,14 @@
 
 | 日期 | 语言 | 页数 | 索引 | 落盘 |
 |---|---|---|---|---|
+| `2026-12-14` | zh | 108 | `https://agent.minimaxi.com/docs/llms.txt` | [`2026-12-14/zh/`](2026-12-14/zh/) |
+| `2026-12-14` | en | 108 | `https://agent.minimax.io/docs/llms.txt` | [`2026-12-14/en/`](2026-12-14/en/) |
 | `2026-12-12` | zh | 108 | `https://agent.minimaxi.com/docs/llms.txt` | [`2026-12-12/zh/`](2026-12-12/zh/) |
 | `2026-12-12` | en | 108 | `https://agent.minimax.io/docs/llms.txt` | [`2026-12-12/en/`](2026-12-12/en/) |
 
-中英路径集合一致；两套索引 sha256 与页数登记在 [`00-基线.md`](../../00-基线.md) §二。
+中英路径集合一致；各截面索引 sha256 与页数登记在 [`00-基线.md`](../../00-基线.md) §二。
+
+`2026-12-12` → `2026-12-14`：0 增 0 删，页数与路径集合不变；每语 6 页正文变化（模型命名加入 DeepSeek V4.1 Flash、上下文窗口备注、changelog 版本号、图床命名空间轮换），明细与影响登记在 [`00-基线.md`](../../00-基线.md) §二「镜像漂移登记」。
 
 ## 结构
 
@@ -25,7 +29,7 @@ upstream-docs/<YYYY-MM-DD>/
 
 页面路径与站点一致，例如 `https://agent.minimaxi.com/docs/cli/security.md` → `2026-12-12/zh/cli/security.md`。
 
-## 语料构成（2026-12-12，单语计数）
+## 语料构成（2026-12-12 / 2026-12-14 相同，单语计数）
 
 | 前缀 | 页数 | 内容 |
 |---|---|---|
@@ -41,8 +45,8 @@ upstream-docs/<YYYY-MM-DD>/
 
 ```bash
 cd attachment
-python3 scripts/sync-minimax-code-docs.py --date 2026-12-13          # 新截面
-python3 scripts/sync-minimax-code-docs.py --date 2026-12-12 --resume # 补缺页
+python3 scripts/sync-minimax-code-docs.py --date 2026-12-15          # 新截面
+python3 scripts/sync-minimax-code-docs.py --date 2026-12-14 --resume # 补缺页
 ```
 
 规则：
